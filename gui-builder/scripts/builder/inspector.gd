@@ -138,7 +138,7 @@ func _show_layout() -> void:
 	_heading("Layout grid")
 	_note("Every widget is a block of grid cells. Drag widgets from the left onto the screen.")
 	var grid: Dictionary = _layout["grid"]
-	var theme := GuiTheme.of(_pkg)
+	var pkg_theme := GuiTheme.of(_pkg)
 	var layout := _layout
 	var cols := _spin(1, MAX_CELLS, 1)
 	var rows := _spin(1, MAX_CELLS, 1)
@@ -149,10 +149,10 @@ func _show_layout() -> void:
 		if not grid.get("square", false):
 			return
 		if changed == "rows":
-			grid["cols"] = clampi(GuiGrid.square_cols(theme, layout, grid["rows"]), 1, MAX_CELLS)
+			grid["cols"] = clampi(GuiGrid.square_cols(pkg_theme, layout, grid["rows"]), 1, MAX_CELLS)
 			cols.set_value_no_signal(grid["cols"])
 		else:
-			grid["rows"] = clampi(GuiGrid.square_rows(theme, layout, grid["cols"]), 1, MAX_CELLS)
+			grid["rows"] = clampi(GuiGrid.square_rows(pkg_theme, layout, grid["cols"]), 1, MAX_CELLS)
 			rows.set_value_no_signal(grid["rows"])
 	cols.value_changed.connect(func(v: float) -> void:
 		grid["cols"] = int(v)
@@ -169,7 +169,7 @@ func _show_layout() -> void:
 		layout_edited.emit())
 	_linked_rows([["Columns", cols], ["Rows", rows]], link)
 
-	for f in [["gap", "Gap (px)", 0, 200, theme["gap"]], ["padding", "Padding (px)", 0, 400, theme["padding"]]]:
+	for f in [["gap", "Gap (px)", 0, 200, pkg_theme["gap"]], ["padding", "Padding (px)", 0, 400, pkg_theme["padding"]]]:
 		var s := _spin(f[2], f[3], 1)
 		s.value = grid.get(f[0], f[4])
 		s.value_changed.connect(func(v: float) -> void:
@@ -183,7 +183,7 @@ func _show_layout() -> void:
 	var own: Dictionary = _pkg.get_or_add("theme", {})
 	for f in THEME_FIELDS:
 		var c := ColorPickerButton.new()
-		c.color = GuiTheme.to_color(GuiTheme.value(theme, f[0]))
+		c.color = GuiTheme.to_color(GuiTheme.value(pkg_theme, f[0]))
 		c.popup_closed.connect(func() -> void:
 			_set_path(own, f[0], "#" + c.color.to_html(c.color.a < 1.0))
 			layout_edited.emit())
@@ -476,5 +476,5 @@ func _set_id(new_id: String) -> void:
 		OS.alert(problem, "Invalid ID")
 		_reshow.call_deferred()
 		return
-	_widget["id"] = new_id
+	GuiPackage.rename_widget(_pkg, _widget, new_id)
 	id_changed.emit(new_id)

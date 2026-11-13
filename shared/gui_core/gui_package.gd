@@ -235,6 +235,25 @@ static func group_widgets(pkg: Dictionary, page: Dictionary, ids: Array) -> Dict
 	return group
 
 
+## Renames [param widget] to [param new_id]. For a panel or group, ids
+## inside that start with the old name and "_" get the new name instead
+## (group1_fader1 -> ch1_fader1), so a renamed strip still duplicates as a
+## set. An inner id whose new name is taken keeps its old one.
+static func rename_widget(pkg: Dictionary, widget: Dictionary, new_id: String) -> void:
+	var old_prefix: String = widget["id"] + "_"
+	widget["id"] = new_id
+	var used := _used_ids(pkg)
+	walk(widget.get("children", []), func(w: Dictionary) -> void:
+		var id: String = w["id"]
+		if not id.begins_with(old_prefix):
+			return
+		var renamed := new_id + "_" + id.substr(old_prefix.length())
+		if renamed.length() <= 32 and not used.has(renamed):
+			used.erase(id)
+			used[renamed] = true
+			w["id"] = renamed)
+
+
 ## Puts [param prefix] and "_" in front of every id in [param widgets] (and
 ## inside them) that lacks it.
 static func _prefix_ids(pkg: Dictionary, prefix: String, widgets: Array) -> void:

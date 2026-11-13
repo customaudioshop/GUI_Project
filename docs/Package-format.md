@@ -253,11 +253,12 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `type` | 분류 | 기본 크기 | 크기 (페이지·패널) | 값 | 이벤트 | 설명 |
 |---|---|---|---|---|---|---|
 | `button` | Basic | 2×1 | 1×1, 2×1, 3×1, 1×2, 2×2 | 0/1 | `press`, `release`, `change` | `mode`: `momentary`(누르는 동안 1) \| `toggle`(누를 때마다 0↔1). 팔레트에 1×1과 2×1 두 가지가 있습니다. `style.icon`: `none` \| `up` \| `down` \| `left` \| `right` (화살표) \| `stop` (정지 ■) \| `pause` (일시정지 ❚❚) \| `record` (녹화 ●, 기본 빨간색) \| `rewind` (되감기 ◀◀) \| `ffwd` (빨리 감기 ▶▶) \| `prev` (이전 트랙 ⏮) \| `next` (다음 트랙 ⏭). `style.iconColor`로 아이콘 색을 바꿀 수 있습니다(기본: 글자색, record는 테마 `danger`). 팔레트의 Arrow ↑↓←→, Stop ■, Pause ❚❚, Record ●, Rewind ◀◀, Fast fwd ▶▶, Prev track ⏮, Next track ⏭는 아이콘만 있는 1×1 버튼이며 ID는 `arrow_up1`, `stop1`, `pause1`, `record1`, `rewind1`, `ffwd1`, `prev1`, `next1` 식입니다. 아이콘과 `text`가 둘 다 있으면 아이콘이 위, 글자가 아래에 놓입니다. |
-| `fader` | Basic | 1×3 | 1×2 ~ 1×5, 2×1 ~ 4×1 | min~max | `change`, `touch`, `release` | 직선 슬라이더. 긴 쪽 방향으로 움직입니다(세로 블록이면 세로 페이더). |
+| `fader` | Basic | 1×3 | 1×2 ~ 1×5, 2×8, 2×1 ~ 4×1, 8×2 | min~max | `change`, `touch`, `release` | 직선 슬라이더. 긴 쪽 방향으로 움직입니다(세로 블록이면 세로 페이더). |
 | `encoder` | Basic | 1×1 | 1×1, 2×2, 3×3 | min~max | `change`, `touch`, `release` | 1단 엔코더(팔레트 이름 "Encoder 1-layer"). 로터리 엔코더/노브. 끝이 있는 노브와 무한 회전 모두 (5.5) |
 | `dual_encoder` | Basic | 2×2 | 1×1, 2×2, 3×3 | `outer`, `inner` 각각 min~max | 부분마다 `change`, `touch`, `release` | 2단 엔코더(팔레트 이름 "Encoder 2-layer"). 바깥 링과 안쪽 노브가 한 축에 있습니다(예: 바깥 = 주파수, 안쪽 = 게인). 아래 "여러 값을 가진 위젯" |
 | `label` | Display | 2×1 | 아무 크기 | 텍스트 | — | 글자 표시. 수신으로 글자를 바꿀 수 있습니다. `style.align`: `center`(기본) \| `left` \| `right`. 왼쪽/오른쪽 정렬은 블록 가장자리에서 8px 안쪽에 맞춥니다. |
 | `led` | Display | 1×1 | 아무 크기 | 0~1 | — | 상태 표시등. 값에 따라 밝기/색이 바뀝니다. |
+| `meter` | Display | 1×4 | 아무 크기 | min~max | — | VU 미터(팔레트 이름 "VU Meter"). LED 칸이 아래부터 값만큼 켜집니다(가로가 더 긴 블록이면 왼쪽부터). `style.segments`: 칸 수(기본 12). `style.yellowCount`, `style.redCount`: 맨 위 빨간 칸 수(기본 1)와 그 아래 노란 칸 수(기본 3). 나머지는 초록입니다. 색은 `style.color`(낮음, 테마 `ok`), `style.warnColor`(중간, 테마 `warning`), `style.peakColor`(높음, 테마 `danger`). 수신으로 값을 받아 표시합니다. |
 | `image` | Display | 2×2 | 아무 크기 | — | `press` | 그림. 누르면 이벤트를 낼 수 있습니다. `style.image`(경로), `style.fit`: `contain`(기본, 비율 유지하며 전부 보임) \| `cover`(비율 유지하며 꽉 채움, 넘치는 부분 잘림) \| `stretch`(늘려서 채움) |
 | `background` | Display | 4×3 | 아무 크기 | — | — | 배경 그림. **겹침 규칙에서 빠져서** 다른 블록 밑에 깔 수 있고, 같은 페이지·패널의 다른 블록보다 항상 뒤에 그려집니다. `area`: `full`(기본, 페이지면 화면 전체, 패널이면 제목 띠 아래 전체) \| `cells`(자기 칸만). `style.image`, `style.fit`(기본 `cover`), `style.opacity`(0~100 %), `style.background`(그림 밑에 깔 단색, 선택). Builder 캔버스에서 클릭으로는 선택되지 않으며(앞의 위젯을 가리지 않도록) 계층 패널에서 선택합니다. |
 | `panel` | Structure | 4×3 | 아무 크기 | — | — | 제목 띠가 있는 상자. 안에 자기 그리드로 위젯을 담습니다(`title`, `children`, `grid`). |
@@ -394,6 +395,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
   "textDim": "#A0A4AC",
   "border": "#4A4D55",
   "ok": "#4CD964",
+  "warning": "#FFCC00",
   "danger": "#E53935",
   "fontSize": 18,
   "fontWeight": "normal",
@@ -494,6 +496,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 - `params`의 숫자는 번호가 바뀐 만큼 커집니다: `ch: 1` → `ch: 2`. 스크립트는 그대로 복사됩니다. 그래서 `$ch`를 쓰는 스크립트는 고치지 않아도 다음 채널을 제어합니다.
 - 복제본은 원본 오른쪽에서 가장 가까운 빈칸에 놓입니다. 빈칸이 없으면 바로 오른쪽에 놓고 겹침을 빨간색으로 표시합니다.
 - **Group**은 선택한 블록들이 차지한 칸을 감싸는 그룹을 만듭니다(같은 바깥 그리드에 있는 블록만). 이때 안쪽 위젯 ID 앞에 그룹 이름을 붙입니다(`button1` → `group1_button1`). 그래서 복제하면 세트 전체가 함께 번호를 올립니다(`group2`, `group2_button1`).
+- 그룹이나 패널의 ID를 바꾸면 안쪽 ID 앞의 이름도 함께 바뀝니다(`group1` → `ch1`이면 `group1_fader1` → `ch1_fader1`). 그래서 이름을 바꾼 뒤 복제해도 세트 전체가 함께 번호를 올립니다.
 - **계층 창 드래그**: 줄 사이에 놓으면 순서가 바뀌고, 패널이나 그룹 위에 놓으면 그 안으로 들어갑니다. 밖으로 꺼낼 때도 같습니다. 새 그리드에서 원래 칸이 비어 있으면 그대로, 아니면 가장 가까운 빈칸에 놓습니다(빈칸이 없으면 옮기지 않고 알려 줍니다). 그룹이나 패널 안으로 들어가면 ID 앞에 그 이름이 붙습니다.
 - 여러 블록 선택: 빈 곳에서 끌어 사각형을 그리면 닿는 블록이 모두 선택됩니다(Shift를 누르면 추가). Shift+클릭, Ctrl/Cmd+A(같은 그리드 전체)도 됩니다. **Ungroup**은 그룹을 풀어 안쪽 블록을 바깥 그리드의 같은 자리에 놓습니다.
 

@@ -78,7 +78,7 @@ const TYPES := {
 	},
 	"fader": {
 		"name": "Fader", "category": "basic",
-		"size": [1, 3], "sizes": [[1, 2], [1, 3], [1, 4], [1, 5], [2, 1], [3, 1], [4, 1]],
+		"size": [1, 3], "sizes": [[1, 2], [1, 3], [1, 4], [1, 5], [2, 8], [2, 1], [3, 1], [4, 1], [8, 2]],
 		"events": ["change", "touch", "release"],
 		"props": [
 			{"key": "motion.touchMode", "label": "Touch mode", "kind": "choice", "options": ["relative", "jump"]},
@@ -153,6 +153,22 @@ const TYPES := {
 			{"key": "style.color", "label": "Color", "kind": "color", "theme": "ok"},
 		],
 		"defaults": {"value": _VALUE_01, "receive": []},
+	},
+	"meter": {
+		"name": "VU Meter", "category": "display",
+		"size": [1, 4],
+		"events": [],
+		"props": [
+			{"key": "style.segments", "label": "Segments", "kind": "int", "min": 2, "max": 60},
+			{"key": "style.yellowCount", "label": "Yellow segments", "kind": "int", "min": 0, "max": 60},
+			{"key": "style.redCount", "label": "Red segments", "kind": "int", "min": 0, "max": 60},
+			{"key": "style.color", "label": "Low color", "kind": "color", "theme": "ok"},
+			{"key": "style.warnColor", "label": "Mid color", "kind": "color", "theme": "warning"},
+			{"key": "style.peakColor", "label": "High color", "kind": "color", "theme": "danger"},
+		],
+		"defaults": {"value": _VALUE_01,
+			"style": {"segments": 12, "yellowCount": 3, "redCount": 1},
+			"receive": []},
 	},
 	"image": {
 		"name": "Image", "category": "display",

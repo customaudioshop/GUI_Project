@@ -127,6 +127,13 @@ func _style(key: String, theme_path: String) -> Variant:
 	return GuiTheme.style(pkg_theme, data, key, theme_path)
 
 
+## Style [param key] (own style, then class), or [param fallback] when
+## neither sets it and the theme has no such value.
+func _style_or(key: String, fallback: Variant) -> Variant:
+	var v: Variant = _style(key, "")
+	return fallback if v == null else v
+
+
 func _color(key: String, theme_path: String) -> Color:
 	return GuiTheme.to_color(_style(key, theme_path))
 
@@ -237,6 +244,7 @@ func _draw() -> void:
 		"dual_encoder": _draw_dual_encoder()
 		"label": _draw_label()
 		"led": _draw_led()
+		"meter": _draw_meter()
 		"image": _draw_image()
 		"background": _draw_background()
 		"panel": _draw_panel()
@@ -410,6 +418,33 @@ func _draw_led() -> void:
 	draw_circle(size / 2.0, minf(size.x, size.y) / 2.0 - 2.0, off.lerp(on, _norm()))
 
 
+## A row of LED segments that light up from the bottom (or the left, when
+## the block is wider than tall) with the value. The top style.redCount
+## segments are red, the style.yellowCount below them yellow, the rest
+## green. Unlit segments stay dim.
+func _draw_meter() -> void:
+	const GAP := 2.0
+	var count := clampi(int(_style_or("segments", 12)), 2, 60)
+	var red := clampi(int(_style_or("redCount", 1)), 0, count)
+	var yellow := clampi(int(_style_or("yellowCount", 3)), 0, count - red)
+	var low := _color("color", "ok")
+	var mid := _color("warnColor", "warning")
+	var high := _color("peakColor", "danger")
+	var lit := roundi(_norm() * count)
+	var vertical := _vertical()
+	var length := size.y if vertical else size.x
+	var seg := maxf(1.0, (length - GAP * (count - 1)) / count)
+	draw_rect(Rect2(Vector2.ZERO, size), _color("background", "surface").darkened(0.5))
+	for i in count:
+		var c := high if i >= count - red else (mid if i >= count - red - yellow else low)
+		if i >= lit:
+			c = c.darkened(0.8)
+		var along := i * (seg + GAP)
+		var r := Rect2(2, length - along - seg, size.x - 4, seg) if vertical \
+				else Rect2(along, 2, seg, size.y - 4)
+		draw_rect(r, c)
+
+
 func _draw_image() -> void:
 	var tex := GuiAssets.texture(str(data.get("style", {}).get("image", "")))
 	if tex == null:
@@ -438,21 +473,21 @@ func _draw_background() -> void:
 ##   "cover"    keeps proportions and fills it, cutting off what sticks out
 ##   "contain"  keeps proportions and shows all of it (the default)
 ##   "stretch"  fills it exactly
-func _draw_fitted(tex: Texture2D, fit: String, modulate: Color) -> void:
+func _draw_fitted(tex: Texture2D, fit: String, tint: Color) -> void:
 	var area := Rect2(Vector2.ZERO, size)
 	var tex_size := tex.get_size()
 	match fit:
 		"stretch":
-			draw_texture_rect(tex, area, false, modulate)
+			draw_texture_rect(tex, area, false, tint)
 		"cover":
 			# Draw the middle part of the image that has the area's shape.
-			var scale := maxf(size.x / tex_size.x, size.y / tex_size.y)
-			var src_size := size / scale
-			draw_texture_rect_region(tex, area, Rect2((tex_size - src_size) / 2.0, src_size), modulate)
+			var ratio := maxf(size.x / tex_size.x, size.y / tex_size.y)
+			var src_size := size / ratio
+			draw_texture_rect_region(tex, area, Rect2((tex_size - src_size) / 2.0, src_size), tint)
 		_:
-			var scale := minf(size.x / tex_size.x, size.y / tex_size.y)
-			var dst := tex_size * scale
-			draw_texture_rect(tex, Rect2((size - dst) / 2.0, dst), false, modulate)
+			var ratio := minf(size.x / tex_size.x, size.y / tex_size.y)
+			var dst := tex_size * ratio
+			draw_texture_rect(tex, Rect2((size - dst) / 2.0, dst), false, tint)
 
 
 func _draw_placeholder(label: String) -> void:

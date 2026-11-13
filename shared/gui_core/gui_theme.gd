@@ -19,7 +19,8 @@ const DEFAULT := {
 	"textDim": "#A0A4AC",
 	"border": "#4A4D55",
 	"ok": "#4CD964",             ## LED colour
-	"danger": "#E53935",         ## Record icon, warnings
+	"warning": "#FFCC00",        ## VU meter middle range
+	"danger": "#E53935",         ## Record icon, warnings, VU meter top
 	"fontSize": 18,
 	"fontWeight": "normal",      ## light, normal or bold (GuiFonts)
 	"textOutline": 0,            ## Outline width around text in px, 0 = none
