@@ -28,30 +28,34 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	size = Vector2(GuiPackage.screen_size(layout))
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_PASS if interactive else Control.MOUSE_FILTER_IGNORE
-	_add_views(self, page.get("widgets", []), interactive)
+	_add_views(self, page.get("widgets", []), interactive, {})
 	relayout()
 
 
 ## Container children become child Controls of the container's view, so they
 ## move with it. Backgrounds are added first so they are drawn behind their
-## siblings wherever they are in the list.
-func _add_views(parent: Control, widgets: Array, interactive: bool) -> void:
+## siblings wherever they are in the list. [param params] are the merged
+## params of the groups around [param widgets] ($ch in texts).
+func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dictionary) -> void:
 	var backs := widgets.filter(func(w: Dictionary) -> bool: return GuiWidgetTypes.is_back(w["type"]))
 	var rest := widgets.filter(func(w: Dictionary) -> bool: return not GuiWidgetTypes.is_back(w["type"]))
 	for w: Dictionary in backs + rest:
 		var view := GuiWidgetView.new()
 		view.name = w.get("id", "widget")
-		view.setup(w, pkg_theme, interactive)
+		view.setup(w, pkg_theme, interactive, params)
 		view.widget_event.connect(widget_event.emit)
 		parent.add_child(view)
 		_views[w.get("id", "")] = view
 		if w.has("children"):
-			_add_views(view, w["children"], interactive)
+			var inner := params.duplicate()
+			inner.merge(w.get("params", {}), true)
+			_add_views(view, w["children"], interactive, inner)
 
 
 ## Works out every rectangle again from the cells and moves the views.
 func relayout() -> void:
 	_rects = GuiGrid.layout_page(pkg_theme, layout, page)
+	_update_params(page.get("widgets", []), {})
 	for id: String in _views:
 		var view: GuiWidgetView = _views[id]
 		var entry: Dictionary = _rects.get(id, {})
@@ -61,6 +65,19 @@ func relayout() -> void:
 		view.size = entry["local"].size
 		view.queue_redraw()
 	queue_redraw()
+
+
+## Gives every view the merged params of the groups around it again, so a
+## group param edited in the Builder shows in the texts ($ch) at once.
+func _update_params(widgets: Array, params: Dictionary) -> void:
+	for w: Dictionary in widgets:
+		var view: GuiWidgetView = _views.get(w.get("id", ""))
+		if view:
+			view.params = params
+		if w.has("children"):
+			var inner := params.duplicate()
+			inner.merge(w.get("params", {}), true)
+			_update_params(w["children"], inner)
 
 
 ## Every rectangle and grid on the page; see GuiGrid.layout_page.

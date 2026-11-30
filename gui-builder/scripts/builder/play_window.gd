@@ -18,6 +18,7 @@ var _values := {}           ## widget id (or "id.part") -> last value
 var _page_select := OptionButton.new()
 var _stage := Control.new() ## Holds the page, scaled to fit.
 var _page_view: GuiPageView
+var _page: Dictionary       ## The page on show.
 var _log := ItemList.new()
 
 
@@ -85,7 +86,8 @@ func _show_page(index: int) -> void:
 	_page_view = GuiPageView.new()
 	_page_view.widget_event.connect(_on_widget_event)
 	_stage.add_child(_page_view)
-	_page_view.build(_pkg, _layout, _layout["pages"][index], true)
+	_page = _layout["pages"][index]
+	_page_view.build(_pkg, _layout, _page, true)
 	for key: String in _values:
 		var id_part := key.split(".")
 		var view := _page_view.get_view(id_part[0])
@@ -108,7 +110,13 @@ func _fit() -> void:
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 	_values[widget_id] = value
 	# TODO(guiscript): run the widget's script for this event, as the Player will
-	_log.add_item("%s   %s   %s" % [widget_id, event, snappedf(value, 0.001)])
+	# Show the group params the script will see, e.g. "ch=1".
+	var params := GuiPackage.params_for(_page, widget_id.get_slice(".", 0))
+	var tags := PackedStringArray()
+	for key: String in params:
+		tags.append("%s=%s" % [key, GuiPackage.param_text(params[key])])
+	var suffix := "   [%s]" % ", ".join(tags) if not tags.is_empty() else ""
+	_log.add_item("%s   %s   %s%s" % [widget_id, event, snappedf(value, 0.001), suffix])
 	if _log.item_count > LOG_LIMIT:
 		_log.remove_item(0)
 	_log.ensure_current_is_visible()

@@ -11,6 +11,9 @@ extends RefCounted
 
 const IMAGE_FILTERS := "*.png, *.jpg, *.jpeg, *.webp, *.svg, *.bmp ; Images"
 
+## Style keys that hold an image path.
+const IMAGE_KEYS := ["image", "capImage"]
+
 static var base_dir := ""
 static var _cache := {}       ## resolved path -> Texture2D, or null when it failed
 
@@ -49,12 +52,13 @@ static func move_package(pkg: Dictionary, new_dir: String) -> void:
 		for page: Dictionary in layout.get("pages", []):
 			GuiPackage.walk(page.get("widgets", []), func(w: Dictionary) -> void:
 				var style: Dictionary = w.get("style", {})
-				var path := str(style.get("image", ""))
-				if path.is_empty() or path.is_absolute_path() or old_dir.is_empty():
-					return
-				base_dir = new_dir
-				style["image"] = to_package_path(old_dir.path_join(path))
-				base_dir = old_dir)
+				for key: String in IMAGE_KEYS:
+					var path := str(style.get(key, ""))
+					if path.is_empty() or path.is_absolute_path() or old_dir.is_empty():
+						continue
+					base_dir = new_dir
+					style[key] = to_package_path(old_dir.path_join(path))
+					base_dir = old_dir)
 	base_dir = new_dir
 
 

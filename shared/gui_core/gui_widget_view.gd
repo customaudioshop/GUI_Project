@@ -26,6 +26,9 @@ const INNER_RATIO := 0.58
 var data: Dictionary
 var pkg_theme: Dictionary
 var interactive := false
+## Params of the groups around this widget, inner groups winning
+## ({"ch": 1}). "$ch" in its text shows as the value.
+var params := {}
 
 ## part -> value in that part's own range (value.min..value.max). A widget
 ## with one value uses the part "".
@@ -36,8 +39,10 @@ var _drag_start_pos := Vector2.ZERO
 var _drag_start_norm := 0.0
 
 
-func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool) -> void:
+func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
+		group_params := {}) -> void:
 	data = widget
+	params = group_params
 	pkg_theme = package_theme
 	interactive = is_interactive
 	mouse_filter = Control.MOUSE_FILTER_STOP if interactive else Control.MOUSE_FILTER_IGNORE
@@ -60,6 +65,12 @@ func set_value_silently(v: float, part := "") -> void:
 
 func get_value(part := "") -> float:
 	return _values.get(part, 0.0)
+
+
+## [param text] with every $name of a group param replaced by its value:
+## "CH$ch" -> "CH1". Unknown names stay as written.
+func expand(text: String) -> String:
+	return GuiPackage.expand_params(text, params)
 
 
 ## The widget's parts: [""] for a widget with one value, otherwise the
@@ -147,6 +158,35 @@ func _vertical() -> bool:
 	return size.y >= size.x
 
 
+## Share of a fader + VU block's width that the fader takes; the meter
+## gets the rest on the right.
+const FADER_SHARE := 2.0 / 3.0
+
+
+## The area the fader moves in: the whole block, or the left part of a
+## fader + VU.
+func _fader_rect() -> Rect2:
+	if data.get("type") == "fader_meter":
+		return Rect2(0, 0, size.x * FADER_SHARE, size.y)
+	return Rect2(Vector2.ZERO, size)
+
+
+## Where the meter is drawn. In a fader + VU it sits in the right third,
+## moved in by style.meterTop / meterBottom / meterRight (px) and with
+## style.meterWidth px width (0 = the whole right third less the margin).
+func _meter_rect() -> Rect2:
+	if data.get("type") != "fader_meter":
+		return Rect2(Vector2.ZERO, size)
+	var top := clampf(float(_style_or("meterTop", 0)), 0.0, size.y - 1.0)
+	var bottom := clampf(float(_style_or("meterBottom", 0)), 0.0, size.y - top - 1.0)
+	var right := clampf(float(_style_or("meterRight", 0)), 0.0, size.x - 1.0)
+	var width := float(_style_or("meterWidth", 0))
+	if width <= 0.0:
+		width = size.x * (1.0 - FADER_SHARE) - right
+	width = clampf(width, 1.0, size.x - right)
+	return Rect2(size.x - right - width, top, width, size.y - top - bottom)
+
+
 ## --- input (Player only) -------------------------------------------------------
 
 func _gui_input(event: InputEvent) -> void:
@@ -173,6 +213,8 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Which part a touch at [param pos] moves.
 func _part_at(pos: Vector2) -> String:
+	if data.get("type") == "fader_meter":
+		return "fader"  # the meter only displays; a touch anywhere moves the fader
 	if data.get("type") != "dual_encoder":
 		return ""
 	var inner := _knob_radius() * INNER_RATIO
@@ -190,13 +232,14 @@ func _press(type: String, pos: Vector2) -> void:
 				_set_norm(1.0)
 		"image":
 			widget_event.emit(id, "press", 0.0)
-		"fader", "encoder", "dual_encoder":
+		"fader", "fader_meter", "encoder", "dual_encoder":
 			_dragging = true
 			_drag_start_pos = pos
 			_drag_start_norm = _norm(_part)
 			widget_event.emit(id, "touch", get_value(_part))
-			if type == "fader" and _motion().get("touchMode", "relative") == "jump":
-				_set_norm(_fader_norm_at(pos))
+			if type in ["fader", "fader_meter"] \
+					and _motion(_part).get("touchMode", "relative") == "jump":
+				_set_norm(_fader_norm_at(pos), _part)
 
 
 func _release(type: String) -> void:
@@ -206,7 +249,7 @@ func _release(type: String) -> void:
 			if data.get("mode", "momentary") == "momentary":
 				_set_norm(0.0)
 			widget_event.emit(id, "release", get_value())
-		"fader", "encoder", "dual_encoder":
+		"fader", "fader_meter", "encoder", "dual_encoder":
 			if _dragging:
 				_dragging = false
 				widget_event.emit(id, "release", get_value(_part))
@@ -214,24 +257,29 @@ func _release(type: String) -> void:
 
 func _drag(type: String, pos: Vector2) -> void:
 	var sens := float(_motion(_part).get("sensitivity", 1.0))
-	if type == "fader":
-		if _motion().get("touchMode", "relative") == "jump":
-			_set_norm(_fader_norm_at(pos))
+	if type in ["fader", "fader_meter"]:
+		if _motion(_part).get("touchMode", "relative") == "jump":
+			_set_norm(_fader_norm_at(pos), _part)
 			return
-		var vertical := _vertical()
-		var length := maxf(1.0, size.y if vertical else size.x)
-		var moved := (_drag_start_pos.y - pos.y) if vertical else (pos.x - _drag_start_pos.x)
-		_set_norm(_drag_start_norm + moved / length * sens)
+		# The cap follows the finger: the drag is measured against its travel.
+		var g := _fader_geom(_fader_rect())
+		var length := maxf(1.0, absf(float(g["hi"]) - float(g["lo"])))
+		var moved := (_drag_start_pos.y - pos.y) if _vertical() else (pos.x - _drag_start_pos.x)
+		_set_norm(_drag_start_norm + moved / length * sens, _part)
 	else:
 		# TODO(motion): drag "horizontal"/"circular", endless wrap, $delta, acceleration
 		var moved := _drag_start_pos.y - pos.y
 		_set_norm(_drag_start_norm + moved / 200.0 * sens, _part)
 
 
+## The value (0..1) that puts the cap's centre at [param pos].
 func _fader_norm_at(pos: Vector2) -> float:
-	if _vertical():
-		return 1.0 - pos.y / maxf(1.0, size.y)
-	return pos.x / maxf(1.0, size.x)
+	var g := _fader_geom(_fader_rect())
+	var lo: float = g["lo"]
+	var hi: float = g["hi"]
+	if is_equal_approx(lo, hi):
+		return 0.0
+	return clampf(inverse_lerp(lo, hi, pos.y if _vertical() else pos.x), 0.0, 1.0)
 
 
 ## --- drawing -------------------------------------------------------------------
@@ -239,12 +287,17 @@ func _fader_norm_at(pos: Vector2) -> float:
 func _draw() -> void:
 	match data.get("type", ""):
 		"button": _draw_button()
-		"fader": _draw_fader()
+		"fader": _draw_fader(_fader_rect(), "")
+		"fader_meter":
+			# One background behind both the fader and the meter.
+			draw_rect(Rect2(Vector2.ZERO, size), _fader_background())
+			_draw_fader(_fader_rect(), "fader", false)
+			_draw_meter(_meter_rect(), "meter", "lowColor")
 		"encoder": _draw_encoder()
 		"dual_encoder": _draw_dual_encoder()
 		"label": _draw_label()
 		"led": _draw_led()
-		"meter": _draw_meter()
+		"meter": _draw_meter(_meter_rect(), "", "color")
 		"image": _draw_image()
 		"background": _draw_background()
 		"panel": _draw_panel()
@@ -262,7 +315,7 @@ func _draw_label() -> void:
 		"left": align = HORIZONTAL_ALIGNMENT_LEFT
 		"right": align = HORIZONTAL_ALIGNMENT_RIGHT
 	_draw_text(Rect2(INSET, 0, maxf(1.0, size.x - INSET * 2.0), size.y),
-			str(_style("text", "")), _color("textColor", "text"), 0, align)
+			expand(str(_style("text", ""))), _color("textColor", "text"), 0, align)
 
 
 func _draw_button() -> void:
@@ -274,7 +327,7 @@ func _draw_button() -> void:
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(int(_style("radius", "radius")))
 	draw_style_box(box, Rect2(Vector2.ZERO, size))
-	var text := str(_style("text", ""))
+	var text := expand(str(_style("text", "")))
 	var icon := str(_style("icon", "none"))
 	if icon in ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next"]:
 		# Record is red unless the widget sets its own icon colour.
@@ -348,25 +401,110 @@ func _draw_arrow(rect: Rect2, direction: String, color: Color, shift := 0.0) -> 
 	]), color)
 
 
-func _draw_fader() -> void:
-	var accent := _color("color", "primary")
-	var track := _color("background", "surface")
-	var n := _norm()
-	draw_rect(Rect2(Vector2.ZERO, size), track.darkened(0.3))
-	if _vertical():
-		var cx := size.x / 2.0
-		draw_line(Vector2(cx, 8), Vector2(cx, size.y - 8), track.lightened(0.2), 4.0)
-		var cap_h := clampf(size.y * 0.08, 12.0, 40.0)
-		var y := (size.y - cap_h) * (1.0 - n)
-		draw_line(Vector2(cx, y + cap_h / 2.0), Vector2(cx, size.y - 8), accent, 4.0)
-		draw_rect(Rect2(2, y, size.x - 4, cap_h), Color(0.85, 0.85, 0.88))
+## A fader's style.background, or a shade darker than the theme surface
+## when it has none.
+func _fader_background() -> Color:
+	var own: Variant = _style("background", "")
+	return _color("background", "surface").darkened(0.3) if own == null else GuiTheme.to_color(own)
+
+
+## The strip behind a meter's segments: a fader + VU's style.meterBackground,
+## else half as bright as the widget's background.
+func _meter_background() -> Color:
+	if data.get("type") == "fader_meter":
+		var own: Variant = _style("meterBackground", "")
+		return _fader_background().darkened(0.5) if own == null else GuiTheme.to_color(own)
+	return _color("background", "surface").darkened(0.5)
+
+
+## Where a fader's cap goes inside [param area]: its "across" size
+## (perpendicular to the travel) and "along" size, and the screen
+## coordinate along the travel (y when vertical, x when horizontal) of the
+## cap's centre at the lowest value ("lo") and at the highest ("hi").
+##
+## style.capWidth / capHeight set the cap size in px; 0 means across the
+## whole fader less 4 px and, along it, the image's own proportions (or a
+## default without an image). style.travelTop / travelBottom (px) keep the
+## cap that far from the top and bottom ends (right and left ends on a
+## horizontal fader).
+func _fader_geom(area: Rect2) -> Dictionary:
+	var tex := GuiAssets.texture(str(_style_or("capImage", "")))
+	var vertical := _vertical()
+	var o := area.position
+	var s := area.size
+	var across_len := s.x if vertical else s.y
+	var along_len := s.y if vertical else s.x
+	var across := float(_style_or("capWidth" if vertical else "capHeight", 0))
+	var along := float(_style_or("capHeight" if vertical else "capWidth", 0))
+	if across <= 0.0:
+		across = across_len - 4.0
+	if along <= 0.0:
+		if tex:
+			var ts := tex.get_size()
+			along = across * (ts.y / ts.x if vertical else ts.x / ts.y)
+		else:
+			along = clampf(along_len * 0.08, 12.0, 40.0)
+	across = clampf(across, 1.0, across_len)
+	along = clampf(along, 1.0, along_len)
+	var top := maxf(0.0, float(_style_or("travelTop", 0)))
+	var bottom := maxf(0.0, float(_style_or("travelBottom", 0)))
+	var lo: float
+	var hi: float
+	if vertical:
+		lo = o.y + s.y - bottom - along / 2.0
+		hi = o.y + top + along / 2.0
 	else:
-		var cy := size.y / 2.0
-		draw_line(Vector2(8, cy), Vector2(size.x - 8, cy), track.lightened(0.2), 4.0)
-		var cap_w := clampf(size.x * 0.08, 12.0, 40.0)
-		var x := (size.x - cap_w) * n
-		draw_line(Vector2(8, cy), Vector2(x + cap_w / 2.0, cy), accent, 4.0)
-		draw_rect(Rect2(x, 2, cap_w, size.y - 4), Color(0.85, 0.85, 0.88))
+		lo = o.x + bottom + along / 2.0
+		hi = o.x + s.x - top - along / 2.0
+	return {"tex": tex, "across": across, "along": along, "lo": lo, "hi": hi}
+
+
+## The fader of [param part] inside [param area].
+##
+## The guide line takes style.trackColor and style.trackWidth (0 hides it)
+## and runs between style.trackTop and style.trackBottom px from the ends
+## (right and left on a horizontal fader). The part of it below (or left
+## of) the cap's centre is filled with style.color. The cap is
+## style.capImage stretched to the cap size, or a light box without one.
+## [param fill_background] paints [method _fader_background] over [param area]
+## first; a fader + VU paints its whole block instead.
+func _draw_fader(area: Rect2, part: String, fill_background := true) -> void:
+	var accent := _color("color", "primary")
+	var line_color := _color("trackColor", "border")
+	var line_w := maxf(0.0, float(_style_or("trackWidth", 4)))
+	var track_top := float(_style_or("trackTop", 8))
+	var track_bottom := float(_style_or("trackBottom", 8))
+	var g := _fader_geom(area)
+	var across: float = g["across"]
+	var along: float = g["along"]
+	var center := lerpf(g["lo"], g["hi"], _norm(part))
+	var o := area.position
+	var s := area.size
+	if fill_background:
+		draw_rect(area, _fader_background())
+	var cap: Rect2
+	if _vertical():
+		var cx := o.x + s.x / 2.0
+		var y0 := o.y + track_top
+		var y1 := o.y + s.y - track_bottom
+		if line_w > 0.0 and y1 > y0:
+			draw_line(Vector2(cx, y0), Vector2(cx, y1), line_color, line_w)
+			if center < y1:
+				draw_line(Vector2(cx, maxf(center, y0)), Vector2(cx, y1), accent, line_w)
+		cap = Rect2(cx - across / 2.0, center - along / 2.0, across, along)
+	else:
+		var cy := o.y + s.y / 2.0
+		var x0 := o.x + track_bottom
+		var x1 := o.x + s.x - track_top
+		if line_w > 0.0 and x1 > x0:
+			draw_line(Vector2(x0, cy), Vector2(x1, cy), line_color, line_w)
+			if center > x0:
+				draw_line(Vector2(x0, cy), Vector2(minf(center, x1), cy), accent, line_w)
+		cap = Rect2(center - along / 2.0, cy - across / 2.0, along, across)
+	if g["tex"]:
+		draw_texture_rect(g["tex"], cap, false)
+	else:
+		draw_rect(cap, Color(0.85, 0.85, 0.88))
 
 
 func _knob_radius() -> float:
@@ -421,27 +559,30 @@ func _draw_led() -> void:
 ## A row of LED segments that light up from the bottom (or the left, when
 ## the block is wider than tall) with the value. The top style.redCount
 ## segments are red, the style.yellowCount below them yellow, the rest
-## green. Unlit segments stay dim.
-func _draw_meter() -> void:
-	const GAP := 2.0
+## green. Unlit segments stay dim. Drawn inside [param area] from the
+## value of [param part]; [param low_key] is the style key of the green.
+func _draw_meter(area: Rect2, part: String, low_key: String) -> void:
+	var gap := maxf(0.0, float(_style_or("segmentGap", 2)))
 	var count := clampi(int(_style_or("segments", 12)), 2, 60)
 	var red := clampi(int(_style_or("redCount", 1)), 0, count)
 	var yellow := clampi(int(_style_or("yellowCount", 3)), 0, count - red)
-	var low := _color("color", "ok")
+	var low := _color(low_key, "ok")
 	var mid := _color("warnColor", "warning")
 	var high := _color("peakColor", "danger")
-	var lit := roundi(_norm() * count)
+	var lit := roundi(_norm(part) * count)
 	var vertical := _vertical()
-	var length := size.y if vertical else size.x
-	var seg := maxf(1.0, (length - GAP * (count - 1)) / count)
-	draw_rect(Rect2(Vector2.ZERO, size), _color("background", "surface").darkened(0.5))
+	var o := area.position
+	var s := area.size
+	var length := s.y if vertical else s.x
+	var seg := maxf(1.0, (length - gap * (count - 1)) / count)
+	draw_rect(area, _meter_background())
 	for i in count:
 		var c := high if i >= count - red else (mid if i >= count - red - yellow else low)
 		if i >= lit:
 			c = c.darkened(0.8)
-		var along := i * (seg + GAP)
-		var r := Rect2(2, length - along - seg, size.x - 4, seg) if vertical \
-				else Rect2(along, 2, seg, size.y - 4)
+		var along := i * (seg + gap)
+		var r := Rect2(o.x + 2, o.y + length - along - seg, s.x - 4, seg) if vertical \
+				else Rect2(o.x + along, o.y + 2, seg, s.y - 4)
 		draw_rect(r, c)
 
 
@@ -506,7 +647,7 @@ func _draw_panel() -> void:
 	var radius := int(_style("radius", "panel.radius"))
 	box.set_corner_radius_all(radius)
 	draw_style_box(box, Rect2(Vector2.ZERO, size))
-	var title := str(data.get("title", ""))
+	var title := expand(str(data.get("title", "")))
 	if title.is_empty():
 		return
 	var bar := Rect2(0, 0, size.x, minf(size.y, float(GuiTheme.value(pkg_theme, "panel.titleHeight"))))

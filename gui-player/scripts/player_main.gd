@@ -150,4 +150,5 @@ func show_page(id: String) -> void:
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 	_values[widget_id] = value
 	# TODO(guiscript): run widget.on[event] with $value
-	print("%s.%s  value=%s" % [widget_id, event, snappedf(value, 0.001)])
+	var params := GuiPackage.params_for(_page_view.page, widget_id.get_slice(".", 0))
+	print("%s.%s  value=%s  %s" % [widget_id, event, snappedf(value, 0.001), params])

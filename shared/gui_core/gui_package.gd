@@ -45,9 +45,14 @@ static func create(width: int, height: int, orientation := "landscape",
 	}
 
 
+## Columns of a new layout's grid. The column/row link starts on, so the
+## rows follow from the screen shape and the cells are square.
+const NEW_LAYOUT_COLS := 24
+
+
 static func new_layout(id: String, layout_name: String, width: int, height: int,
 		orientation: String) -> Dictionary:
-	return {
+	var layout := {
 		"id": id,
 		"name": layout_name,
 		"screen": {
@@ -57,9 +62,11 @@ static func new_layout(id: String, layout_name: String, width: int, height: int,
 			"fit": "keep",
 			"background": "#1E1E1E",
 		},
-		"grid": GuiGrid.default_grid(width, height),
+		"grid": {"cols": NEW_LAYOUT_COLS, "rows": 1, "square": true},
 		"pages": [new_page("main", "Main")],
 	}
+	layout["grid"]["rows"] = GuiGrid.square_rows(GuiTheme.DEFAULT, layout, NEW_LAYOUT_COLS)
+	return layout
 
 
 ## A new layout made from [param source], rescaled to the new screen, with the
@@ -422,6 +429,30 @@ static func params_for(page: Dictionary, id: String) -> Dictionary:
 	for g in chain:
 		params.merge(g.get("params", {}), true)
 	return params
+
+
+## [param text] with every $name found in [param params] replaced by its
+## value; whole numbers print without ".0" (1, not 1.0). Names not in
+## [param params] stay as written.
+static func expand_params(text: String, params: Dictionary) -> String:
+	if params.is_empty() or not text.contains("$"):
+		return text
+	var out := ""
+	var last := 0
+	for m in RegEx.create_from_string("\\$([A-Za-z_][A-Za-z0-9_]*)").search_all(text):
+		var key := m.get_string(1)
+		if not params.has(key):
+			continue
+		out += text.substr(last, m.get_start() - last) + param_text(params[key])
+		last = m.get_end()
+	return out + text.substr(last)
+
+
+## A param value as it reads in a text: 1.0 -> "1", 1.5 -> "1.5".
+static func param_text(v: Variant) -> String:
+	if v is float and is_equal_approx(v, roundf(v)):
+		return str(int(roundf(v)))
+	return str(v)
 
 
 ## --- files -------------------------------------------------------------------
