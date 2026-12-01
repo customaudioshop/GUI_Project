@@ -55,7 +55,8 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 	var type: String = widget["type"]
 	_heading("%s  (%s)" % [widget["id"], GuiWidgetTypes.info(type).get("name", type)])
 	_text_field("ID", widget["id"], _set_id)
-	_int_field("Column", widget, "col", 0, MAX_CELLS - 1)
+	# Blocks in a scroll area can sit far beyond the screen's columns.
+	_int_field("Column", widget, "col", 0, GuiGrid.MAX_SCROLL_COLS - 1)
 	_int_field("Row", widget, "row", 0, MAX_CELLS - 1)
 	var sizes := GuiWidgetTypes.sizes(type)
 	if strict and not sizes.is_empty():
@@ -73,7 +74,17 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 	for prop: Dictionary in GuiWidgetTypes.info(type).get("props", []):
 		_prop_field(prop)
 
-	if widget.has("children"):
+	if type == "scroll":
+		_heading("Scroll area")
+		_note("Columns is the whole width, screen and beyond. Playing ends at the last block.")
+		var total := _spin(1, GuiGrid.MAX_SCROLL_COLS, 1)
+		total.value = widget.get("grid", {}).get("cols", widget["cw"])
+		total.value_changed.connect(func(v: float) -> void:
+			var g: Dictionary = widget.get_or_add("grid", {})
+			g["cols"] = int(v)
+			_changed())
+		_row("Columns", total)
+	elif widget.has("children"):
 		_heading("Inner grid")
 		_note("Cells inside this %s. Leave as is to line up with the cells around it." % type)
 		var grid: Dictionary = widget.get("grid", {})
@@ -199,6 +210,8 @@ func _prop_field(prop: Dictionary) -> void:
 	var widget := _widget
 	var path: String = prop["key"]
 	var current: Variant = _get_path(widget, path)
+	if current == null:
+		current = _get_path(GuiWidgetTypes.defaults(widget["type"]), path)
 	var theme_path: String = prop.get("theme", "")
 	if current == null and not theme_path.is_empty():
 		current = GuiTheme.value(GuiTheme.of(_pkg), theme_path)

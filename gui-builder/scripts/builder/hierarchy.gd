@@ -4,9 +4,15 @@ extends Tree
 ##
 ## Rows are in the package's order, so a new widget appears at the bottom.
 ## Rows can be dragged: between two rows to reorder, onto a panel or group to
-## put the widget inside it.
+## put the widget inside it. Widgets that can never show on the screen are red.
+## Delete removes the selected row's widget, also one
+## the canvas cannot show (beyond the screen's edge).
+
+const OFF_SCREEN_COLOR := Color(1.0, 0.38, 0.38)
 
 signal picked(widget_id: String)
+## Delete or Backspace was pressed on the selected row.
+signal delete_requested(widget_id: String)
 ## A row was dropped: put [param widget_id] at [param index] in the list of
 ## [param parent_id] ("" is the page).
 signal move_requested(widget_id: String, parent_id: String, index: int)
@@ -14,6 +20,7 @@ signal move_requested(widget_id: String, parent_id: String, index: int)
 var _page: Dictionary
 
 var _items := {}          ## widget id -> TreeItem
+var _off_screen := {}     ## GuiGrid.unreachable result for the page.
 var _syncing := false     ## True while the selection is set from the canvas.
 
 
@@ -25,22 +32,42 @@ func _init() -> void:
 			picked.emit(get_selected().get_metadata(0)))
 
 
-func show_page(page: Dictionary) -> void:
+## [param off_screen]: the ids that cannot show (GuiGrid.unreachable).
+func show_page(page: Dictionary, off_screen := {}) -> void:
 	_page = page
+	_off_screen = off_screen
 	clear()
 	_items.clear()
 	var root := create_item()
 	_add(root, page.get("widgets", []))
 
 
-func _add(parent: TreeItem, widgets: Array) -> void:
+## Adds rows for [param widgets]; returns how many in them (at any depth)
+## cannot show.
+func _add(parent: TreeItem, widgets: Array) -> int:
+	var count := 0
 	for w: Dictionary in widgets:
 		var item := create_item(parent)
 		item.set_text(0, "%s   (%s)" % [w["id"], w["type"]])
 		item.set_metadata(0, w["id"])
 		_items[w["id"]] = item
-		if w.has("children"):
-			_add(item, w["children"])
+		var inside := _add(item, w["children"]) if w.has("children") else 0
+		if _off_screen.has(w["id"]):
+			_mark(item, "%s   — off screen" % item.get_text(0),
+					"Players cannot see or use this: it is outside the screen.\nMove it onto the screen or into a scroll area, or press Delete.")
+			count += 1
+		elif inside > 0:
+			# Marked too, so a closed row does not hide the problem.
+			_mark(item, "%s   — %d off screen inside" % [item.get_text(0), inside],
+					"Some widgets in here are outside the screen.")
+		count += inside
+	return count
+
+
+func _mark(item: TreeItem, text: String, tip: String) -> void:
+	item.set_text(0, text)
+	item.set_custom_color(0, OFF_SCREEN_COLOR)
+	item.set_tooltip_text(0, tip)
 
 
 func show_selection(widget_id: String) -> void:
@@ -53,6 +80,13 @@ func show_selection(widget_id: String) -> void:
 	_syncing = false
 
 
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode in [KEY_DELETE, KEY_BACKSPACE]:
+		if get_selected():
+			delete_requested.emit(get_selected().get_metadata(0))
+		accept_event()
+
+
 ## --- drag to reorder --------------------------------------------------------------
 
 func _get_drag_data(at_position: Vector2) -> Variant:
@@ -60,7 +94,7 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	if item == null:
 		return null
 	var preview := Label.new()
-	preview.text = item.get_text(0)
+	preview.text = str(item.get_metadata(0))
 	set_drag_preview(preview)
 	return {"kind": "hierarchy", "id": item.get_metadata(0)}
 

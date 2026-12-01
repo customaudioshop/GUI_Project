@@ -16,12 +16,18 @@ var layout: Dictionary
 var pkg_theme: Dictionary
 var _views := {}            ## widget id -> GuiWidgetView
 var _rects := {}            ## GuiGrid.layout_page result
+var _interactive := false
+## Scroll area id -> columns scrolled. It outlives build(), and a host that
+## shows several page views can give them all the same Dictionary so the
+## position survives page and layout switches.
+var scroll_state := {}
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
 	page = page_data
 	layout = layout_data
 	pkg_theme = GuiTheme.of(pkg)
+	_interactive = interactive
 	for child in get_children():
 		child.queue_free()
 	_views.clear()
@@ -40,21 +46,24 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 	var backs := widgets.filter(func(w: Dictionary) -> bool: return GuiWidgetTypes.is_back(w["type"]))
 	var rest := widgets.filter(func(w: Dictionary) -> bool: return not GuiWidgetTypes.is_back(w["type"]))
 	for w: Dictionary in backs + rest:
-		var view := GuiWidgetView.new()
+		var view: GuiWidgetView = GuiScrollView.new() if w["type"] == "scroll" else GuiWidgetView.new()
 		view.name = w.get("id", "widget")
 		view.setup(w, pkg_theme, interactive, params)
 		view.widget_event.connect(widget_event.emit)
 		parent.add_child(view)
+		if view is GuiScrollView:
+			view.scrolled.connect(_on_scrolled)
 		_views[w.get("id", "")] = view
 		if w.has("children"):
 			var inner := params.duplicate()
 			inner.merge(w.get("params", {}), true)
-			_add_views(view, w["children"], interactive, inner)
+			var holder: Control = view.content if view is GuiScrollView else view
+			_add_views(holder, w["children"], interactive, inner)
 
 
 ## Works out every rectangle again from the cells and moves the views.
 func relayout() -> void:
-	_rects = GuiGrid.layout_page(pkg_theme, layout, page)
+	_update_rects()
 	_update_params(page.get("widgets", []), {})
 	for id: String in _views:
 		var view: GuiWidgetView = _views[id]
@@ -63,8 +72,65 @@ func relayout() -> void:
 			continue
 		view.position = entry["local"].position
 		view.size = entry["local"].size
+		if view is GuiScrollView:
+			view.set_metrics(entry)
 		view.queue_redraw()
 	queue_redraw()
+
+
+func _update_rects() -> void:
+	_rects = GuiGrid.layout_page(pkg_theme, layout, page, scroll_state, not _interactive)
+
+
+## A scroll area moved itself (arrows, swipe, wheel).
+func _on_scrolled(widget_id: String, cols: float) -> void:
+	scroll_state[widget_id] = cols
+	_update_rects()
+
+
+## Scrolls area [param widget_id] to [param cols] columns, within its limits.
+func set_scroll(widget_id: String, cols: float) -> void:
+	var view := get_view(widget_id) as GuiScrollView
+	if view:
+		view.scroll_to(cols)
+
+
+## Scrolls every area around widget [param widget_id] far enough to show it.
+func reveal(widget_id: String) -> void:
+	var id := widget_id
+	while _rects.has(id) and not id.is_empty():
+		var parent: String = _rects[id]["parent"]
+		var box: Dictionary = _rects.get(parent, {})
+		if box.has("viewport"):
+			var r: Rect2 = _rects[widget_id]["rect"]
+			var view: Rect2 = box["viewport"]
+			var pitch: float = GuiGrid.pitch(box).x
+			var move := 0.0
+			if r.position.x < view.position.x:
+				move = r.position.x - view.position.x
+			elif r.end.x > view.end.x:
+				move = minf(r.end.x - view.end.x, r.position.x - view.position.x)
+			if not is_zero_approx(move):
+				set_scroll(parent, box["scroll_cols"] + move / pitch)
+		id = parent
+
+
+## The part of widget [param widget_id] that shows: its rect cut down to the
+## viewport of every scroll area around it. Empty when scrolled out of sight.
+func visible_rect(widget_id: String) -> Rect2:
+	var entry: Dictionary = _rects.get(widget_id, {})
+	return clip_to_viewports(entry.get("rect", Rect2()), entry.get("parent", ""))
+
+
+## [param r] (page coordinates) cut down to what shows inside container
+## [param container_id].
+func clip_to_viewports(r: Rect2, container_id: String) -> Rect2:
+	var id := container_id
+	while not id.is_empty() and _rects.has(id):
+		if _rects[id].has("viewport"):
+			r = r.intersection(_rects[id]["viewport"])
+		id = _rects[id]["parent"]
+	return r
 
 
 ## Gives every view the merged params of the groups around it again, so a
@@ -98,7 +164,7 @@ func widget_at(point: Vector2, widgets: Variant = null) -> Dictionary:
 		var w: Dictionary = widgets[i]
 		if GuiWidgetTypes.is_back(w["type"]):
 			continue  # backgrounds are picked in the hierarchy, not by clicking
-		if _rects.get(w["id"], {}).get("rect", Rect2()).has_point(point):
+		if visible_rect(w["id"]).has_point(point):
 			return w
 	return {}
 

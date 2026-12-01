@@ -48,6 +48,9 @@ func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
 	mouse_filter = Control.MOUSE_FILTER_STOP if interactive else Control.MOUSE_FILTER_IGNORE
 	if data.has("children") or GuiWidgetTypes.is_back(data.get("type", "")):
 		mouse_filter = Control.MOUSE_FILTER_IGNORE  # children / widgets in front take the touches
+	elif data.get("type", "") in ["label", "led", "meter"]:
+		# They only show things, so a swipe on them scrolls the area behind.
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for part in _parts():
 		_values[part] = float(_range(part).get("default", 0))
 

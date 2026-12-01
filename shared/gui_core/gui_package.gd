@@ -242,6 +242,56 @@ static func group_widgets(pkg: Dictionary, page: Dictionary, ids: Array) -> Dict
 	return group
 
 
+## Puts sibling widgets [param ids] into a new scroll area, with a free row
+## above them (or else below) for its arrows. The area is as wide as they are,
+## cut off at the edge of their grid; what sticks out is reached by scrolling.
+## They keep their ids, so scripts and receive rules still find them.
+## Returns the area, or {} with [param error] filled in.
+static func wrap_in_scroll(pkg: Dictionary, layout: Dictionary, page: Dictionary, ids: Array,
+		error: Array[String] = []) -> Dictionary:
+	var first: Dictionary = locate(page, ids[0]) if not ids.is_empty() else {}
+	if first.is_empty():
+		error.append("Select the widgets to put into a scroll area first.")
+		return {}
+	var list: Array = first["list"]
+	var members := list.filter(func(w: Dictionary) -> bool: return w["id"] in ids)
+	if members.size() != ids.size():
+		error.append("The selected widgets must be on the same grid.")
+		return {}
+	var span := GuiGrid.cells_of(members[0])
+	for w: Dictionary in members:
+		span = span.merge(GuiGrid.cells_of(w))
+	var box: Dictionary = GuiGrid.layout_page(GuiTheme.of(pkg), layout, page)[
+			first["parent"].get("id", "")]
+	var col := clampi(span.position.x, 0, box["cols"] - 1)
+	var width := clampi(span.end.x - col, 1, box["cols"] - col)
+	var area := Rect2i()
+	var side := ""
+	for option: Array in [["top", span.position.y - 1], ["bottom", span.position.y]]:
+		var cells := Rect2i(col, option[1], width, span.size.y + 1)
+		if GuiGrid.fits(box, list, cells, ids):
+			area = cells
+			side = option[0]
+			break
+	if side.is_empty():
+		error.append("A scroll area needs one free row above or below the selection for its arrows.")
+		return {}
+	var scroll := new_widget(pkg, "scroll", area.position.x, area.position.y)
+	scroll["cw"] = area.size.x
+	scroll["ch"] = area.size.y
+	scroll["bar"] = side
+	# Twice the visible width, e.g. 32 channels behind 16.
+	scroll["grid"] = {"cols": mini(maxi(span.end.x - col, width * 2), GuiGrid.MAX_SCROLL_COLS)}
+	var at := list.find(members[0])
+	for w: Dictionary in members:
+		list.erase(w)
+		w["col"] -= col
+		w["row"] -= span.position.y
+		scroll["children"].append(w)
+	list.insert(mini(at, list.size()), scroll)
+	return scroll
+
+
 ## Renames [param widget] to [param new_id]. For a panel or group, ids
 ## inside that start with the old name and "_" get the new name instead
 ## (group1_fader1 -> ch1_fader1), so a renamed strip still duplicates as a
@@ -346,13 +396,19 @@ static func ungroup(page: Dictionary, id: String) -> Array:
 	var g: Dictionary = group.get("grid", {})
 	var scale := Vector2(float(group["cw"]) / int(g.get("cols", group["cw"])),
 			float(group["ch"]) / int(g.get("rows", group["ch"])))
+	var shift := Vector2i(group["col"], group["row"])
+	if group["type"] == "scroll":
+		# Its cells are the outer ones' size; only the arrows' row goes.
+		scale = Vector2.ONE
+		if group.get("bar", "top") == "top":
+			shift.y += 1
 	var children: Array = group["children"]
 	for i in children.size():
 		var w: Dictionary = children[i]
 		var c := GuiGrid.cells_of(w)
 		var pos := (Vector2(c.position) * scale).floor()
 		var end := (Vector2(c.end) * scale).ceil()
-		GuiGrid.set_cells(w, Rect2i(Vector2i(pos) + Vector2i(group["col"], group["row"]),
+		GuiGrid.set_cells(w, Rect2i(Vector2i(pos) + shift,
 				Vector2i(end - pos).max(Vector2i.ONE)))
 		list.insert(index + i, w)
 	return children.map(func(w: Dictionary) -> String: return w["id"])

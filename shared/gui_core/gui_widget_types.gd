@@ -31,6 +31,10 @@ extends RefCounted
 ## "container" marks types that hold other widgets in "children":
 ##   "strict"  children keep to their types' sizes (panel)
 ##   "free"    children take any size (group, i.e. a component's inside)
+##
+## A "scroll" area is a strict container with more columns than it shows
+## (grid "cols"), moved sideways by its arrows and bank buttons, a swipe or the
+## mouse wheel.
 
 const CATEGORIES: Array = [
 	["basic", "Basic"],
@@ -258,6 +262,22 @@ const TYPES := {
 			{"key": "style.background", "label": "Background", "kind": "color", "theme": "panel.background"},
 		],
 		"defaults": {"title": "Panel", "children": []},
+	},
+	"scroll": {
+		"name": "Scroll area", "category": "structure",
+		"size": [8, 5], "container": "strict",
+		"events": [],
+		"props": [
+			{"key": "bar", "label": "Arrows", "kind": "choice", "options": ["top", "bottom", "none"]},
+			{"key": "step", "label": "Arrow step (columns, 0 = half)", "kind": "int", "min": 0, "max": 256},
+			{"key": "bankButtons", "label": "Bank buttons", "kind": "bool"},
+			{"key": "bank", "label": "Bank size (columns, 0 = view)", "kind": "int", "min": 0, "max": 256},
+			{"key": "bankNames", "label": "Bank names (a, b, …)", "kind": "text"},
+			{"key": "style.color", "label": "Arrow color", "kind": "color", "theme": "primary"},
+			{"key": "style.background", "label": "Background", "kind": "color", "theme": "background"},
+		],
+		"defaults": {"bar": "top", "step": 0, "bankButtons": true, "bank": 0, "bankNames": "",
+			"grid": {"cols": 64}, "children": []},
 	},
 	"group": {
 		"name": "Group", "category": "structure", "palette": false,

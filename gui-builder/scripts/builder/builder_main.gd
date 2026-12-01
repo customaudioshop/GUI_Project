@@ -59,6 +59,7 @@ func _build_toolbar() -> void:
 			["Undo", _undo], ["Redo", _redo], [],
 			["Group", _group, "Select several widgets (drag a box over them or Shift+click), then Group (Ctrl+G)"],
 			["Ungroup", _ungroup, "Break the selected group back into its widgets (Ctrl+Shift+G)"],
+			["Scroll area", _wrap_in_scroll, "Put the selection into a scroll area with arrows and bank buttons, e.g. 32 channels behind 16"],
 			["Duplicate", _duplicate, "Copy the selection into the nearest free cells; a group's names and numbers go up by one (Ctrl+D)"], [],
 			["Resolution", _ask_resolution], [],
 			["Play", _play, "Try this layout as the Player runs it, without saving (F5)"], []]:
@@ -96,7 +97,7 @@ func _build_toolbar() -> void:
 	_page_select.focus_mode = Control.FOCUS_NONE
 	_page_select.item_selected.connect(func(i: int) -> void:
 		_canvas.show_page(pkg, _layout(), i)
-		_hierarchy.show_page(_canvas.page()))
+		_show_hierarchy())
 	bar.add_child(_page_select)
 	var add_page := Button.new()
 	add_page.text = "+ Page"
@@ -140,8 +141,11 @@ func _build_work_area() -> void:
 	tree_heading.text = "  Hierarchy"
 	palette.add_child(tree_heading)
 	_hierarchy.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_hierarchy.picked.connect(func(id: String) -> void: _canvas.select(id))
+	_hierarchy.picked.connect(func(id: String) -> void:
+		_canvas.select(id)
+		_canvas.reveal(id))
 	_hierarchy.move_requested.connect(_move_widget)
+	_hierarchy.delete_requested.connect(_delete_from_hierarchy)
 	palette.add_child(_hierarchy)
 	row.add_child(_padded(palette))
 
@@ -242,9 +246,14 @@ func _refresh_all(page_index: int) -> void:
 	page_index = clampi(page_index, 0, pages.size() - 1)
 	_page_select.selected = page_index
 	_canvas.show_page(pkg, _layout(), page_index)
-	_hierarchy.show_page(_canvas.page())
+	_show_hierarchy()
 	_on_selection(_canvas.selected_id)
 	_update_status()
+
+
+func _show_hierarchy() -> void:
+	_hierarchy.show_page(_canvas.page(),
+			GuiGrid.unreachable(GuiTheme.of(pkg), _layout(), _canvas.page()))
 
 
 ## Remembers the package as it is now, after an edit.
@@ -256,7 +265,7 @@ func _record() -> void:
 	_history_at = _history.size() - 1
 	_update_status()
 	if not _canvas.layout.is_empty():
-		_hierarchy.show_page(_canvas.page())
+		_show_hierarchy()
 		_hierarchy.show_selection(_canvas.selected_id)
 
 
@@ -310,6 +319,16 @@ func _ungroup() -> void:
 	_record()
 
 
+func _wrap_in_scroll() -> void:
+	var error: Array[String] = []
+	var area := GuiPackage.wrap_in_scroll(pkg, _layout(), _canvas.page(), _canvas.selected_ids,
+			error)
+	if area.is_empty():
+		OS.alert(error[0], "Scroll area")
+		return
+	_after_structure_change(area["id"])
+
+
 ## Copies the selected widget or group next to itself, renumbering ids and
 ## params (ch1 -> ch2). See GuiPackage.duplicate_widget.
 func _duplicate() -> void:
@@ -318,6 +337,23 @@ func _duplicate() -> void:
 	var copy := GuiPackage.duplicate_widget(pkg, _layout(), _canvas.page(), _canvas.selected_id)
 	if not copy.is_empty():
 		_after_structure_change(copy["id"])
+
+
+## Delete in the hierarchy. The row above in the same list (else the one
+## below, else the container) is selected next, so pressing Delete again
+## carries on: from the last channel upwards.
+func _delete_from_hierarchy(widget_id: String) -> void:
+	var at := GuiPackage.locate(_canvas.page(), widget_id)
+	if at.is_empty():
+		return
+	var list: Array = at["list"]
+	var index := list.find(at["widget"])
+	list.remove_at(index)
+	var next: String = at["parent"].get("id", "")
+	if not list.is_empty():
+		next = list[maxi(0, index - 1)]["id"]
+	_canvas.select_many([])
+	_after_structure_change(next)
 
 
 ## A row dragged in the hierarchy: reorder, or move into or out of a
@@ -335,6 +371,7 @@ func _move_widget(widget_id: String, parent_id: String, index: int) -> void:
 func _after_structure_change(select_id: String) -> void:
 	_canvas.show_page(pkg, _layout(), _canvas.page_index)
 	_canvas.select(select_id)
+	_canvas.reveal(select_id)
 	_record()
 
 

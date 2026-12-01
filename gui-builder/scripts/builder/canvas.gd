@@ -7,6 +7,10 @@ extends Control
 ## would break that, the block is outlined in red and snaps back on release.
 ## A drop shows a ghost of the cells the new block will take.
 ##
+## The device cannot show what lies outside its screen, so when widgets are out
+## of reach (GuiGrid.unreachable) the canvas says so and marks the edges they
+## are beyond. A click on that banner selects them, ready for Delete.
+##
 ## Widgets on the page do not take the mouse here; this control hit-tests them
 ## itself so a click can mean "select" or "move" rather than "press".
 ##
@@ -15,6 +19,9 @@ extends Control
 ## panel or group, Shift+click adds or removes siblings, and dragging from an
 ## empty spot draws a box that selects every block it touches.
 
+## A scroll area here (arrows, bank buttons, wheel) scrolls only the view; the
+## position is not saved.
+
 ## A finished edit (drop, move, resize, delete). The main screen records it
 ## for undo.
 signal edited
@@ -22,6 +29,7 @@ signal edited
 signal selection_changed(widget_id: String)
 
 const MARGIN := 40.0
+const TOP_MARGIN := 70.0      ## Room above the screen for the warning banner.
 const HANDLE := 14.0          ## Resize handle size in screen pixels.
 const SELECT_COLOR := Color(1.0, 0.75, 0.2)
 const GROUP_COLOR := Color(0.4, 0.7, 1.0, 0.6)
@@ -51,6 +59,8 @@ var _drop_ghost := {}              ## {"parent", "cells"} while dragging from th
 var _marquee := Rect2()            ## Selection box in page coordinates.
 var _marquee_parent := ""          ## The container whose blocks the box selects.
 var _marquee_base: Array[String] = []  ## Already selected when the box started (Shift).
+var _banner := Rect2()             ## The off-screen warning, in canvas pixels.
+var _banner_ids: Array[String] = []    ## What a click on it selects.
 
 
 func _ready() -> void:
@@ -94,6 +104,12 @@ func refresh_widget(_widget_id: String) -> void:
 	_overlay.queue_redraw()
 
 
+## Scrolls the areas around [param widget_id] so it can be seen.
+func reveal(widget_id: String) -> void:
+	_page_view.reveal(widget_id)
+	_overlay.queue_redraw()
+
+
 ## True when the widget's container keeps blocks to their types' sizes.
 func is_strict(widget_id: String) -> bool:
 	return _box(_parent_id(widget_id)).get("strict", true)
@@ -107,6 +123,11 @@ func _find(widget_id: String) -> Dictionary:
 
 func _rect(widget_id: String) -> Rect2:
 	return _page_view.rects().get(widget_id, {}).get("rect", Rect2())
+
+
+## The part of the widget not scrolled out of sight.
+func _shown(widget_id: String) -> Rect2:
+	return _page_view.visible_rect(widget_id)
 
 
 func _parent_id(widget_id: String) -> String:
@@ -129,11 +150,11 @@ func _layout() -> void:
 	if pkg.is_empty():
 		return
 	var base := Vector2(GuiPackage.screen_size(layout))
-	var room := size - Vector2(MARGIN, MARGIN) * 2.0
+	var room := size - Vector2(MARGIN * 2.0, TOP_MARGIN + MARGIN)
 	# TODO(canvas): mouse-wheel zoom and panning
 	_zoom = maxf(0.05, minf(room.x / base.x, room.y / base.y))
 	_page_view.scale = Vector2(_zoom, _zoom)
-	_page_view.position = ((size - base * _zoom) / 2.0).floor()
+	_page_view.position = (Vector2(0, TOP_MARGIN - MARGIN) / 2.0 + (size - base * _zoom) / 2.0).floor()
 	_overlay.position = Vector2.ZERO
 	_overlay.size = size
 	queue_redraw()
@@ -175,21 +196,86 @@ func _draw_overlay() -> void:
 	# Groups are invisible on the device, so outline them here.
 	GuiPackage.walk(page()["widgets"], func(w: Dictionary) -> void:
 		if w["type"] == "group":
-			_overlay.draw_rect(_to_screen(_rect(w["id"])), GROUP_COLOR, false, 1.0))
+			_outline(_shown(w["id"]), GROUP_COLOR, 1.0))
 	_draw_conflicts()
 
 	var color := SELECT_COLOR if _drag_ok else BAD_COLOR
 	for id in selected_ids:
-		_overlay.draw_rect(_to_screen(_rect(id)), color, false, 2.0)
-	if selected_ids.size() == 1:
-		_overlay.draw_rect(_handle_rect(_to_screen(_rect(selected_id))), color)
+		_outline(_shown(id), color, 2.0)
+	if selected_ids.size() == 1 and _shown(selected_id).has_area():
+		_overlay.draw_rect(_handle_rect(_to_screen(_shown(selected_id))), color)
 
 	if not _drop_ghost.is_empty():
 		var r := GuiGrid.cell_rect(_box(_drop_ghost["parent"]), _drop_ghost["cells"])
-		_overlay.draw_rect(_to_screen(r), GHOST_COLOR)
+		r = _page_view.clip_to_viewports(r, _drop_ghost["parent"])
+		if r.has_area():
+			_overlay.draw_rect(_to_screen(r), GHOST_COLOR)
 	if _drag == Drag.MARQUEE:
 		_overlay.draw_rect(_to_screen(_marquee), MARQUEE_COLOR)
 		_overlay.draw_rect(_to_screen(_marquee), SELECT_COLOR, false, 1.0)
+	_draw_off_screen_warning()
+
+
+## A red bar on each screen edge that widgets lie beyond, and a banner above
+## the screen saying how many there are and what to do. A group that is out is
+## counted once, not again for everything in it.
+func _draw_off_screen_warning() -> void:
+	var out := GuiGrid.unreachable(GuiTheme.of(pkg), layout, page())
+	_banner = Rect2()
+	_banner_ids.clear()
+	if out.is_empty():
+		return
+	var screen := Rect2(Vector2.ZERO, Vector2(GuiPackage.screen_size(layout)))
+	var blocks: Array[String] = []
+	var sides := {}
+	for id: String in out:
+		if not out.has(_parent_id(id)):
+			blocks.append(id)
+		var r: Rect2 = out[id]
+		if r.end.x > screen.end.x + 0.5:
+			sides[SIDE_RIGHT] = true
+		if r.position.x < -0.5:
+			sides[SIDE_LEFT] = true
+		if r.end.y > screen.end.y + 0.5:
+			sides[SIDE_BOTTOM] = true
+		if r.position.y < -0.5:
+			sides[SIDE_TOP] = true
+
+	# Only blocks on one grid can be selected together: those beside the first.
+	_banner_ids.assign(blocks.filter(func(id: String) -> bool:
+		return _parent_id(id) == _parent_id(blocks[0])))
+
+	var s := _to_screen(screen)
+	var bars := {
+		SIDE_LEFT: Rect2(s.position.x - 8, s.position.y, 8, s.size.y),
+		SIDE_RIGHT: Rect2(s.end.x, s.position.y, 8, s.size.y),
+		SIDE_TOP: Rect2(s.position.x, s.position.y - 8, s.size.x, 8),
+		SIDE_BOTTOM: Rect2(s.position.x, s.end.y, s.size.x, 8),
+	}
+	for side: int in sides:
+		_overlay.draw_rect(bars[side], BAD_COLOR)
+
+	var lines := [
+		"%d widget%s off screen (red in the Hierarchy). Players cannot see or use %s." % [
+				blocks.size(), " is" if blocks.size() == 1 else "s are",
+				"it" if blocks.size() == 1 else "them"],
+		"Click here to select %s, then press Delete to remove. (Or move into the screen or a Scroll area.)" % (
+				"it" if blocks.size() == 1 else "them"),
+	]
+	var font := get_theme_default_font()
+	var font_size := 15
+	var width := 0.0
+	for line: String in lines:
+		width = maxf(width, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	var box := Rect2((_overlay.size.x - width) / 2.0 - 12, 6, width + 24,
+			lines.size() * (font_size + 6) + 16)
+	_banner = box
+	_overlay.draw_rect(box, Color(0.45, 0.08, 0.08, 0.95))
+	_overlay.draw_rect(box, BAD_COLOR, false, 1.0)
+	for i in lines.size():
+		_overlay.draw_string(font, box.position + Vector2(12, 8 + font.get_ascent(font_size)
+				+ i * (font_size + 6)), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size,
+				Color.WHITE)
 
 
 func _draw_grid(container_id: String, color: Color) -> void:
@@ -199,14 +285,20 @@ func _draw_grid(container_id: String, color: Color) -> void:
 	for row in box["rows"]:
 		for col in box["cols"]:
 			var r := GuiGrid.cell_rect(box, Rect2i(col, row, 1, 1))
-			_overlay.draw_rect(_to_screen(r), color, false, 1.0)
+			_outline(_page_view.clip_to_viewports(r, container_id), color, 1.0)
+
+
+## Outlines [param r] (page coordinates), unless nothing of it shows.
+func _outline(r: Rect2, color: Color, width: float) -> void:
+	if r.has_area():
+		_overlay.draw_rect(_to_screen(r), color, false, width)
 
 
 ## Blocks that overlap or stick out (hand-edited or migrated packages).
 func _draw_conflicts() -> void:
 	var check := func(container_id: String) -> void:
 		for id in GuiGrid.conflicts(_box(container_id), _list(container_id)):
-			_overlay.draw_rect(_to_screen(_rect(id)).grow(-2), BAD_COLOR, false, 2.0)
+			_outline(_shown(id).grow(-2.0 / _zoom), BAD_COLOR, 2.0)
 	check.call("")
 	GuiPackage.walk(page()["widgets"], func(w: Dictionary) -> void:
 		if w.has("children"):
@@ -222,8 +314,16 @@ func _handle_rect(screen_rect: Rect2) -> Rect2:
 func _gui_input(event: InputEvent) -> void:
 	if pkg.is_empty():
 		return
+	if _scroll_wheel(event):
+		accept_event()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
+		if event.pressed and _banner.has_point(event.position):
+			grab_focus()
+			select_many(_banner_ids)
+		elif event.pressed and _press_scroll_button(event.position):
+			grab_focus()
+		elif event.pressed:
 			grab_focus()
 			if event.double_click:
 				_enter_container(event.position)
@@ -252,13 +352,82 @@ func _notification(what: int) -> void:
 		_overlay.queue_redraw()
 
 
+## --- scroll areas ----------------------------------------------------------
+
+## The innermost scroll area under [param p] (page coordinates), or null.
+func _scroll_at(p: Vector2) -> GuiScrollView:
+	var found: GuiScrollView = null
+	var list: Array = page()["widgets"]
+	while true:
+		var hit := _page_view.widget_at(p, list)
+		if hit.is_empty() or not hit.has("children"):
+			return found
+		if hit["type"] == "scroll":
+			found = _page_view.get_view(hit["id"]) as GuiScrollView
+		list = hit["children"]
+	return found
+
+
+## A click on a scroll area's arrow or bank button scrolls it. The rest of the
+## bar selects and moves the area like any block.
+func _press_scroll_button(screen_pos: Vector2) -> bool:
+	var p := _to_page(screen_pos)
+	var area := _scroll_at(p)
+	if area == null:
+		return false
+	var id: String = area.data["id"]
+	var target := area.button_target(p - _rect(id).position)
+	if target < 0.0:
+		return false
+	_scroll(area, target)
+	return true
+
+
+## Over a scroll area any wheel or two-finger pan scrolls it.
+func _scroll_wheel(event: InputEvent) -> bool:
+	if not (event is InputEventMouseButton or event is InputEventPanGesture):
+		return false
+	var direction := GuiScrollView.wheel_direction(event, true)
+	if is_zero_approx(direction):
+		return false
+	var area := _scroll_at(_to_page(event.position))
+	if area == null:
+		return false
+	var step := direction * (0.5 if event is InputEventPanGesture else 2.0)
+	_scroll(area, _scroll_cols(area) + step)
+	return true
+
+
+func _scroll_cols(area: GuiScrollView) -> float:
+	return _box(area.data["id"]).get("scroll_cols", 0.0)
+
+
+func _scroll(area: GuiScrollView, cols: float) -> void:
+	var id: String = area.data["id"]
+	var before: float = _box(id).get("scroll_px", 0.0)
+	_page_view.set_scroll(id, cols)
+	# Blocks being dragged inside keep following the mouse.
+	if _drag in [Drag.MOVE, Drag.RESIZE] and _is_inside(selected_id, id):
+		_drag_from.x -= _box(id).get("scroll_px", 0.0) - before
+	_overlay.queue_redraw()
+
+
+func _is_inside(widget_id: String, container_id: String) -> bool:
+	var id := _parent_id(widget_id)
+	while not id.is_empty():
+		if id == container_id:
+			return true
+		id = _parent_id(id)
+	return false
+
+
 ## What a plain click at [param page_pos] picks: inside the container that
 ## holds the current selection when the click lands in it, otherwise the
 ## outermost widget.
 func _pick(page_pos: Vector2) -> Dictionary:
 	if not selected_id.is_empty():
 		var parent := _parent_id(selected_id)
-		if not parent.is_empty() and _rect(parent).has_point(page_pos):
+		if not parent.is_empty() and _shown(parent).has_point(page_pos):
 			var hit := _page_view.widget_at(page_pos, _list(parent))
 			if not hit.is_empty():
 				return hit
@@ -267,8 +436,8 @@ func _pick(page_pos: Vector2) -> Dictionary:
 
 func _begin_drag(screen_pos: Vector2, add: bool) -> void:
 	if selected_ids.size() == 1:
-		var r := _to_screen(_rect(selected_id))
-		if _handle_rect(r).grow(4).has_point(screen_pos):
+		var r := _to_screen(_shown(selected_id))
+		if _shown(selected_id).has_area() and _handle_rect(r).grow(4).has_point(screen_pos):
 			_start(Drag.RESIZE, screen_pos)
 			return
 	var hit := _pick(_to_page(screen_pos))
@@ -329,7 +498,7 @@ func _continue_marquee(screen_pos: Vector2) -> void:
 	var box := _marquee.abs()
 	var ids: Array[String] = _marquee_base.duplicate()
 	for w: Dictionary in _list(_marquee_parent):
-		if box.intersects(_rect(w["id"])) and not w["id"] in ids:
+		if box.intersects(_shown(w["id"])) and not w["id"] in ids:
 			ids.append(w["id"])
 	select_many(ids)
 

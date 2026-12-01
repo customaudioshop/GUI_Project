@@ -21,6 +21,7 @@ var pkg: Dictionary
 var layout: Dictionary
 var page_id := ""
 var _values := {}          ## widget id (or "id.part") -> last value, kept across layout switches
+var _scroll := {}          ## scroll area id -> columns scrolled, kept likewise
 var _page_view: GuiPageView
 var _open_dialog := FileDialog.new()
 
@@ -78,6 +79,7 @@ func _open(path: String) -> bool:
 	pkg = loaded
 	GuiAssets.base_dir = path.get_base_dir()
 	_values.clear()
+	_scroll.clear()
 	_set_orientation_policy()
 	_use_layout(GuiPackage.pick_layout(pkg, Vector2(get_window().size)))
 	show_page(layout["pages"][0]["id"])
@@ -136,6 +138,7 @@ func show_page(id: String) -> void:
 	if _page_view:
 		_page_view.queue_free()
 	_page_view = GuiPageView.new()
+	_page_view.scroll_state = _scroll
 	_page_view.widget_event.connect(_on_widget_event)
 	add_child(_page_view)
 	_page_view.build(pkg, layout, page, true)

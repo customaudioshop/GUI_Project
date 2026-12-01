@@ -68,12 +68,24 @@ static func _content_size(theme: Dictionary, layout: Dictionary) -> Vector2:
 	return (Vector2(GuiPackage.screen_size(layout)) - Vector2(pad, pad) * 2.0).max(Vector2.ONE)
 
 
+## The most columns a scroll area can hold.
+const MAX_SCROLL_COLS := 256
+
+
 ## Every rectangle on [param page]:
 ##   "" -> the page's box
 ##   widget id -> {"rect": Rect2 in page coordinates, "local": Rect2 relative
 ##     to the parent's rect, "parent": parent id ("" for the page)}, plus the
 ##     box fields when the widget is a container.
-static func layout_page(theme: Dictionary, layout: Dictionary, page: Dictionary) -> Dictionary:
+##
+## A scroll area's entry also has "viewport" and "bar" (page coordinates; the
+## bar is empty without arrows), "scroll_cols" (how far it is scrolled),
+## "max_cols" (how far it can go) and "view_cols". [param scroll] is widget
+## id -> columns scrolled; rects inside come out moved by that much. With
+## [param editing] (the Builder) a scroll area is as wide as its grid's
+## "cols"; without it (playing) it ends at its last block.
+static func layout_page(theme: Dictionary, layout: Dictionary, page: Dictionary,
+		scroll := {}, editing := true) -> Dictionary:
 	var screen := Vector2(GuiPackage.screen_size(layout))
 	var g: Dictionary = layout.get("grid", {})
 	var pad := float(g.get("padding", theme["padding"]))
@@ -89,20 +101,26 @@ static func layout_page(theme: Dictionary, layout: Dictionary, page: Dictionary)
 	if g.get("square", false):
 		_make_square(page_box)
 	var out := {"": page_box}
-	_place(theme, page.get("widgets", []), page_box, "", out)
+	_place(theme, page.get("widgets", []), page_box, "", out, scroll, editing)
 	return out
 
 
-static func _place(theme: Dictionary, list: Array, box: Dictionary, parent_id: String, out: Dictionary) -> void:
+static func _place(theme: Dictionary, list: Array, box: Dictionary, parent_id: String,
+		out: Dictionary, scroll: Dictionary, editing: bool) -> void:
 	for w: Dictionary in list:
 		var r := cell_rect(box, cells_of(w))
 		if GuiWidgetTypes.is_back(w["type"]) and w.get("area", "full") == "full":
 			r = box.get("fill", box["rect"])  # the whole page, or a panel below its title
-		var entry := {"rect": r, "local": Rect2(r.position - box["rect"].position, r.size),
+		# "local" does not change when a scroll area around it scrolls.
+		var origin: Vector2 = box["rect"].position - Vector2(box.get("scroll_px", 0.0), 0.0)
+		var entry := {"rect": r, "local": Rect2(r.position - origin, r.size),
 			"parent": parent_id}
 		if w.has("children"):
-			entry.merge(_inner_box(theme, w, r, box))
-			_place(theme, w["children"], entry, w["id"], out)
+			if w["type"] == "scroll":
+				entry.merge(_scroll_box(w, r, box, float(scroll.get(w["id"], 0.0)), editing))
+			else:
+				entry.merge(_inner_box(theme, w, r, box))
+			_place(theme, w["children"], entry, w["id"], out, scroll, editing)
 		out[w["id"]] = entry
 
 
@@ -128,6 +146,87 @@ static func _inner_box(theme: Dictionary, w: Dictionary, r: Rect2, outer: Dictio
 		"gap": float(g.get("gap", outer["gap"])),
 		"strict": GuiWidgetTypes.container(w["type"]) == "strict",
 	}
+
+
+## The grid inside scroll area [param w]: columns as wide as the ones around
+## it, more of them than it shows. With arrows ("bar": "top" or "bottom") one
+## row of the block holds the bar and the rest line up with the outer rows.
+static func _scroll_box(w: Dictionary, r: Rect2, outer: Dictionary, scrolled: float,
+		editing: bool) -> Dictionary:
+	var g: Dictionary = w.get("grid", {})
+	var gap := float(g.get("gap", outer["gap"]))
+	var view_cols := maxi(1, int(w.get("cw", 1)))
+	var tall := maxi(1, int(w.get("ch", 1)))
+	var cell := Vector2((r.size.x - gap * (view_cols - 1)) / view_cols,
+			(r.size.y - gap * (tall - 1)) / tall).max(Vector2.ONE)
+	var side := str(w.get("bar", "top")) if tall > 1 else "none"
+	var rows := tall if side == "none" else tall - 1
+	var view := r
+	var bar := Rect2()
+	if side != "none":
+		view.size.y = r.size.y - cell.y - gap
+		bar = Rect2(r.position, Vector2(r.size.x, cell.y))
+		if side == "bottom":
+			bar.position.y = r.end.y - cell.y
+		else:
+			view.position.y = r.position.y + cell.y + gap
+	var used := view_cols
+	for child: Dictionary in w["children"]:
+		if not GuiWidgetTypes.is_back(child["type"]):
+			used = maxi(used, cells_of(child).end.x)
+	var cols := used
+	if editing:
+		cols = maxi(used, mini(int(g.get("cols", view_cols)), MAX_SCROLL_COLS))
+	var max_cols := cols - view_cols
+	scrolled = clampf(scrolled, 0.0, max_cols)
+	var px := scrolled * (cell.x + gap)
+	return {
+		"content": Rect2(view.position - Vector2(px, 0),
+				Vector2(cols * cell.x + gap * (cols - 1), view.size.y)),
+		"fill": view,
+		"cols": cols,
+		"rows": rows,
+		"gap": gap,
+		"strict": true,
+		"viewport": view,
+		"bar": bar,
+		"scroll_px": px,
+		"scroll_cols": scrolled,
+		"max_cols": max_cols,
+		"view_cols": view_cols,
+	}
+
+
+## Widgets on [param page] that can never be shown whole: they reach past the
+## screen's edge, or past a scroll area further than it can scroll. Whatever a
+## scroll area can bring into view counts as on screen. Returns widget id ->
+## Rect2 (page coordinates, nothing scrolled).
+static func unreachable(theme: Dictionary, layout: Dictionary, page: Dictionary) -> Dictionary:
+	var rects := layout_page(theme, layout, page)
+	var out := {}
+	_find_unreachable(page.get("widgets", []), rects, rects[""]["rect"], out)
+	return out
+
+
+## [param region] is the area, with nothing scrolled, that the widgets of
+## [param list] can be seen in.
+static func _find_unreachable(list: Array, rects: Dictionary, region: Rect2, out: Dictionary) -> void:
+	for w: Dictionary in list:
+		var entry: Dictionary = rects[w["id"]]
+		var r: Rect2 = entry["rect"]
+		# A full-area background follows its container, wherever its cells are.
+		var follows: bool = GuiWidgetTypes.is_back(w["type"]) and w.get("area", "full") == "full"
+		if not follows and not region.grow(0.5).encloses(r):
+			out[w["id"]] = r
+		if not w.has("children"):
+			continue
+		var inner := region
+		if entry.has("viewport"):
+			# What shows of the window, stretched by how far it can scroll.
+			inner = region.intersection(entry["viewport"])
+			if inner.has_area():
+				inner.size.x += entry["max_cols"] * pitch(entry).x
+		_find_unreachable(w["children"], rects, inner, out)
 
 
 static func cells_of(w: Dictionary) -> Rect2i:

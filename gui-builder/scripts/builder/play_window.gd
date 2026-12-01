@@ -15,6 +15,7 @@ const LOG_LIMIT := 200
 var _pkg: Dictionary
 var _layout: Dictionary
 var _values := {}           ## widget id (or "id.part") -> last value
+var _scroll := {}           ## scroll area id -> columns scrolled
 var _page_select := OptionButton.new()
 var _stage := Control.new() ## Holds the page, scaled to fit.
 var _page_view: GuiPageView
@@ -84,6 +85,7 @@ func _show_page(index: int) -> void:
 	if _page_view:
 		_page_view.queue_free()
 	_page_view = GuiPageView.new()
+	_page_view.scroll_state = _scroll
 	_page_view.widget_event.connect(_on_widget_event)
 	_stage.add_child(_page_view)
 	_page = _layout["pages"][index]
