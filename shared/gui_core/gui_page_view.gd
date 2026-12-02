@@ -10,6 +10,9 @@ extends Control
 ## cells, grids or the theme, call relayout().
 
 signal widget_event(widget_id: String, event: String, value: float)
+## A pressed widget has the action "go to page" / "quit the app" (its "action").
+signal page_requested(page_id: String)
+signal quit_requested
 
 var page: Dictionary
 var layout: Dictionary
@@ -49,7 +52,7 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 		var view: GuiWidgetView = GuiScrollView.new() if w["type"] == "scroll" else GuiWidgetView.new()
 		view.name = w.get("id", "widget")
 		view.setup(w, pkg_theme, interactive, params)
-		view.widget_event.connect(widget_event.emit)
+		view.widget_event.connect(_on_widget_event)
 		parent.add_child(view)
 		if view is GuiScrollView:
 			view.scrolled.connect(_on_scrolled)
@@ -59,6 +62,19 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 			inner.merge(w.get("params", {}), true)
 			var holder: Control = view.content if view is GuiScrollView else view
 			_add_views(holder, w["children"], interactive, inner)
+
+
+func _on_widget_event(widget_id: String, event: String, value: float) -> void:
+	widget_event.emit(widget_id, event, value)
+	if event != "press" or not _interactive:
+		return
+	var found := GuiPackage.locate(page, widget_id)
+	var action: Dictionary = found["widget"].get("action", {}) if not found.is_empty() else {}
+	match action.get("type", ""):
+		"page":
+			page_requested.emit(str(action.get("page", "")))
+		"quit":
+			quit_requested.emit()
 
 
 ## Works out every rectangle again from the cells and moves the views.

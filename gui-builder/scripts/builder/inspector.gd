@@ -36,6 +36,8 @@ var _pkg: Dictionary
 var _layout: Dictionary
 var _page: Dictionary
 var _strict := true
+var _scripting := GuiScripting.new()
+var _scripting_on := false   ## False without the .NET build of Godot.
 
 
 ## [param strict]: the widget's container keeps blocks to their types' sizes.
@@ -46,6 +48,8 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 	_page = page
 	_widget = widget
 	_strict = strict
+	_scripting = GuiScripting.new()
+	_scripting_on = _scripting.setup(pkg)
 	for child in get_children():
 		child.queue_free()
 	if widget.is_empty():
@@ -73,6 +77,9 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 
 	for prop: Dictionary in GuiWidgetTypes.info(type).get("props", []):
 		_prop_field(prop)
+
+	if type in ["button", "image"]:
+		_action_section()
 
 	if type == "scroll":
 		_heading("Scroll area")
@@ -137,7 +144,7 @@ func _value_sections(holder: Dictionary, part: String) -> void:
 		if not inherited.is_empty():
 			_note("Also available: " + ", ".join(inherited.keys().map(func(k: String) -> String: return "$" + k)))
 		for event_name: String in GuiWidgetTypes.events(_widget["type"]):
-			_script_field(event_name, holder["on"])
+			_script_field(event_name, holder["on"], part)
 
 	if holder.has("receive"):
 		_heading(prefix + "Receive")
@@ -247,6 +254,47 @@ func _prop_field(prop: Dictionary) -> void:
 			c.popup_closed.connect(func() -> void:
 				apply.call("#" + c.color.to_html(c.color.a < 1.0)))
 			_row(prop["label"], c)
+
+
+## What pressing the widget does by itself: go to a page, or quit the app.
+func _action_section() -> void:
+	var widget := _widget
+	_heading("When pressed")
+	_note("Needs no script. Anything else to send is under Send.")
+	var action: Dictionary = widget.get("action", {})
+	var kinds := ["nothing", "go to page", "quit the app"]
+	var current := {"page": 1, "quit": 2}.get(action.get("type", ""), 0) as int
+	var kind := OptionButton.new()
+	for k: String in kinds:
+		kind.add_item(k)
+	kind.selected = current
+	var pages: Array = _layout["pages"]
+	var target := OptionButton.new()
+	for page: Dictionary in pages:
+		target.add_item(page["name"])
+	var chosen := 0
+	for i in pages.size():
+		if pages[i]["id"] == action.get("page"):
+			chosen = i
+	target.selected = chosen
+	target.visible = current == 1
+	var apply := func() -> void:
+		match kind.selected:
+			1:
+				widget["action"] = {"type": "page", "page": pages[target.selected]["id"]}
+			2:
+				widget["action"] = {"type": "quit"}
+			_:
+				widget.erase("action")
+		target.visible = kind.selected == 1
+		_changed_for(widget)
+	kind.item_selected.connect(func(_i: int) -> void: apply.call())
+	target.item_selected.connect(func(_i: int) -> void: apply.call())
+	_row("Action", kind)
+	_row("Page", target)
+	# A page-less button that shows "go to page" must still store a target.
+	if current == 1 and not action.has("page"):
+		apply.call()
 
 
 ## The block sizes the type comes in, e.g. "1 x 3".
@@ -457,14 +505,31 @@ func _number_field(label: String, dict: Dictionary, key: String) -> void:
 	_row(label, s)
 
 
-func _script_field(event_name: String, on: Dictionary) -> void:
+func _script_field(event_name: String, on: Dictionary, part := "") -> void:
 	var l := Label.new()
 	l.text = "on " + event_name
 	add_child(l)
 	var t := TextEdit.new()
 	t.text = on.get(event_name, "")
 	t.custom_minimum_size = Vector2(FIELD_WIDTH, 90)
-	# TODO(guiscript): check with ScriptChecker and show errors inline
+	add_child(t)
+	var problems := Label.new()
+	problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	problems.custom_minimum_size.x = FIELD_WIDTH
+	var widget_id: String = _widget["id"] + ("." + part if not part.is_empty() else "")
+	var variables := GuiScripting.variable_names(_page, widget_id)
+	# Shown while typing, so a mistake is seen before the script is tried.
+	var show_problems := func() -> void:
+		var lines := PackedStringArray()
+		var clean := true
+		for d: Dictionary in _scripting.check(t.text, variables):
+			clean = clean and d["severity"] != "error"
+			lines.append("line %d: %s  (%s)" % [d["line"], d["message"], d["code"]])
+		problems.text = "\n".join(lines)
+		problems.add_theme_color_override("font_color",
+				Color(1.0, 0.45, 0.45) if not clean else Color(0.95, 0.8, 0.4))
+		t.add_theme_color_override("font_color", Color(1.0, 0.6, 0.6) if not clean else Color(1, 1, 1))
+	t.text_changed.connect(show_problems)
 	t.focus_exited.connect(func() -> void:
 		var src := t.text.strip_edges()
 		if src == on.get(event_name, ""):
@@ -474,7 +539,11 @@ func _script_field(event_name: String, on: Dictionary) -> void:
 		else:
 			on[event_name] = src
 		_changed())
-	add_child(t)
+	add_child(problems)
+	if _scripting_on:
+		show_problems.call()
+	elif not on.get(event_name, "").is_empty():
+		problems.text = "Not checked: needs the .NET build of Godot."
 
 
 func _set_id(new_id: String) -> void:

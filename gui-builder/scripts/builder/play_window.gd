@@ -7,8 +7,8 @@ extends Window
 ## Values carry over between pages, as in the Player. Every widget event is
 ## listed at the bottom so the user can see what would be sent.
 ##
-## Rough frame: events are only listed. GuiScript and device connections
-## come with the Player's.
+## Scripts run as in the Player (needs the .NET build of Godot). What they would
+## send to a device is listed instead, since no device is connected here.
 
 const LOG_LIMIT := 200
 
@@ -21,6 +21,7 @@ var _stage := Control.new() ## Holds the page, scaled to fit.
 var _page_view: GuiPageView
 var _page: Dictionary       ## The page on show.
 var _log := ItemList.new()
+var _scripting := GuiScripting.new()
 
 
 func _init() -> void:
@@ -71,6 +72,18 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 	# It opens inside the Builder's window, so it is sized from that.
 	size = Vector2i(get_tree().root.get_visible_rect().size * 0.85).max(min_size)
 	_pkg = GuiPackage.deep_copy(pkg)
+	if _scripting.setup(_pkg):
+		_scripting.command_requested.connect(func(command: String, args: Array) -> void:
+			_say("SEND  %s %s" % [command, " ".join(args.map(func(a: Variant) -> String: return str(a))).strip_edges()]))
+		_scripting.page_requested.connect(_go_to_page)
+		_scripting.quit_requested.connect(_on_quit_requested)
+		_scripting.logged.connect(func(message: String) -> void: _say("log  " + message))
+		_scripting.failed.connect(func(widget_id: String, event: String, message: String, line: int) -> void:
+			_say("SCRIPT ERROR  %s %s, line %d: %s" % [widget_id, event, line, message]))
+		for problem: Dictionary in _scripting.problems(_pkg):
+			_say("SCRIPT ERROR  %s %s: %s (not run)" % [problem["widget"], problem["event"], problem["problem"]["message"]])
+	else:
+		_say("GuiScript is off: this is not the .NET build of Godot.")
 	_layout = _pkg["layouts"][layout_index]
 	var s := GuiPackage.screen_size(_layout)
 	title = "Play - %s (%d x %d)" % [_layout["name"], s.x, s.y]
@@ -87,6 +100,8 @@ func _show_page(index: int) -> void:
 	_page_view = GuiPageView.new()
 	_page_view.scroll_state = _scroll
 	_page_view.widget_event.connect(_on_widget_event)
+	_page_view.page_requested.connect(_go_to_page)
+	_page_view.quit_requested.connect(_on_quit_requested)
 	_stage.add_child(_page_view)
 	_page = _layout["pages"][index]
 	_page_view.build(_pkg, _layout, _page, true)
@@ -109,20 +124,46 @@ func _fit() -> void:
 	_page_view.position = ((_stage.size - base * zoom) / 2.0).floor()
 
 
+## A button's "go to page". Deferred: the button belongs to the page being replaced.
+func _go_to_page(page_id: String) -> void:
+	_scripting.stop_all()
+	var pages: Array = _layout["pages"]
+	for i in pages.size():
+		if pages[i]["id"] == page_id:
+			_log.add_item("-> page %s" % pages[i]["name"])
+			_page_select.selected = i
+			_show_page.call_deferred(i)
+			return
+	_log.add_item("-> page '%s' does not exist" % page_id)
+
+
+## In the Player this quits the app; here it only closes Play.
+func _on_quit_requested() -> void:
+	close_requested.emit()
+
+
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 	_values[widget_id] = value
-	# TODO(guiscript): run the widget's script for this event, as the Player will
+	_scripting.run_event(_page, widget_id, event, value)
 	# Show the group params the script will see, e.g. "ch=1".
 	var params := GuiPackage.params_for(_page, widget_id.get_slice(".", 0))
 	var tags := PackedStringArray()
 	for key: String in params:
 		tags.append("%s=%s" % [key, GuiPackage.param_text(params[key])])
 	var suffix := "   [%s]" % ", ".join(tags) if not tags.is_empty() else ""
-	_log.add_item("%s   %s   %s%s" % [widget_id, event, snappedf(value, 0.001), suffix])
+	_say("%s   %s   %s%s" % [widget_id, event, snappedf(value, 0.001), suffix])
+
+
+func _say(text: String) -> void:
+	_log.add_item(text)
 	if _log.item_count > LOG_LIMIT:
 		_log.remove_item(0)
 	_log.ensure_current_is_visible()
 	_log.select(_log.item_count - 1)
+
+
+func _exit_tree() -> void:
+	_scripting.stop_all()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

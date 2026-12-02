@@ -88,8 +88,9 @@ dmx light1 1 $value * 2      # ❌ GS201: 괄호 필요
 | `gpio` | `gpio <device> <pin 0-63> on\|off` | gpio |
 | `ir` | `ir <device> "<코드 이름>"` | ir |
 | `wait` | `wait <ms 0-60000>` | — |
-| `page` | `page "<페이지 이름>"` | — |
+| `page` | `page "<페이지 이름>"` (에디터에 보이는 이름. 페이지 id도 됩니다) | — |
 | `log` | `log <message>` | — |
+| `quit` | `quit` | — |
 
 ## 7. 기본 함수
 
@@ -128,7 +129,7 @@ if (!result.IsValid)
 
 ### 정적 검증의 한계 → 실행 시 검사 필요
 
-`$value`처럼 실행 중에만 알 수 있는 값은 범위를 미리 검사할 수 없습니다. 예를 들어 `dmx light1 1 ($value * 300)`은 검증을 통과합니다. 그래서 **인터프리터(다음 단계)가 실행 시에도 같은 `ParamSpec` 범위를 다시 검사**해야 합니다.
+`$value`처럼 실행 중에만 알 수 있는 값은 범위를 미리 검사할 수 없습니다. 예를 들어 `dmx light1 1 ($value * 300)`은 검증을 통과합니다. 그래서 **인터프리터가 실행 시에도 같은 `ParamSpec` 범위를 다시 검사**합니다. 범위를 벗어나거나(`GS304`와 같은 조건), 정수 자리에 소수가 오거나, 0으로 나누면 그 스크립트는 거기서 멈추고 오류를 알립니다.
 
 ### Player의 재검증 원칙
 
@@ -172,3 +173,26 @@ context.Commands.Register("mixer.mute", "Mute a mixer channel",
 | | | GS501 | (경고) 항상 같은 조건 |
 
 오류 메시지는 현재 영어입니다. 코드가 고정되어 있으므로 Builder에서 코드별로 한국어 등 다른 언어 메시지로 바꿔 보여줄 수 있습니다.
+
+## 11. 실행 (인터프리터)
+
+`Interpreter`(`shared/GuiScript/Interpreter.cs`)가 검사를 통과한 스크립트를 실행합니다.
+
+```csharp
+var interpreter = new Interpreter(context);
+await interpreter.RunAsync(source, new Dictionary<string, object> { ["value"] = 0.5 }, host);
+```
+
+- `IScriptHost`가 명령의 실제 동작을 맡습니다. `Execute(command, args)`가 장치 명령(`send`, `dmx` …)과 `page`, `log`, `quit`을 받고, `WaitAsync`가 `wait`을 맡습니다. 인자는 이미 검사된 값(숫자 `double`, 텍스트 `string`, `bool`, 장치/선택값은 이름)입니다.
+- 오류가 있는 스크립트는 실행하지 않습니다(`ScriptRuntimeException`).
+- 한 번 실행에서 문장은 최대 20,000개까지 실행합니다(`ScriptLimits.MaxSteps`). 중첩된 `repeat`가 곱해져도 끝납니다.
+- `and` / `or`는 왼쪽 값으로 결과가 정해지면 오른쪽은 계산하지 않습니다.
+
+### Godot 연결
+
+Godot에서는 `shared/gui_core/GuiScriptRunner.cs`(C#)와 `shared/gui_core/gui_scripting.gd`(GDScript)를 씁니다. **.NET 빌드의 Godot가 필요합니다.** 일반 빌드에서는 스크립트가 꺼지고 나머지 기능은 그대로 동작합니다.
+
+- 위젯 이벤트가 일어나면 위젯의 `on`에서 같은 이름의 스크립트를 찾아 실행합니다. `$value`와 둘러싼 그룹의 `params`(`$ch`)를 읽을 수 있습니다.
+- Builder의 Inspector는 스크립트를 입력하는 동안 오류를 줄 번호와 함께 보여 줍니다.
+- Player는 패키지를 열 때 모든 스크립트를 다시 검사하고, 오류가 있는 스크립트는 실행하지 않습니다.
+- Builder의 Play 창은 장치로 보낼 명령을 이벤트 목록에 `SEND …`로 보여 줍니다. 장치 연결은 아직 없습니다.

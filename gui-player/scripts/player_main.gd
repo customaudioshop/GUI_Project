@@ -10,8 +10,9 @@ extends Control
 ## the layout's base resolution and the aspect rule is its "fit" value, so
 ## every widget keeps the position it had in the Builder.
 ##
-## Rough frame: widget events are only logged. GuiScript, device connections
-## and receive rules come next.
+## Widget scripts run with GuiScript (needs the .NET build of Godot). Commands
+## that reach a device are only printed so far: device connections and receive
+## rules come next.
 ##
 ## A package can be given on the command line:  godot --path gui-player -- my.guipkg.json
 
@@ -24,6 +25,7 @@ var _values := {}          ## widget id (or "id.part") -> last value, kept acros
 var _scroll := {}          ## scroll area id -> columns scrolled, kept likewise
 var _page_view: GuiPageView
 var _open_dialog := FileDialog.new()
+var _scripting := GuiScripting.new()
 
 
 func _ready() -> void:
@@ -69,7 +71,7 @@ func _open(path: String) -> bool:
 	if loaded.is_empty():
 		push_warning(error[0] if not error.is_empty() else "cannot open " + path)
 		return false
-	# TODO(guiscript): re-check every script and skip the ones with errors
+	_scripting.stop_all()
 	var f := FileAccess.open(LAST_PATH_FILE, FileAccess.WRITE)
 	if f:
 		f.store_string(path)
@@ -77,6 +79,7 @@ func _open(path: String) -> bool:
 		if child != _open_dialog:
 			child.queue_free()
 	pkg = loaded
+	_set_up_scripting()
 	GuiAssets.base_dir = path.get_base_dir()
 	_values.clear()
 	_scroll.clear()
@@ -84,6 +87,25 @@ func _open(path: String) -> bool:
 	_use_layout(GuiPackage.pick_layout(pkg, Vector2(get_window().size)))
 	show_page(layout["pages"][0]["id"])
 	return true
+
+
+## The Player does not trust a package's scripts: each is checked again here, and
+## one with an error is not run (the runner checks before every run too).
+func _set_up_scripting() -> void:
+	_scripting = GuiScripting.new()
+	if not _scripting.setup(pkg):
+		push_warning("GuiScript is off: this is not the .NET build of Godot, or the project is not built.")
+		return
+	_scripting.command_requested.connect(func(command: String, args: Array) -> void:
+		# TODO(devices): hand to the device driver
+		print("SEND  %s %s" % [command, args]))
+	_scripting.page_requested.connect(func(id: String) -> void: show_page.call_deferred(id))
+	_scripting.quit_requested.connect(get_tree().quit)
+	_scripting.logged.connect(func(message: String) -> void: print("log  ", message))
+	_scripting.failed.connect(func(widget_id: String, event: String, message: String, line: int) -> void:
+		push_warning("script %s %s, line %d: %s" % [widget_id, event, line, message]))
+	for problem: Dictionary in _scripting.problems(pkg):
+		push_warning("script %s %s not run: %s" % [problem["widget"], problem["event"], problem["problem"]["message"]])
 
 
 ## With layouts for both orientations the device may turn freely and the
@@ -127,6 +149,8 @@ func _use_layout(new_layout: Dictionary) -> void:
 ## Switches to page [param id] in the current layout. GuiScript's `page` command will
 ## call this.
 func show_page(id: String) -> void:
+	if id != page_id:
+		_scripting.stop_all()
 	var pages: Array = layout["pages"]
 	var page: Dictionary = pages[0]
 	for p: Dictionary in pages:
@@ -140,6 +164,8 @@ func show_page(id: String) -> void:
 	_page_view = GuiPageView.new()
 	_page_view.scroll_state = _scroll
 	_page_view.widget_event.connect(_on_widget_event)
+	_page_view.page_requested.connect(func(id: String) -> void: show_page.call_deferred(id))
+	_page_view.quit_requested.connect(get_tree().quit)
 	add_child(_page_view)
 	_page_view.build(pkg, layout, page, true)
 	for key: String in _values:
@@ -152,6 +178,6 @@ func show_page(id: String) -> void:
 
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 	_values[widget_id] = value
-	# TODO(guiscript): run widget.on[event] with $value
+	_scripting.run_event(_page_view.page, widget_id, event, value)
 	var params := GuiPackage.params_for(_page_view.page, widget_id.get_slice(".", 0))
 	print("%s.%s  value=%s  %s" % [widget_id, event, snappedf(value, 0.001), params])

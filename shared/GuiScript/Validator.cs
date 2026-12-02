@@ -7,6 +7,8 @@ public sealed class ScriptLimits
     public int MaxLines { get; init; } = 500;
     public int MaxNesting { get; init; } = 8;
     public int MaxRepeat { get; init; } = 1000;
+    /// <summary>Statements one run may execute (nested repeats multiply, so this bounds them).</summary>
+    public int MaxSteps { get; init; } = 20_000;
 }
 
 /// <summary>What a script is checked against: the package's devices and pages, and the commands the player supports.</summary>

@@ -163,7 +163,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 ]
 ```
 
-- 페이지 `id`는 GuiScript의 `page "main"`에서 씁니다.
+- 페이지 `name`(에디터에 보이는 이름)과 `id` 모두 GuiScript의 `page "INPUT"`, `page "main"`에서 쓸 수 있습니다. 이름이 다른 페이지의 `id`와 같으면 이름이 먼저입니다. 페이지 이름을 바꾸면 스크립트의 이름도 직접 고쳐야 합니다.
 - `background`(선택): 이 페이지만의 배경색. 없으면 테마의 `background`를 씁니다.
 - `widgets` 배열 순서가 그리기 순서입니다. 블록은 겹치지 않으므로 순서는 거의 상관없습니다.
 
@@ -547,6 +547,18 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 
 `formatVersion: 1` 파일은 위젯을 픽셀(`x, y, w, h`)로 놓았습니다. 불러올 때 레이아웃마다 칸 하나가 약 120 픽셀인 그리드(간격·여백 0)를 만들고, 각 위젯을 가장 가까운 칸으로 바꿉니다. 반올림 때문에 겹친 블록은 Builder가 빨간색으로 보여 주므로 손으로 정리합니다. 저장하면 `formatVersion: 2`가 됩니다.
 
+### 5.9 누르면 하는 일 (`action`)
+
+`button`과 `image`는 스크립트 없이 페이지 이동이나 앱 종료를 할 수 있습니다. Inspector의 "When pressed"에서 고릅니다.
+
+```json
+"action": { "type": "page", "page": "input" }   // 눌렀을 때 그 페이지(id)로 이동
+"action": { "type": "quit" }                    // 앱 종료 (Builder의 Play에서는 Play 창만 닫음)
+```
+
+- `press` 이벤트에서 실행됩니다. `on`의 스크립트와 함께 쓸 수 있습니다.
+- 없는 페이지를 가리키면 아무 일도 하지 않습니다. 페이지를 삭제하면 그 페이지로 가던 `action`은 지워집니다.
+
 ## 6. 보내기: 이벤트 → GuiScript
 
 ```json
@@ -565,7 +577,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `$delta` | 숫자 | `encoder` (`endless: true`) |
 | `$<param>` | 숫자 | 그룹 안의 위젯 (5.7의 `params`) |
 
-이 변수들은 GuiScript 검증 시 `ValidationContext.ContextVariables`로 넘깁니다. 장치와 페이지 목록도 패키지에서 채워 넘깁니다.
+`$delta`는 아직 항상 0입니다. 이 변수들은 GuiScript 검증 시 `ValidationContext.ContextVariables`로 넘깁니다. 장치와 페이지 목록도 패키지에서 채워 넘깁니다.
 
 ## 7. 받기: 장치 메시지 → 위젯 값
 

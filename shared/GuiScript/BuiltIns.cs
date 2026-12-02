@@ -51,6 +51,7 @@ public static class BuiltIns
         r.Register("wait", "Pause the script (milliseconds)", ParamSpec.Int("ms", 0, 60_000));
         r.Register("page", "Switch to another page", ParamSpec.Page("name"));
         r.Register("log", "Write a message to the player log", ParamSpec.AnyValue("message"));
+        r.Register("quit", "Quit the app");
         return r;
     }
 

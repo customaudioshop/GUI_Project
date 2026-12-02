@@ -109,6 +109,88 @@ static func add_page(pkg: Dictionary) -> String:
 	return id
 
 
+## Removes the page at [param index] from every layout (they share their
+## pages). The last page cannot be removed. Returns false then.
+## Buttons that jumped to the page lose that action.
+static func remove_page(pkg: Dictionary, index: int) -> bool:
+	var pages: Array = pkg["layouts"][0]["pages"]
+	if pages.size() <= 1 or index < 0 or index >= pages.size():
+		return false
+	var id: String = pages[index]["id"]
+	for layout: Dictionary in pkg["layouts"]:
+		for page: Dictionary in layout["pages"]:
+			_clear_jumps(page["widgets"], id)
+	for layout: Dictionary in pkg["layouts"]:
+		var list: Array = layout["pages"]
+		for i in range(list.size() - 1, -1, -1):
+			if list[i]["id"] == id:
+				list.remove_at(i)
+	return true
+
+
+static func _clear_jumps(list: Array, page_id: String) -> void:
+	for w: Dictionary in list:
+		var action: Dictionary = w.get("action", {})
+		if action.get("type") == "page" and action.get("page") == page_id:
+			w.erase("action")
+		_clear_jumps(w.get("children", []), page_id)
+
+
+## How many buttons jump to page [param page_id] (counted in the first layout).
+static func jump_count(pkg: Dictionary, page_id: String) -> int:
+	var n := 0
+	for page: Dictionary in pkg["layouts"][0]["pages"]:
+		n += _count_jumps(page["widgets"], page_id)
+	return n
+
+
+static func _count_jumps(list: Array, page_id: String) -> int:
+	var n := 0
+	for w: Dictionary in list:
+		var action: Dictionary = w.get("action", {})
+		if action.get("type") == "page" and action.get("page") == page_id:
+			n += 1
+		n += _count_jumps(w.get("children", []), page_id)
+	return n
+
+
+## Moves the page at [param index] one place earlier ([param step] -1) or later
+## (+1) in every layout. Returns false at either end.
+static func move_page(pkg: Dictionary, index: int, step: int) -> bool:
+	var to := index + step
+	var count: int = pkg["layouts"][0]["pages"].size()
+	if index < 0 or index >= count or to < 0 or to >= count:
+		return false
+	var id: String = pkg["layouts"][0]["pages"][index]["id"]
+	for layout: Dictionary in pkg["layouts"]:
+		var list: Array = layout["pages"]
+		for i in list.size():
+			if list[i]["id"] == id:
+				var page: Dictionary = list[i]
+				list.remove_at(i)
+				list.insert(clampi(i + step, 0, list.size()), page)
+				break
+	return true
+
+
+## How many widgets (at any depth) are on the page with this id, in all layouts.
+static func page_widget_count(pkg: Dictionary, index: int) -> int:
+	var id: String = pkg["layouts"][0]["pages"][index]["id"]
+	var count := 0
+	for layout: Dictionary in pkg["layouts"]:
+		for page: Dictionary in layout["pages"]:
+			if page["id"] == id:
+				count = maxi(count, _count_widgets(page["widgets"]))
+	return count
+
+
+static func _count_widgets(list: Array) -> int:
+	var n := 0
+	for w: Dictionary in list:
+		n += 1 + _count_widgets(w.get("children", []))
+	return n
+
+
 static func new_page(id: String, page_name: String) -> Dictionary:
 	return {"id": id, "name": page_name, "widgets": []}
 

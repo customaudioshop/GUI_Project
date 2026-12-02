@@ -89,6 +89,12 @@ func _build_toolbar() -> void:
 	add_layout.focus_mode = Control.FOCUS_NONE
 	add_layout.pressed.connect(_ask_add_layout)
 	bar.add_child(add_layout)
+	var rename_layout := Button.new()
+	rename_layout.text = "Rename"
+	rename_layout.tooltip_text = "Rename this layout"
+	rename_layout.focus_mode = Control.FOCUS_NONE
+	rename_layout.pressed.connect(_ask_rename_layout)
+	bar.add_child(rename_layout)
 	bar.add_child(VSeparator.new())
 
 	var l := Label.new()
@@ -104,6 +110,24 @@ func _build_toolbar() -> void:
 	add_page.focus_mode = Control.FOCUS_NONE
 	add_page.pressed.connect(_add_page)
 	bar.add_child(add_page)
+	var remove_page := Button.new()
+	remove_page.text = "- Page"
+	remove_page.focus_mode = Control.FOCUS_NONE
+	remove_page.pressed.connect(_ask_remove_page)
+	bar.add_child(remove_page)
+	var rename_page := Button.new()
+	rename_page.text = "Rename"
+	rename_page.tooltip_text = "Rename this page"
+	rename_page.focus_mode = Control.FOCUS_NONE
+	rename_page.pressed.connect(_ask_rename_page)
+	bar.add_child(rename_page)
+	for step in [-1, 1]:
+		var move := Button.new()
+		move.text = "<" if step < 0 else ">"
+		move.tooltip_text = "Move this page %s" % ("earlier" if step < 0 else "later")
+		move.focus_mode = Control.FOCUS_NONE
+		move.pressed.connect(_move_page.bind(step))
+		bar.add_child(move)
 
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -388,6 +412,80 @@ func _add_page() -> void:
 	GuiPackage.add_page(pkg)
 	_record()
 	_refresh_all(_layout()["pages"].size() - 1)
+
+
+## Asks for a name, starting from [param current]; calls [param done] with it.
+func _ask_name(dialog_title: String, current: String, done: Callable) -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = dialog_title
+	dialog.ok_button_text = "Rename"
+	var edit := LineEdit.new()
+	edit.text = current
+	edit.custom_minimum_size.x = 280
+	edit.select_all_on_focus = true
+	dialog.add_child(edit)
+	dialog.register_text_enter(edit)
+	dialog.confirmed.connect(func() -> void:
+		var new_name := edit.text.strip_edges()
+		if not new_name.is_empty() and new_name != current:
+			done.call(new_name))
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
+	edit.grab_focus()
+
+
+func _ask_rename_page() -> void:
+	var index := _canvas.page_index
+	var page: Dictionary = _layout()["pages"][index]
+	_ask_name("Rename page", page["name"], func(new_name: String) -> void:
+		# A page is the same page in every layout.
+		for layout: Dictionary in pkg["layouts"]:
+			for other: Dictionary in layout["pages"]:
+				if other["id"] == page["id"]:
+					other["name"] = new_name
+		_record()
+		_refresh_all(index))
+
+
+func _ask_rename_layout() -> void:
+	_ask_name("Rename layout", _layout()["name"], func(new_name: String) -> void:
+		_layout()["name"] = new_name
+		_record()
+		_refresh_all(_canvas.page_index))
+
+
+func _move_page(step: int) -> void:
+	var index := _canvas.page_index
+	if GuiPackage.move_page(pkg, index, step):
+		_record()
+		_refresh_all(index + step)
+
+
+func _ask_remove_page() -> void:
+	var index := _canvas.page_index
+	if _layout()["pages"].size() <= 1:
+		OS.alert("The last page cannot be deleted.", "Delete page")
+		return
+	var count := GuiPackage.page_widget_count(pkg, index)
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Delete page"
+	var jumps := GuiPackage.jump_count(pkg, _layout()["pages"][index]["id"])
+	dialog.dialog_text = "Delete page '%s'%s in all layouts?%s" % [
+			_layout()["pages"][index]["name"],
+			" and its %d widget(s)" % count if count > 0 else "",
+			"\n%d button(s) that go to this page will do nothing." % jumps if jumps > 0 else ""]
+	dialog.ok_button_text = "Delete"
+	dialog.confirmed.connect(func() -> void:
+		if GuiPackage.remove_page(pkg, index):
+			_canvas.select_many([])
+			_record()
+			_refresh_all(mini(index, _layout()["pages"].size() - 1)))
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.confirmed.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
 
 
 ## --- resolution --------------------------------------------------------------------
