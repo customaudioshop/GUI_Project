@@ -65,6 +65,7 @@ my_mixer.guipkg
 | 규칙 | 설명 |
 |---|---|
 | 같은 ID = 같은 컨트롤 | 레이아웃이 달라도 위젯 ID가 같으면 같은 컨트롤입니다. 값, 수신 규칙, 스크립트가 이어집니다. |
+| 연결 복사 (여러 페이지) | 한 레이아웃 안에서도 같은 ID의 위젯을 여러 페이지에 둘 수 있습니다(Builder: Ctrl+C → 다른 페이지에서 Ctrl+Shift+V). 값, 스크립트, 수신 규칙, 모양을 모두 공유하고 `col`, `row`, `cw`, `ch`만 페이지마다 따로입니다. Builder는 한 곳을 고치면 나머지에 그대로 복사하고, ID를 바꾸면 모든 복사본의 ID를 같이 바꿉니다. 한 페이지에 같은 ID가 두 번 있을 수는 없습니다. Ctrl+V는 Duplicate처럼 새 ID로 붙입니다. |
 | 새 레이아웃 | Builder의 "+ Layout"은 현재 레이아웃을 새 화면 크기로 복사합니다. 블록은 같은 칸에 있고 칸 크기만 화면에 맞게 바뀝니다. 그다음 칸 개수와 배치를 다듬습니다(폰에서는 칸 수를 줄이고 블록을 다시 쌓거나 페이지를 나누는 식). 블록을 새 칸 수에 맞게 자동으로 다시 쌓는 기능(reflow)은 예정입니다. |
 | 페이지 | 페이지 ID는 모든 레이아웃에 똑같이 있어야 합니다. `page "scene2"`가 어느 레이아웃에서든 동작해야 하기 때문입니다. Builder의 "+ Page"는 모든 레이아웃에 페이지를 추가합니다. |
 | 레이아웃 선택 | Player는 **현재 화면 비율에 가장 가까운** 레이아웃을 고릅니다(비율의 로그 차이로 비교). 창 크기가 바뀌면(폴더블 접기/펴기, 회전) 다시 고릅니다. 바뀔 때 현재 페이지와 위젯 값은 유지됩니다. |
@@ -188,7 +189,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 
 | 키 | 설명 |
 |---|---|
-| `id` | **패키지 전체에서 고유**. 수신 규칙과 스크립트가 위젯을 가리킬 때 씁니다. 장치 이름과 같은 규칙. |
+| `id` | **패키지 전체에서 고유**. 수신 규칙과 스크립트가 위젯을 가리킬 때 씁니다. 장치 이름과 같은 규칙. 예외: 같은 위젯을 여러 페이지에 둘 때(연결 복사)는 같은 ID가 여러 페이지에 있을 수 있지만, **한 페이지에는 한 번만** 있습니다. |
 | `type` | 위젯 종류 (5.3) |
 | `col, row` | 블록의 왼쪽 위 칸 (0부터). 바깥 그리드(페이지, 패널, 그룹) 기준입니다. |
 | `cw, ch` | 블록 크기 (칸 수, 1 이상) |
@@ -253,7 +254,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 
 | `type` | 분류 | 기본 크기 | 크기 (페이지·패널) | 값 | 이벤트 | 설명 |
 |---|---|---|---|---|---|---|
-| `button` | Basic | 2×1 | 1×1, 2×1, 3×1, 1×2, 2×2 | 0/1 | `press`, `release`, `change` | `mode`: `momentary`(누르는 동안 1) \| `toggle`(누를 때마다 0↔1). 팔레트에 1×1과 2×1 두 가지가 있습니다. `style.icon`: `none` \| `up` \| `down` \| `left` \| `right` (화살표) \| `stop` (정지 ■) \| `pause` (일시정지 ❚❚) \| `record` (녹화 ●, 기본 빨간색) \| `rewind` (되감기 ◀◀) \| `ffwd` (빨리 감기 ▶▶) \| `prev` (이전 트랙 ⏮) \| `next` (다음 트랙 ⏭). `style.iconColor`로 아이콘 색을 바꿀 수 있습니다(기본: 글자색, record는 테마 `danger`). 팔레트의 Arrow ↑↓←→, Stop ■, Pause ❚❚, Record ●, Rewind ◀◀, Fast fwd ▶▶, Prev track ⏮, Next track ⏭는 아이콘만 있는 1×1 버튼이며 ID는 `arrow_up1`, `stop1`, `pause1`, `record1`, `rewind1`, `ffwd1`, `prev1`, `next1` 식입니다. 아이콘과 `text`가 둘 다 있으면 아이콘이 위, 글자가 아래에 놓입니다. |
+| `button` | Basic | 1×1 | 1×1 ~ 4×4 (가로·세로 1칸 단위) | 0/1 | `press`, `release`, `change` | `mode`: `momentary`(누르는 동안 1) \| `toggle`(누를 때마다 0↔1). 팔레트에는 Button 하나만 있습니다(1×1로 놓이고, 캔버스나 인스펙터에서 4×4까지 늘립니다). `style.icon`: `none` \| `up` \| `down` \| `left` \| `right` (화살표) \| `stop` (정지 ■) \| `pause` (일시정지 ❚❚) \| `record` (녹화 ●, 기본 빨간색) \| `rewind` (되감기 ◀◀) \| `ffwd` (빨리 감기 ▶▶) \| `prev` (이전 트랙 ⏮) \| `next` (다음 트랙 ⏭). `style.iconColor`로 아이콘 색을 바꿀 수 있습니다(기본: 글자색, record는 테마 `danger`). 팔레트의 Arrow ↑↓←→, Stop ■, Pause ❚❚, Record ●, Rewind ◀◀, Fast fwd ▶▶, Prev track ⏮, Next track ⏭는 아이콘만 있는 1×1 버튼이며 ID는 `arrow_up1`, `stop1`, `pause1`, `record1`, `rewind1`, `ffwd1`, `prev1`, `next1` 식입니다. 아이콘과 `text`가 둘 다 있으면 아이콘이 위, 글자가 아래에 놓입니다. |
 | `fader` | Basic | 1×3 | 1×2 ~ 1×5, 2×8, 2×1 ~ 4×1, 8×2 | min~max | `change`, `touch`, `release` | 직선 슬라이더. 긴 쪽 방향으로 움직입니다(세로 블록이면 세로 페이더). 아래 "페이더 모양" |
 | `fader_meter` | Basic | 2×8 | 2×4 ~ 2×8 | `fader`, `meter` 각각 min~max | `fader`만 `change`, `touch`, `release` | 페이더 + VU 미터(팔레트 이름 "Fader + VU"). 왼쪽 2/3는 세로 페이더, 오른쪽 1/3은 VU 미터입니다. 블록 어디를 만져도 페이더가 움직이고, 미터는 수신한 값만 표시합니다(`meter`에는 `on`이 없음). 이벤트는 `ch1.fader` 식으로 나갑니다. 페이더 모양은 `fader`와 같습니다(아래 "페이더 모양"). 미터 스타일: `style.meterTop`, `style.meterBottom`(미터 위·아래 여백 px, 기본 0), `style.meterWidth`(미터 폭 px, 0 = 오른쪽 1/3 자동), `style.meterRight`(오른쪽 여백 px, 기본 0), `style.segmentGap`(칸 사이 간격 px, 기본 2), `style.meterBackground`(미터 칸 뒤 띠 색, 새 위젯은 `#101113`, 값이 없으면 배경색을 50 % 어둡게). `style.background`는 페이더와 미터를 포함한 블록 전체를 칠합니다, `style.segments`(기본 16), `style.yellowCount`, `style.redCount`, `style.lowColor`(테마 `ok`), `style.warnColor`, `style.peakColor`. 아래 "여러 값을 가진 위젯" |
 | `encoder` | Basic | 1×1 | 1×1, 2×2, 3×3 | min~max | `change`, `touch`, `release` | 1단 엔코더(팔레트 이름 "Encoder 1-layer"). 로터리 엔코더/노브. 끝이 있는 노브와 무한 회전 모두 (5.5) |
@@ -325,7 +326,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 
 ```json
 { "id": "scroll1", "type": "scroll", "col": 0, "row": 2, "cw": 32, "ch": 16,
-  "bar": "top", "step": 0, "bankButtons": true, "bank": 0, "bankNames": "",
+  "bar": "top", "step": 0, "bankButtons": true, "bank": 0, "bankLabel": "range", "bankNames": "",
   "grid": { "cols": 64 }, "children": [ ... ] }
 ```
 
@@ -335,7 +336,8 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `step` | 화살표 한 번에 움직이는 열 수. 0이면 보이는 폭의 절반(16채널 화면이면 8채널) | 0 |
 | `bankButtons` | 뱅크 버튼 표시 | `true` |
 | `bank` | 뱅크 하나의 열 수. 0이면 보이는 폭 | 0 |
-| `bankNames` | 뱅크 이름, 쉼표로 구분. 없으면 그 뱅크 안 블록의 첫 번째 `params` 값 범위(`1–16`), 그것도 없으면 번호 | `""` |
+| `bankLabel` | 뱅크 버튼 이름 방식: `range` = 그 뱅크 안 블록의 첫 번째 `params` 값 범위(`1–16`, `17–32`) \| `number` = 번호(`1`, `2`, `3` …) | `"range"` |
+| `bankNames` | 뱅크 이름, 쉼표로 구분. `bankLabel`보다 우선합니다. 없으면 `bankLabel`대로, 범위를 만들 수 없으면 번호 | `""` |
 | `style.color`, `style.background` | 화살표·뱅크·스크롤바 강조색, 영역 배경색 | `primary`, 없음 |
 
 - **조작**: ◀ ▶, 뱅크 버튼, 스크롤바 끌기, 빈 곳이나 `label`/`led`/`meter` 위에서 좌우 스와이프, 좌우 휠 또는 Shift+휠. **버튼·페이더·엔코더 위에서는 스와이프가 동작하지 않아** 화면을 넘기다가 값이 바뀌지 않습니다.
@@ -446,6 +448,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
   "textShadowColor": "#000000A0",
   "textShadowBlur": 0,
   "radius": 6,
+  "buttonLook": "2D",
   "gap": 8,
   "padding": 16,
   "panel": {
@@ -464,6 +467,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `text`, `textDim` | 글자색 |
 | `ok` | LED 색 |
 | `fontSize`, `radius` | 기본 글자 크기, 모서리 둥글기 |
+| `buttonLook` | 버튼 모양: `2D`(평면, 기본) \| `3D`(입체: 그림자, 아래쪽 두께, 위가 밝고 아래가 어두운 면. 켜지면 눌려 들어간 모양). Builder에서 아무것도 선택하지 않았을 때 Theme의 "Button look" |
 | `gap`, `padding` | 그리드의 기본 칸 간격과 바깥 여백 (5.2) |
 | `panel.*` | 패널 바탕, 테두리, 안쪽 여백, 제목 띠 |
 
@@ -495,6 +499,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `textShadow`, `textShadowColor` | button, label. 글자 그림자(오른쪽 아래로 밀리는 거리 px, 0 = 없음)와 색 | `textShadow` = 0, `textShadowColor` = `#000000A0` |
 | `textShadowBlur` | button, label. 그림자 흐림 정도(px, 0 = 선명). 반투명 외곽선을 점점 넓게 여러 겹 겹쳐 그려서 흐리게 보이게 합니다. | `textShadowBlur` = 0 |
 | `radius` | button, panel | `radius` (panel은 `panel.radius`) |
+| `look` | button | `buttonLook` (`2D` \| `3D`) |
 | `borderColor`, `borderWidth` | panel | `panel.border`, `panel.borderWidth` |
 | `image`, `font` | image, (예정) 이미지 스킨, 글꼴 | — |
 
@@ -528,7 +533,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 |---|---|
 | `children` | 그룹에 담긴 위젯. 칸은 **그룹의 그리드 기준**입니다(5.2). 그룹을 옮기면 함께 움직입니다. 그룹 안에 그룹을 넣을 수 있습니다. |
 | `grid` | (선택) 그룹 안의 그리드. 없으면 그룹이 차지한 칸과 같은 그리드입니다. 그룹 안에서는 블록 크기 제한이 없습니다. |
-| `params` | 그룹 변수. 그룹 안 모든 위젯의 스크립트에서 읽기 전용 변수(`$ch`)로 쓸 수 있습니다. 바깥 그룹의 변수도 보이며, 이름이 같으면 안쪽 그룹이 이깁니다. |
+| `params` | 그룹 변수. 그룹 안 모든 위젯의 스크립트에서 읽기 전용 변수(`$ch`)로 쓸 수 있습니다. 바깥 그룹의 변수도 보이며, 이름이 같으면 안쪽 그룹이 이깁니다. Builder의 Group은 새 그룹에 `{"ch": 1}`을 넣습니다. 위젯 하나만 골라 Group해도 되므로 버튼 하나도 채널이 될 수 있습니다. 스크롤 영역 안 블록에 숫자 변수가 하나도 없으면 뱅크 버튼 범위는 왼쪽부터 센 블록 순서로 만듭니다. |
 | `style.background` | (선택) 그룹 배경색. 없으면 그룹은 화면에 보이지 않습니다. |
 
 **복제 규칙** (Builder의 Duplicate)

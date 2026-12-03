@@ -168,12 +168,7 @@ func show_page(id: String) -> void:
 	_page_view.quit_requested.connect(get_tree().quit)
 	add_child(_page_view)
 	_page_view.build(pkg, layout, page, true)
-	for key: String in _values:
-		# "eq1.inner" is part "inner" of widget eq1.
-		var id_part := key.split(".")
-		var view := _page_view.get_view(id_part[0])
-		if view:
-			view.set_value_silently(_values[key], id_part[1] if id_part.size() > 1 else "")
+	_page_view.restore_values(_values)
 
 
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:

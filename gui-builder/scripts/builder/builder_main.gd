@@ -33,6 +33,9 @@ var _page_select := OptionButton.new()
 var _status := Label.new()
 var _open_dialog := FileDialog.new()
 var _save_dialog := FileDialog.new()
+## Widgets copied with Ctrl+C (deep copies), for Paste on any page.
+var _clipboard: Array = []
+var _record_pending := false
 
 
 func _ready() -> void:
@@ -60,7 +63,10 @@ func _build_toolbar() -> void:
 			["Group", _group, "Select several widgets (drag a box over them or Shift+click), then Group (Ctrl+G)"],
 			["Ungroup", _ungroup, "Break the selected group back into its widgets (Ctrl+Shift+G)"],
 			["Scroll area", _wrap_in_scroll, "Put the selection into a scroll area with arrows and bank buttons, e.g. 32 channels behind 16"],
-			["Duplicate", _duplicate, "Copy the selection into the nearest free cells; a group's names and numbers go up by one (Ctrl+D)"], [],
+			["Duplicate", _duplicate, "Copy the selection into the nearest free cells; a group's names and numbers go up by one (Ctrl+D)"],
+			["Copy", _copy, "Copy the selection, to paste on this or another page (Ctrl+C)"],
+			["Paste", _paste.bind(false), "Paste with new ids: separate buttons with their own scripts (Ctrl+V)"],
+			["Paste linked", _paste.bind(true), "Paste on another page with the same ids: one control on several pages, sharing value, scripts and look; only position and size stay apart (Ctrl+Shift+V)"], [],
 			["Resolution", _ask_resolution], [],
 			["Play", _play, "Try this layout as the Player runs it, without saving (F5)"], []]:
 		if item.is_empty():
@@ -184,8 +190,12 @@ func _build_work_area() -> void:
 	_inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_inspector.add_theme_constant_override("separation", 6)
 	_inspector.edited.connect(func(id: String) -> void:
+		# A linked copy on other pages takes the same edit.
+		var edited: Dictionary = GuiPackage.locate(_canvas.page(), id).get("widget", {})
+		if not edited.is_empty():
+			GuiPackage.sync_linked(_layout(), _canvas.page(), edited)
 		_canvas.refresh_widget(id)
-		_record())
+		_record_soon())
 	_inspector.id_changed.connect(func(id: String) -> void:
 		_canvas.show_page(pkg, _layout(), _canvas.page_index)
 		_canvas.select(id)
@@ -280,6 +290,16 @@ func _show_hierarchy() -> void:
 			GuiGrid.unreachable(GuiTheme.of(pkg), _layout(), _canvas.page()))
 
 
+## Records once at the end of the frame, so one field changing several
+## selected widgets is one undo step.
+func _record_soon() -> void:
+	if not _record_pending:
+		_record_pending = true
+		(func() -> void:
+			_record_pending = false
+			_record()).call_deferred()
+
+
 ## Remembers the package as it is now, after an edit.
 func _record() -> void:
 	_history.resize(_history_at + 1)
@@ -320,8 +340,15 @@ func _on_selection(widget_id: String) -> void:
 	if _canvas.layout.is_empty():
 		return  # nothing shown yet
 	var at := GuiPackage.locate(_canvas.page(), widget_id)
-	_inspector.show_widget(pkg, _layout(), _canvas.page(), at.get("widget", {}),
-			_canvas.is_strict(widget_id))
+	var widget: Dictionary = at.get("widget", {})
+	# Other selected widgets of the same type take the same style edits.
+	var others := []
+	for id: String in _canvas.selected_ids:
+		var w: Dictionary = GuiPackage.locate(_canvas.page(), id).get("widget", {})
+		if id != widget_id and not w.is_empty() and w["type"] == widget.get("type"):
+			others.append(w)
+	_inspector.show_widget(pkg, _layout(), _canvas.page(), widget,
+			_canvas.is_strict(widget_id), others)
 	_hierarchy.show_selection(widget_id)
 
 
@@ -361,6 +388,31 @@ func _duplicate() -> void:
 	var copy := GuiPackage.duplicate_widget(pkg, _layout(), _canvas.page(), _canvas.selected_id)
 	if not copy.is_empty():
 		_after_structure_change(copy["id"])
+
+
+## Remembers the selected widgets (with what is inside them) for Paste.
+func _copy() -> void:
+	if _canvas.selected_ids.is_empty():
+		return
+	_clipboard = GuiPackage.copy_widgets(_canvas.page(), _canvas.selected_ids)
+
+
+## Puts the copied widgets on the current page, at their old cells when free.
+## [param linked]: keep their ids, so they are the same control as the
+## originals (see GuiPackage.paste_widgets).
+func _paste(linked: bool) -> void:
+	if _clipboard.is_empty():
+		return
+	var error: Array[String] = []
+	var ids := GuiPackage.paste_widgets(pkg, _layout(), _canvas.page(), _clipboard, linked, error)
+	if ids.is_empty():
+		if not error.is_empty():
+			OS.alert(error[0], "Paste linked" if linked else "Paste")
+		return
+	_canvas.show_page(pkg, _layout(), _canvas.page_index)
+	_canvas.select_many(ids)
+	_canvas.reveal(ids[0])
+	_record()
 
 
 ## Delete in the hierarchy. The row above in the same list (else the one
@@ -590,6 +642,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				_group()
 		KEY_D:
 			_duplicate()
+		KEY_C:
+			_copy()
+		KEY_V:
+			_paste(event.shift_pressed)
 		KEY_S:
 			_save()
 		KEY_O:

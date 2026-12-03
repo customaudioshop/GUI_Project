@@ -146,8 +146,10 @@ func _stop_glide() -> void:
 ## channels 1-16 and 17-32. Each is {"at": the columns scrolled that show it,
 ## "name"}. [] when there is nothing to switch between or "bankButtons" is off.
 ##
-## A bank's name comes from "bankNames" ("Inputs, Returns"), else from the
-## first group param of the blocks in it ("1–16" from their ch), else its number.
+## A bank's name comes from "bankNames" ("Inputs, Returns"), else, with
+## "bankLabel" "range" (the default), from the first group param of the blocks
+## in it ("1–16" from their ch) or their count from the left, else its number
+## (1, 2, 3 …).
 func banks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not data.get("bankButtons", true) or _max <= 0.01:
@@ -156,30 +158,54 @@ func banks() -> Array[Dictionary]:
 	if length <= 0.0:
 		length = _view_cols
 	var names := str(data.get("bankNames", "")).split(",", false)
+	var numbered: bool = data.get("bankLabel", "range") == "number"
 	for i in ceili(_max / length - 0.001) + 1:
-		var bank_name := names[i].strip_edges() if i < names.size() \
-				else _bank_range(i * length, (i + 1) * length)
+		var bank_name := ""
+		if i < names.size():
+			bank_name = names[i].strip_edges()
+		elif not numbered:
+			bank_name = _bank_range(i * length, (i + 1) * length)
 		out.append({"at": minf(i * length, _max),
 				"name": bank_name if not bank_name.is_empty() else str(i + 1)})
 	return out
 
 
 ## "1–16": the lowest and highest first param of the blocks whose left edge is
-## in columns [param from] up to [param to], or "" when none has a number.
+## in columns [param from] up to [param to]. When no block in the area has a
+## numeric param (plain buttons, not channel groups), the blocks are counted
+## from the left instead, blocks starting in the same column counting once:
+## eight buttons per bank give "1–8", "9–16". "" when the bank is empty.
 func _bank_range(from: float, to: float) -> String:
 	var lo := INF
 	var hi := -INF
-	for w: Dictionary in data.get("children", []):
+	var children: Array = data.get("children", [])
+	for w: Dictionary in children:
 		var values: Array = w.get("params", {}).values()
 		var col := float(w.get("col", 0))
 		if col >= from and col < to and not values.is_empty() \
 				and (values[0] is float or values[0] is int):
 			lo = minf(lo, values[0])
 			hi = maxf(hi, values[0])
+	if lo > hi and not children.any(_has_number):
+		var cols := {}
+		for w: Dictionary in children:
+			if not GuiWidgetTypes.is_back(w.get("type", "")):
+				cols[int(w.get("col", 0))] = true
+		var order := cols.keys()
+		order.sort()
+		for i in order.size():
+			if order[i] >= from and order[i] < to:
+				lo = minf(lo, i + 1)
+				hi = maxf(hi, i + 1)
 	if lo > hi:
 		return ""
 	var first := GuiPackage.param_text(float(lo))
 	return first if is_equal_approx(lo, hi) else "%s–%s" % [first, GuiPackage.param_text(float(hi))]
+
+
+static func _has_number(w: Dictionary) -> bool:
+	var values: Array = w.get("params", {}).values()
+	return not values.is_empty() and (values[0] is float or values[0] is int)
 
 
 ## The bank on screen: the one whose place is closest.

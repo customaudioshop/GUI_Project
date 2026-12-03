@@ -29,6 +29,7 @@ const DEFAULT := {
 	"textShadowColor": "#000000A0",
 	"textShadowBlur": 0,         ## Shadow softness in px, 0 = sharp
 	"radius": 6,
+	"buttonLook": "2D",          ## "2D" flat or "3D" raised (bevel, shine, shadow; sinks when on)
 	"gap": 8,                    ## Space between cells, unless a grid sets its own
 	"padding": 16,               ## Space around the page grid
 	"panel": {

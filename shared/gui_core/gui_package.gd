@@ -313,6 +313,9 @@ static func group_widgets(pkg: Dictionary, page: Dictionary, ids: Array) -> Dict
 	var group := new_widget(pkg, "group", box.position.x, box.position.y)
 	group["cw"] = box.size.x
 	group["ch"] = box.size.y
+	# Every new group is channel 1: Duplicate makes 2, 3 …, "$ch" in a text
+	# shows the number and scroll bank buttons read "1–8" from it.
+	group["params"] = {"ch": 1}
 	var at := list.find(members[0])
 	for w in members:
 		list.erase(w)
@@ -510,8 +513,26 @@ static func duplicate_widget(pkg: Dictionary, layout: Dictionary, page: Dictiona
 		return {}
 	var original: Dictionary = at["widget"]
 	var copy: Dictionary = original.duplicate(true)
-	var used := _used_ids(pkg)
+	_renumber(copy, _used_ids(pkg))
 
+	var list: Array = at["list"]
+	var box: Dictionary = GuiGrid.layout_page(GuiTheme.of(pkg), layout, page)[
+			at["parent"].get("id", "")]
+	var c := GuiGrid.cells_of(original)
+	var spot := GuiGrid.free_spot(box, list, c.size, c.position + Vector2i(c.size.x, 0))
+	# No room: put it to the right anyway; the Builder shows the conflict.
+	copy["col"] = spot.x if spot.x >= 0 else c.end.x
+	copy["row"] = spot.y if spot.x >= 0 else c.position.y
+	list.insert(list.find(original) + 1, copy)
+	return copy
+
+
+## Gives [param copy] (and everything inside it) ids not in [param used], from
+## the next free trailing number: ch1 with ch1_fader becomes ch2 with
+## ch2_fader, and every number in its "params" goes up by the same step.
+## The new ids are added to [param used].
+static func _renumber(copy: Dictionary, used: Dictionary) -> void:
+	var id: String = copy["id"]
 	var m := RegEx.create_from_string("^(.*?)(\\d+)$").search(id)
 	var stem := m.get_string(1) if m else id
 	var old_n := int(m.get_string(2)) if m else 0
@@ -524,7 +545,7 @@ static func duplicate_widget(pkg: Dictionary, layout: Dictionary, page: Dictiona
 	var new_tag := stem + str(new_n)
 	walk([copy], func(w: Dictionary) -> void:
 		var new_id := (w["id"] as String).replace(old_tag, new_tag)
-		if new_id == w["id"] or used.has(new_id):
+		if new_id == w["id"] or used.has(new_id) or new_id.length() > 32:
 			new_id = _next_free(used, w["type"])
 		used[new_id] = true
 		w["id"] = new_id)
@@ -533,16 +554,136 @@ static func duplicate_widget(pkg: Dictionary, layout: Dictionary, page: Dictiona
 		if params[key] is float or params[key] is int:
 			params[key] += step
 
-	var list: Array = at["list"]
-	var box: Dictionary = GuiGrid.layout_page(GuiTheme.of(pkg), layout, page)[
-			at["parent"].get("id", "")]
-	var c := GuiGrid.cells_of(original)
-	var spot := GuiGrid.free_spot(box, list, c.size, c.position + Vector2i(c.size.x, 0))
-	# No room: put it to the right anyway; the Builder shows the conflict.
-	copy["col"] = spot.x if spot.x >= 0 else c.end.x
-	copy["row"] = spot.y if spot.x >= 0 else c.position.y
-	list.insert(list.find(original) + 1, copy)
-	return copy
+
+## --- copy and paste --------------------------------------------------------------
+##
+## Paste puts copied widgets on the page in one of two ways:
+##   new ids  renumbered as Duplicate does; separate controls.
+##   linked   the same ids; the same control on several pages. Its value,
+##            scripts, receive rules and look are shared (see sync_linked);
+##            only its cells are its own. An id is never twice on one page.
+
+## Fields a linked copy keeps for itself; every other field is shared.
+const _OWN_KEYS := ["id", "col", "row", "cw", "ch", "children"]
+
+
+## Deep copies of widgets [param ids] on [param page], in page order, for
+## paste_widgets.
+static func copy_widgets(page: Dictionary, ids: Array) -> Array:
+	var out := []
+	for id: String in ids:
+		var at := locate(page, id)
+		if not at.is_empty():
+			out.append(at["widget"].duplicate(true))
+	return out
+
+
+## Puts copies of [param clips] (from copy_widgets) on [param page] at their
+## old cells when free there, else at the nearest free cells. Returns the new
+## top-level ids, or [] with [param error] filled in.
+static func paste_widgets(pkg: Dictionary, layout: Dictionary, page: Dictionary, clips: Array,
+		linked: bool, error: Array[String] = []) -> Array[String]:
+	var copies := []
+	for clip: Dictionary in clips:
+		copies.append(clip.duplicate(true))
+	if linked:
+		var here := {}
+		walk(page.get("widgets", []), func(w: Dictionary) -> void: here[w["id"]] = true)
+		var clash: Array[String] = []
+		walk(copies, func(w: Dictionary) -> void:
+			if here.has(w["id"]):
+				clash.append(w["id"]))
+		if not clash.is_empty():
+			error.append("Already on this page: %s.\nA linked paste goes to another page; use Paste (Ctrl+V) for new ids here." % ", ".join(clash))
+			return []
+	else:
+		var used := _used_ids(pkg)
+		for w: Dictionary in copies:
+			_renumber(w, used)
+
+	var list: Array = page["widgets"]
+	var box: Dictionary = GuiGrid.layout_page(GuiTheme.of(pkg), layout, page)[""]
+	var ids: Array[String] = []
+	for w: Dictionary in copies:
+		var cells := GuiGrid.cells_of(w)
+		if box["strict"]:
+			cells.size = GuiWidgetTypes.nearest_size(w["type"], cells.size)
+		if not GuiWidgetTypes.is_back(w["type"]) and not GuiGrid.fits(box, list, cells):
+			var spot := GuiGrid.free_spot(box, list, cells.size, cells.position)
+			# No room: keep the old cells; the Builder shows the conflict.
+			if spot.x >= 0:
+				cells.position = spot
+		GuiGrid.set_cells(w, cells)
+		list.append(w)
+		ids.append(w["id"])
+	if linked:
+		# The copy may be older than the widget it links to: take its fields now.
+		walk(copies, func(w: Dictionary) -> void:
+			for p: Dictionary in layout.get("pages", []):
+				var source: Dictionary = locate(p, w["id"]).get("widget", {})
+				if not is_same(p, page) and not source.is_empty():
+					_copy_shared(source, w)
+					return)
+	return ids
+
+
+## Names of the other pages of [param layout] that hold widget [param id].
+static func linked_pages(layout: Dictionary, page: Dictionary, id: String) -> Array[String]:
+	var out: Array[String] = []
+	for p: Dictionary in layout.get("pages", []):
+		if not is_same(p, page) and not locate(p, id).is_empty():
+			out.append(p.get("name", p.get("id", "")))
+	return out
+
+
+## Copies [param widget]'s shared fields (everything but _OWN_KEYS) to the
+## widgets with its id on the other pages of [param layout].
+static func sync_linked(layout: Dictionary, page: Dictionary, widget: Dictionary) -> void:
+	for p: Dictionary in layout.get("pages", []):
+		if is_same(p, page):
+			continue
+		var other: Dictionary = locate(p, widget["id"]).get("widget", {})
+		if not other.is_empty() and not is_same(other, widget):
+			_copy_shared(widget, other)
+
+
+## Makes [param to]'s shared fields (all but _OWN_KEYS) equal to [param from]'s.
+static func _copy_shared(from: Dictionary, to: Dictionary) -> void:
+	for key: String in to.keys():
+		if not key in _OWN_KEYS and not from.has(key):
+			to.erase(key)
+	for key: String in from:
+		if not key in _OWN_KEYS:
+			var v: Variant = from[key]
+			to[key] = v.duplicate(true) if v is Dictionary or v is Array else v
+
+
+## Renames [param widget] as rename_widget does, and every other widget with
+## the same id anywhere in [param pkg] (its linked copies on other pages and
+## in other layouts) the same way, inner ids included.
+static func rename_everywhere(pkg: Dictionary, widget: Dictionary, new_id: String) -> void:
+	var old_id: String = widget["id"]
+	var others: Array[Dictionary] = []
+	for layout: Dictionary in pkg.get("layouts", []):
+		for page: Dictionary in layout.get("pages", []):
+			var w: Dictionary = locate(page, old_id).get("widget", {})
+			if not w.is_empty() and not is_same(w, widget):
+				others.append(w)
+	var before := _ids_of(widget)
+	rename_widget(pkg, widget, new_id)
+	var after := _ids_of(widget)
+	var renamed := {}
+	for i in before.size():
+		renamed[before[i]] = after[i]
+	for other: Dictionary in others:
+		walk([other], func(w: Dictionary) -> void:
+			w["id"] = renamed.get(w["id"], w["id"]))
+
+
+static func _ids_of(widget: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	walk([widget], func(w: Dictionary) -> void: out.append(w["id"]))
+	return out
 
 
 static func _next_free(used: Dictionary, base: String) -> String:

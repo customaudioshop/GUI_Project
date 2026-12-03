@@ -77,6 +77,46 @@ func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 			quit_requested.emit()
 
 
+## Puts back values a host kept across page switches (widget id or
+## "id.part" -> value), then lights the buttons that go to this page, like
+## the current tab.
+##
+## A momentary button is never put back pressed: a press that switches pages
+## replaces the page before its release arrives, so the kept 1 is stale. It
+## is set back to 0 in [param values] too.
+func restore_values(values: Dictionary) -> void:
+	for key: String in values:
+		var id_part := key.split(".")
+		var view := get_view(id_part[0])
+		if view == null:
+			continue
+		if view.data.get("type") == "button" and view.data.get("mode", "momentary") == "momentary":
+			values[key] = 0.0
+		view.set_value_silently(values[key], id_part[1] if id_part.size() > 1 else "")
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view.data.get("type") == "button" and target_page(view.data) == page.get("id"):
+			view.set_value_silently(float(view.data.get("value", {}).get("max", 1)))
+
+
+## The id of the page widget [param w] goes to when pressed, or "": its
+## "go to page" action, else a `page "…"` line in its press script (a page
+## name or id; a name wins, as in GuiScript).
+func target_page(w: Dictionary) -> String:
+	var action: Dictionary = w.get("action", {})
+	if action.get("type", "") == "page":
+		return str(action.get("page", ""))
+	var script: String = w.get("on", {}).get("press", "")
+	var m := RegEx.create_from_string("(?m)^\\s*page\\s+\"([^\"]+)\"").search(script)
+	if m == null:
+		return ""
+	var named := m.get_string(1)
+	for p: Dictionary in layout.get("pages", []):
+		if p.get("name") == named:
+			return p["id"]
+	return named
+
+
 ## Works out every rectangle again from the cells and moves the views.
 func relayout() -> void:
 	_update_rects()

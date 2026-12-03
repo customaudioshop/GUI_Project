@@ -12,8 +12,9 @@ extends RefCounted
 ## component) every widget may take any size. A type without "sizes" may take
 ## any size anywhere.
 ##
-## "presets" lists the sizes the palette offers ready-made, e.g. a 1x1 and a
-## 2x1 button. Without it the palette offers the default "size".
+## "presets" lists the sizes the palette offers ready-made, each as its own
+## item named with its size. Without it the palette offers one item, at the
+## default "size", named just by the type.
 ##
 ## "variants" are extra palette items: the same type with some fields preset,
 ## e.g. arrow buttons. Each has a "name", a "size", the fields to "set" on the
@@ -47,8 +48,10 @@ const _VALUE_01 := {"min": 0, "max": 1, "step": 0, "default": 0}
 const TYPES := {
 	"button": {
 		"name": "Button", "category": "basic",
-		"size": [2, 1], "sizes": [[1, 1], [2, 1], [3, 1], [1, 2], [2, 2]],
-		"presets": [[1, 1], [2, 1]],
+		# One palette item at 1x1; resize it to anything up to 4x4, one cell at a time.
+		"size": [1, 1],
+		"sizes": [[1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [2, 2], [3, 2], [4, 2],
+			[1, 3], [2, 3], [3, 3], [4, 3], [1, 4], [2, 4], [3, 4], [4, 4]],
 		"variants": [
 			{"name": "Arrow ↑", "size": [1, 1], "id": "arrow_up", "set": {"style": {"icon": "up", "text": ""}}},
 			{"name": "Arrow ↓", "size": [1, 1], "id": "arrow_down", "set": {"style": {"icon": "down", "text": ""}}},
@@ -65,7 +68,9 @@ const TYPES := {
 		"events": ["press", "release", "change"],
 		"props": [
 			{"key": "style.text", "label": "Text", "kind": "text"},
+			{"key": "style.fontSize", "label": "Font size", "kind": "int", "min": 6, "max": 200, "theme": "fontSize"},
 			{"key": "style.fontWeight", "label": "Font weight", "kind": "choice", "options": ["normal", "bold", "light"], "theme": "fontWeight"},
+			{"key": "style.textColor", "label": "Text color", "kind": "color", "theme": "text"},
 			{"key": "style.icon", "label": "Icon", "kind": "choice", "options": ["none", "up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next"]},
 			{"key": "style.iconColor", "label": "Icon color", "kind": "color", "theme": "text"},
 			{"key": "style.textOutline", "label": "Outline (px)", "kind": "int", "min": 0, "max": 20, "theme": "textOutline"},
@@ -74,7 +79,9 @@ const TYPES := {
 			{"key": "style.textShadowColor", "label": "Shadow color", "kind": "color", "theme": "textShadowColor"},
 			{"key": "style.textShadowBlur", "label": "Shadow blur (px)", "kind": "int", "min": 0, "max": 20, "theme": "textShadowBlur"},
 			{"key": "mode", "label": "Mode", "kind": "choice", "options": ["momentary", "toggle"]},
+			{"key": "style.look", "label": "Look", "kind": "choice", "options": ["2D", "3D"], "theme": "buttonLook"},
 			{"key": "style.color", "label": "Color", "kind": "color", "theme": "primary"},
+			{"key": "style.background", "label": "Face color (off)", "kind": "color", "theme": "surface"},
 		],
 		"defaults": {"mode": "momentary", "style": {"text": "Button"},
 			"value": {"min": 0, "max": 1, "step": 1, "default": 0},
@@ -194,7 +201,7 @@ const TYPES := {
 		"props": [
 			{"key": "style.text", "label": "Text", "kind": "text"},
 			{"key": "style.align", "label": "Align", "kind": "choice", "options": ["center", "left", "right"]},
-			{"key": "style.fontSize", "label": "Font size", "kind": "int", "theme": "fontSize"},
+			{"key": "style.fontSize", "label": "Font size", "kind": "int", "min": 6, "max": 200, "theme": "fontSize"},
 			{"key": "style.fontWeight", "label": "Font weight", "kind": "choice", "options": ["normal", "bold", "light"], "theme": "fontWeight"},
 			{"key": "style.textColor", "label": "Text color", "kind": "color", "theme": "text"},
 			{"key": "style.textOutline", "label": "Outline (px)", "kind": "int", "min": 0, "max": 20, "theme": "textOutline"},
@@ -272,11 +279,12 @@ const TYPES := {
 			{"key": "step", "label": "Arrow step (columns, 0 = half)", "kind": "int", "min": 0, "max": 256},
 			{"key": "bankButtons", "label": "Bank buttons", "kind": "bool"},
 			{"key": "bank", "label": "Bank size (columns, 0 = view)", "kind": "int", "min": 0, "max": 256},
+			{"key": "bankLabel", "label": "Bank labels", "kind": "choice", "options": ["range", "number"]},
 			{"key": "bankNames", "label": "Bank names (a, b, …)", "kind": "text"},
 			{"key": "style.color", "label": "Arrow color", "kind": "color", "theme": "primary"},
 			{"key": "style.background", "label": "Background", "kind": "color", "theme": "background"},
 		],
-		"defaults": {"bar": "top", "step": 0, "bankButtons": true, "bank": 0, "bankNames": "",
+		"defaults": {"bar": "top", "step": 0, "bankButtons": true, "bank": 0, "bankLabel": "range", "bankNames": "",
 			"grid": {"cols": 64}, "children": []},
 	},
 	"group": {
@@ -318,8 +326,13 @@ static func presets(type: String) -> Array:
 static func palette_items(type: String) -> Array[Dictionary]:
 	var t := info(type)
 	var items: Array[Dictionary] = []
+	var sized := presets(type).size() > 1
 	for p: Array in presets(type):
-		items.append({"name": "%s  %dx%d" % [t.get("name", type), p[0], p[1]],
+		# The size goes in the name only to tell several presets apart.
+		var label: String = t.get("name", type)
+		if sized:
+			label = "%s  %dx%d" % [label, p[0], p[1]]
+		items.append({"name": label,
 			"size": Vector2i(p[0], p[1]), "set": {}, "id": ""})
 	for v: Dictionary in t.get("variants", []):
 		items.append({"name": v["name"], "size": Vector2i(v["size"][0], v["size"][1]),

@@ -324,12 +324,68 @@ func _draw_label() -> void:
 func _draw_button() -> void:
 	var accent := _color("color", "primary")
 	var on := _norm() > 0.5
+	var face := accent if on else _color("background", "surface")
+	var radius := int(_style("radius", "radius"))
+	if str(_style("look", "buttonLook")) == "3D":
+		# On and off are both raised; only the face colour tells them apart.
+		_draw_raised(face, radius)
+		# Centred on the face, which is 5 px shorter than the block.
+		draw_set_transform(Vector2(0, -2.5))
+		_draw_button_content()
+		draw_set_transform(Vector2.ZERO)
+		return
 	var box := StyleBoxFlat.new()
-	box.bg_color = accent if on else _color("background", "surface")
+	box.bg_color = face
 	box.border_color = accent
 	box.set_border_width_all(2)
-	box.set_corner_radius_all(int(_style("radius", "radius")))
+	box.set_corner_radius_all(radius)
 	draw_style_box(box, Rect2(Vector2.ZERO, size))
+	_draw_button_content()
+
+
+## A raised 3D button face: a soft drop shadow, a darker lip along the
+## bottom and a face shaded light at the top to darker at the bottom, with a
+## bright top edge.
+func _draw_raised(face: Color, radius: int) -> void:
+	const DEPTH := 5.0
+	var body := Rect2(0, 0, size.x, size.y - DEPTH)
+	var r := minf(float(radius), minf(body.size.x, body.size.y) / 2.0)
+
+	var base := StyleBoxFlat.new()
+	base.bg_color = face.darkened(0.55)
+	base.set_corner_radius_all(int(r))
+	base.shadow_color = Color(0, 0, 0, 0.5)
+	base.shadow_size = 7
+	base.shadow_offset = Vector2(0, 3)
+	draw_style_box(base, Rect2(Vector2.ZERO, size))
+
+	var top := face.lightened(0.28)
+	var bottom := face.darkened(0.12)
+	var outline := _rounded_rect(body, r)
+	var colors := PackedColorArray()
+	for pt: Vector2 in outline:
+		colors.append(top.lerp(bottom, pt.y / body.size.y))
+	draw_polygon(outline, colors)
+	outline.append(outline[0])
+	draw_polyline(outline, face.darkened(0.5), 1.0, true)
+	draw_line(Vector2(r, 1.5), Vector2(body.end.x - r, 1.5), Color(1, 1, 1, 0.35), 1.0, true)
+
+
+## The outline of [param rect] with corners rounded to [param r], clockwise.
+static func _rounded_rect(rect: Rect2, r: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	const STEPS := 6
+	var centers := [Vector2(rect.end.x - r, rect.position.y + r), Vector2(rect.end.x - r, rect.end.y - r),
+			Vector2(rect.position.x + r, rect.end.y - r), Vector2(rect.position.x + r, rect.position.y + r)]
+	for c in 4:
+		for i in STEPS + 1:
+			var angle := -PI / 2.0 + (c + float(i) / STEPS) * PI / 2.0
+			pts.append(centers[c] + Vector2(cos(angle), sin(angle)) * r)
+	return pts
+
+
+## Text and icon of a button, centred in its block.
+func _draw_button_content() -> void:
 	var text := expand(str(_style("text", "")))
 	var icon := str(_style("icon", "none"))
 	if icon in ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next"]:

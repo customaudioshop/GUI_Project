@@ -32,6 +32,9 @@ const THEME_FIELDS := [
 ]
 
 var _widget: Dictionary
+## The other selected widgets of the same type: a style field edited here
+## (font size, colour …) is written to them too.
+var _others: Array = []
 var _pkg: Dictionary
 var _layout: Dictionary
 var _page: Dictionary
@@ -42,7 +45,8 @@ var _scripting_on := false   ## False without the .NET build of Godot.
 
 ## [param strict]: the widget's container keeps blocks to their types' sizes.
 func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: Dictionary,
-		strict := true) -> void:
+		strict := true, others: Array = []) -> void:
+	_others = others
 	_pkg = pkg
 	_layout = layout
 	_page = page
@@ -58,7 +62,12 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 
 	var type: String = widget["type"]
 	_heading("%s  (%s)" % [widget["id"], GuiWidgetTypes.info(type).get("name", type)])
+	if not others.is_empty():
+		_note("%d more selected: style fields below change all %d." % [others.size(), others.size() + 1])
 	_text_field("ID", widget["id"], _set_id)
+	var linked := GuiPackage.linked_pages(layout, page, widget["id"])
+	if not linked.is_empty():
+		_note("Linked: also on %s. Edits here change every copy, except column, row and size." % ", ".join(linked))
 	# Blocks in a scroll area can sit far beyond the screen's columns.
 	_int_field("Column", widget, "col", 0, GuiGrid.MAX_SCROLL_COLS - 1)
 	_int_field("Row", widget, "row", 0, MAX_CELLS - 1)
@@ -206,6 +215,15 @@ func _show_layout() -> void:
 			_set_path(own, f[0], "#" + c.color.to_html(c.color.a < 1.0))
 			layout_edited.emit())
 		_row(f[1], c)
+	var looks := ["2D", "3D"]
+	var look := OptionButton.new()
+	for l: String in looks:
+		look.add_item(l)
+	look.selected = maxi(0, looks.find(str(GuiTheme.value(pkg_theme, "buttonLook"))))
+	look.item_selected.connect(func(i: int) -> void:
+		own["buttonLook"] = looks[i]
+		layout_edited.emit())
+	_row("Button look", look)
 
 
 ## A field for one entry of a type's "props" (GuiWidgetTypes). Keys may be
@@ -222,9 +240,13 @@ func _prop_field(prop: Dictionary) -> void:
 	var theme_path: String = prop.get("theme", "")
 	if current == null and not theme_path.is_empty():
 		current = GuiTheme.value(GuiTheme.of(_pkg), theme_path)
+	var others := _others
 	var apply := func(v: Variant) -> void:
 		_set_path(widget, path, v)
 		_changed_for(widget)
+		for o: Dictionary in others:
+			_set_path(o, path, v)
+			_changed_for(o)
 	match prop["kind"]:
 		"text":
 			_text_field(prop["label"], str(current if current != null else ""), apply)
@@ -558,5 +580,5 @@ func _set_id(new_id: String) -> void:
 		OS.alert(problem, "Invalid ID")
 		_reshow.call_deferred()
 		return
-	GuiPackage.rename_widget(_pkg, _widget, new_id)
+	GuiPackage.rename_everywhere(_pkg, _widget, new_id)
 	id_changed.emit(new_id)

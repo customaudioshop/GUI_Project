@@ -105,11 +105,7 @@ func _show_page(index: int) -> void:
 	_stage.add_child(_page_view)
 	_page = _layout["pages"][index]
 	_page_view.build(_pkg, _layout, _page, true)
-	for key: String in _values:
-		var id_part := key.split(".")
-		var view := _page_view.get_view(id_part[0])
-		if view:
-			view.set_value_silently(_values[key], id_part[1] if id_part.size() > 1 else "")
+	_page_view.restore_values(_values)
 	_fit()
 
 
