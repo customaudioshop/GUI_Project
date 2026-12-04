@@ -323,10 +323,32 @@ func _refresh_all(page_index: int) -> void:
 
 ## --- assets --------------------------------------------------------------------
 
-## One row per asset in the palette: its name puts it on this page, x removes it.
+## Blocks every project gets (library/builtin_assets.json): {"assets", "outputs"}.
+const BUILTIN_ASSETS := "res://library/builtin_assets.json"
+var _builtin := {}
+
+
+func _builtin_assets() -> Array:
+	if _builtin.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BUILTIN_ASSETS))
+		_builtin = parsed if parsed is Dictionary else {"assets": []}
+	return _builtin.get("assets", [])
+
+
+## One row per asset in the palette: its name puts it on this page, x removes
+## it. The built-in ones come first and cannot be removed.
 func _show_assets() -> void:
 	for child in _assets_box.get_children():
 		child.queue_free()
+	var builtin := _builtin_assets()
+	for i in builtin.size():
+		var put := Button.new()
+		put.text = "+ " + str(builtin[i].get("name", "asset"))
+		put.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		put.focus_mode = Control.FOCUS_NONE
+		put.tooltip_text = "Built-in: put on this page, in the first free cells (new ids: a control of its own)"
+		put.pressed.connect(_insert_builtin.bind(i))
+		_assets_box.add_child(put)
 	var assets: Array = pkg.get("assets", [])
 	if assets.is_empty():
 		var hint := Label.new()
@@ -366,6 +388,24 @@ func _ask_save_asset() -> void:
 			return
 		_show_assets()
 		_record(), "Save")
+
+
+func _insert_builtin(index: int) -> void:
+	var asset: Dictionary = _builtin_assets()[index]
+	var error: Array[String] = []
+	var ids := GuiPackage.insert_widgets(pkg, _layout(), _canvas.page(),
+			asset.get("widgets", []).duplicate(true), error)
+	if ids.is_empty():
+		if not error.is_empty():
+			OS.alert(error[0], "Asset")
+		return
+	# Zone buttons are painted in the outputs' colours.
+	if not pkg.has("outputs") and _builtin.has("outputs"):
+		pkg["outputs"] = _builtin["outputs"].duplicate(true)
+	_canvas.show_page(pkg, _layout(), _canvas.page_index)
+	_canvas.select_many(ids)
+	_canvas.reveal(ids[0])
+	_record()
 
 
 func _insert_asset(index: int) -> void:

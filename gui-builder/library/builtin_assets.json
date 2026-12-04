@@ -1,0 +1,275 @@
+{
+  "about": "Blocks every project gets in the Builder's Assets list. \"outputs\" is put in a package that has none when one of these is inserted.",
+  "assets": [
+    {
+      "name": "Speaker zones (spk_zone)",
+      "widgets": [
+        {
+          "id": "spk_zone",
+          "type": "scroll",
+          "col": 0,
+          "row": 8,
+          "cw": 32,
+          "ch": 3,
+          "bar": "bottom",
+          "step": 32,
+          "bankButtons": false,
+          "bank": 0,
+          "bankLabel": "number",
+          "bankNames": "",
+          "grid": {
+            "cols": 2048
+          },
+          "style": {
+            "background": "#141414",
+            "color": "#6A6A6A"
+          },
+          "children": [
+            {
+              "id": "spk_dev",
+              "type": "repeat",
+              "col": 0,
+              "row": 0,
+              "cw": 2048,
+              "ch": 2,
+              "count": 64,
+              "param": "dev",
+              "start": 1,
+              "across": 1,
+              "down": 1,
+              "spaceCols": 0,
+              "spaceRows": 0,
+              "children": [
+                {
+                  "id": "spk_dev_1",
+                  "type": "group",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 32,
+                  "ch": 2,
+                  "params": {
+                    "dev": 1,
+                    "devName": "1"
+                  },
+                  "children": [
+                    {
+                      "id": "spk_dev_1_zone",
+                      "type": "repeat",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 32,
+                      "ch": 2,
+                      "count": 16,
+                      "param": "zone",
+                      "start": 1,
+                      "across": 8,
+                      "down": 2,
+                      "spaceCols": 0,
+                      "spaceRows": 0,
+                      "children": [
+                        {
+                          "id": "spk_dev_1_zone_1",
+                          "type": "group",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 4,
+                          "ch": 1,
+                          "params": {
+                            "zone": 1,
+                            "zoneName": "1"
+                          },
+                          "children": [
+                            {
+                              "id": "spk_dev_1_zone_1_button",
+                              "type": "button",
+                              "col": 0,
+                              "row": 0,
+                              "cw": 4,
+                              "ch": 1,
+                              "mode": "toggle",
+                              "style": {
+                                "text": "ZONE $zone",
+                                "look": "3D",
+                                "fontWeight": "bold",
+                                "fontSize": 18,
+                                "background": "#4A4A4A",
+                                "color": "#2E8B3E",
+                                "textColor": "#E0E0E0",
+                                "radius": 4
+                              },
+                              "value": {
+                                "default": 0,
+                                "max": 1,
+                                "min": 0,
+                                "step": 1
+                              },
+                              "on": {},
+                              "receive": [],
+                              "setup": "zone"
+                            }
+                          ]
+                        }
+                      ],
+                      "numbering": "continue"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "barStyle": "pages"
+        }
+      ]
+    },
+    {
+      "name": "선번장 (spk_list)",
+      "widgets": [
+        {
+          "id": "spk_list",
+          "type": "scroll",
+          "col": 0,
+          "row": 11,
+          "cw": 32,
+          "ch": 9,
+          "bar": "bottom",
+          "step": 32,
+          "bankButtons": true,
+          "bank": 0,
+          "bankLabel": "number",
+          "bankNames": "",
+          "grid": {
+            "cols": 160
+          },
+          "style": {
+            "background": "#141414",
+            "color": "#6A6A6A"
+          },
+          "children": [],
+          "barStyle": "pages",
+          "setup": "map"
+        }
+      ]
+    },
+    {
+      "name": "Groups (spk_grp)",
+      "widgets": [
+        {
+          "id": "spk_grp",
+          "type": "scroll",
+          "col": 0,
+          "row": 2,
+          "cw": 32,
+          "ch": 2,
+          "bar": "bottom",
+          "step": 4,
+          "bankButtons": false,
+          "bank": 0,
+          "bankLabel": "number",
+          "bankNames": "",
+          "grid": {
+            "cols": 64
+          },
+          "style": {
+            "background": "#141414",
+            "color": "#6A6A6A"
+          },
+          "children": [
+            {
+              "id": "spk_grp_rep",
+              "type": "repeat",
+              "col": 0,
+              "row": 0,
+              "cw": 128,
+              "ch": 1,
+              "count": 32,
+              "param": "grp",
+              "start": 1,
+              "across": 8,
+              "down": 1,
+              "spaceCols": 0,
+              "spaceRows": 0,
+              "children": [
+                {
+                  "id": "spk_grp_rep_1",
+                  "type": "group",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 1,
+                  "params": {
+                    "grp": 1,
+                    "grpName": "1"
+                  },
+                  "children": [
+                    {
+                      "id": "spk_grp_rep_1_button",
+                      "type": "button",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "GRP $grp",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 22,
+                        "background": "#D9D9D9",
+                        "color": "#2E8B3E",
+                        "textColor": "#202020",
+                        "radius": 24
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:group"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "OUT 1",
+      "color": "#B3201E"
+    },
+    {
+      "name": "OUT 2",
+      "color": "#D9731F"
+    },
+    {
+      "name": "OUT 3",
+      "color": "#C9A62A"
+    },
+    {
+      "name": "OUT 4",
+      "color": "#4E8A2C"
+    },
+    {
+      "name": "OUT 5",
+      "color": "#1F5BB3"
+    },
+    {
+      "name": "OUT 6",
+      "color": "#2B2F94"
+    },
+    {
+      "name": "OUT 7",
+      "color": "#7A23A6"
+    },
+    {
+      "name": "OUT 8",
+      "color": "#BDBDBD"
+    }
+  ]
+}

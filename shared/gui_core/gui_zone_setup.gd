@@ -9,12 +9,23 @@ extends RefCounted
 ##        Works in mode "out"; one is picked at a time.
 ##   "zone"      a zone button. Its number is the group param $zone. In mode
 ##        "out" a press gives the zone the picked output; on a zone that
-##        already has that output it clears it.
+##        already has that output it clears it. In mode "group" a press puts
+##        the zone in the picked group, or takes it out when it is in it.
+##   "pick:group"  a group button. Its number is the group param $grp (or $ch). Works
+##        in mode "group"; one is picked at a time, and pressing the picked
+##        one again picks none. While a group is picked,
+##        zones not in it are shown dimmed. On a page with no "mode:"
+##        buttons (the main page) a group button is a plain toggle: turned on
+##        it selects the zones in its group, turned off it deselects them.
 ##
 ##   "arrange"   자동배열: lays every zone with an output out on the map
 ##        again (see arrange()).
 ##
 ##   "clear"     RESET: takes every zone off the map.
+##
+##   On a page with no "mode:" buttons (the main page) the setup does not
+##   change zones: zone buttons and the map's zones work as plain buttons
+##   (their own scripts run), and the map is not edited.
 ##
 ##   "map"       on a scroll area: the 선번장 (zone map). It starts empty. In
 ##        mode "area" zone buttons are dragged onto it and stay where they are
@@ -26,7 +37,8 @@ extends RefCounted
 ## (package "outputs"), so the page shows every zone's output at a glance.
 ##
 ## Zone data is kept in the package's "zones": zone number (as text) ->
-## {"out": 1-8, "map": [{"col", "row"}, ...] (its places on the map), ...}.
+## {"out": 1-16, "groups": [group numbers], "map": [{"col", "row"}, ...]
+## (its places on the map), ...}.
 ## The mode and the pick are kept in [member state], which
 ## the host shares between page views so they survive page switches.
 
@@ -39,6 +51,8 @@ var _map: GuiScrollView                    ## the 선번장, or null
 var _items: Array[GuiWidgetView] = []      ## the zones placed on it
 var _item_size := Vector2i(4, 1)           ## cells a placed zone covers
 var _item_style := {}
+var _item_template := {}                   ## the zone button placed zones copy
+var _editing := false                      ## the page has setup menu buttons
 var _drag := {}                            ## what is being dragged
 
 
@@ -68,6 +82,11 @@ static func _number(view: GuiWidgetView, param: String) -> int:
 	return int(view.params.get(param, 0))
 
 
+## A group button's group: its param $grp, else $ch (a block whose buttons count with $ch).
+static func _group_of(view: GuiWidgetView) -> int:
+	return int(view.params.get("grp", view.params.get("ch", 0)))
+
+
 ## Lights the setup buttons from [member state] and paints the zone buttons.
 func paint() -> void:
 	var mode := str(state.get("mode", ""))
@@ -81,6 +100,9 @@ func paint() -> void:
 		elif role == "pick:out":
 			var on := mode == "out" and int(state.get("out", 0)) == _number(view, "ch")
 			view.set_value_silently(1.0 if on else 0.0)
+		elif role == "pick:group" and _editing:
+			var on := mode == "group" and int(state.get("group", 0)) == _group_of(view)
+			view.set_value_silently(1.0 if on else 0.0)
 		elif role == "zone":
 			var out := int(zone(_pkg, _number(view, "zone")).get("out", 0))
 			var colors: Dictionary = picks.get(out, output(_pkg, out))
@@ -93,8 +115,73 @@ func paint() -> void:
 				view.overrides["textColor"] = colors.get("text", "#202020" if light else "#FFFFFF")
 				# The output number in the corner: OUT 1 and OUT 9 can share a colour.
 				view.overrides["badge"] = str(out)
-			view.set_value_silently(0.0)
+				if not _editing:
+					# The main page: a zone is almost black in its output's colour,
+					# and lights up in that colour when selected.
+					var full := GuiTheme.to_color(colors["color"])
+					view.overrides["background"] = "#" + full.darkened(0.75).to_html(false)
+					view.overrides["color"] = colors["color"]
+					view.overrides["textColor"] = "#" + full.lightened(0.35).darkened(0.25).to_html(false)
+					view.overrides["textColorOn"] = colors.get("text", "#202020" if light else "#FFFFFF")
+			# 그룹설정 with a group picked: the zones not in it are dimmed. A zone in
+			# it with no output (plain grey) is shown lit, so it stands out too.
+			var group := int(state.get("group", 0)) if _editing else 0
+			var member := mode == "group" and group > 0 \
+					and in_group(_pkg, _number(view, "zone"), group)
+			var dim := mode == "group" and group > 0 and not member
+			if _editing:
+				view.set_value_silently(1.0 if member and not colors.has("color") else 0.0)
+			view.modulate = Color(1, 1, 1, 0.25) if dim else Color.WHITE
 		view.queue_redraw()
+
+
+## Main page: group button [param button] was turned on or off. Its zones are
+## selected, or deselected unless another lit group holds them too.
+func _select_group(button: GuiWidgetView) -> void:
+	var on := button.get_value() > 0.5
+	var lit: Array[int] = []
+	for view: GuiWidgetView in _view.views():
+		if role_of(view) == "pick:group" and view.get_value() > 0.5:
+			lit.append(_group_of(view))
+	var group := _group_of(button)
+	for view: GuiWidgetView in _view.views():
+		if role_of(view) != "zone":
+			continue
+		var n := _number(view, "zone")
+		if not in_group(_pkg, n, group):
+			continue
+		var keep := on or lit.any(func(g: int) -> bool: return in_group(_pkg, n, g))
+		view._set_value(1.0 if keep else 0.0)  # a change event, as a press gives
+
+
+## Whether zone [param number] is in group [param group].
+static func in_group(pkg: Dictionary, number: int, group: int) -> bool:
+	for g: Variant in zone(pkg, number).get("groups", []):
+		if int(g) == group:
+			return true
+	return false
+
+
+## Puts zone [param number] in group [param group], or takes it out when it is in it.
+func _toggle_group(number: int, group: int) -> void:
+	var zones: Dictionary = _pkg.get_or_add("zones", {})
+	var key := str(number)
+	var data: Dictionary = zones.get(key, {})
+	var groups: Array = data.get("groups", []).map(func(g: Variant) -> int: return int(g))
+	if groups.has(group):
+		groups.erase(group)
+	else:
+		groups.append(group)
+		groups.sort()
+	if groups.is_empty():
+		data.erase("groups")
+	else:
+		data["groups"] = groups
+	if data.is_empty():
+		zones.erase(key)
+	else:
+		zones[key] = data
+	zones_changed.emit()
 
 
 ## Output number -> {"color"} from the page's output colour buttons: a zone
@@ -117,8 +204,8 @@ func handle(widget_id: String, event: String) -> bool:
 	if view == null or event != "press":
 		return false
 	var role := role_of(view)
-	if role.is_empty():
-		return false
+	if role.is_empty() or (role == "zone" and not _editing):
+		return false  # elsewhere (the main page) a zone button is a plain button
 	var mode := str(state.get("mode", ""))
 	if role.begins_with("mode:"):
 		state["mode"] = "" if role.substr(5) == mode else role.substr(5)
@@ -129,6 +216,14 @@ func handle(widget_id: String, event: String) -> bool:
 	elif role == "pick:out":
 		if mode == "out":
 			state["out"] = _number(view, "ch")
+	elif role == "pick:group" and not _editing:
+		# The main page: a group button selects its zones (after its own toggle).
+		_select_group.call_deferred(view)
+	elif role == "pick:group":
+		if mode == "group":
+			# One group at a time; pressing the picked one again picks none.
+			var grp := _group_of(view)
+			state["group"] = 0 if int(state.get("group", 0)) == grp else grp
 	elif role == "zone":
 		var out := int(state.get("out", 0))
 		var zones: Dictionary = _pkg.get_or_add("zones", {})
@@ -144,6 +239,8 @@ func handle(widget_id: String, event: String) -> bool:
 			data["out"] = out
 			zones[key] = data
 			zones_changed.emit()
+		elif mode == "group" and int(state.get("group", 0)) > 0:
+			_toggle_group(int(key), int(state["group"]))
 	# After the button's own toggle, which follows the press event.
 	paint.call_deferred()
 	return true
@@ -160,20 +257,46 @@ static func places(pkg: Dictionary, number: int) -> Array:
 ## page's views are made; layout_map() then puts them in their cells.
 func build_map() -> void:
 	_map = null
+	_editing = false
 	for view: GuiWidgetView in _view.views():
 		if view is GuiScrollView and role_of(view) == "map":
 			_map = view
-		elif role_of(view) == "zone" and _item_style.is_empty() and not view.has_meta("map_place"):
-			_item_style = view.data.get("style", {}).duplicate(true)
-			_item_size = Vector2i(int(view.data.get("cw", 4)), int(view.data.get("ch", 1)))
+		elif role_of(view).begins_with("mode:"):
+			_editing = true
+		elif role_of(view) == "zone" and _item_template.is_empty() and not view.has_meta("map_place"):
+			_use_template(view.data)
+	if _map != null and _item_template.is_empty():
+		# A map on a page with no zone buttons (the main page): placed zones
+		# look like the zone buttons of the setup page.
+		for p: Dictionary in _view.layout.get("pages", []):
+			var w := _find_zone(p.get("widgets", []))
+			if not w.is_empty():
+				_use_template(w)
+				break
 	_make_items()
-	if _map == null or not _view.is_interactive():
+	if _map == null or not _view.is_interactive() or not _editing:
 		return
 	for view: GuiWidgetView in _view.views():
 		if role_of(view) == "zone":
 			_forward(view)
 	_forward(_map)
 	_forward(_map.window())
+
+
+func _use_template(w: Dictionary) -> void:
+	_item_template = w.duplicate(true)
+	_item_style = w.get("style", {})
+	_item_size = Vector2i(int(w.get("cw", 4)), int(w.get("ch", 1)))
+
+
+static func _find_zone(widgets: Array) -> Dictionary:
+	for w: Dictionary in widgets:
+		if str(w.get("setup", "")) == "zone":
+			return w
+		var found := _find_zone(w.get("children", []))
+		if not found.is_empty():
+			return found
+	return {}
 
 
 func _forward(control: Control) -> void:
@@ -191,15 +314,19 @@ func _make_items() -> void:
 	for key: String in zones:
 		var list: Array = zones[key].get("map", [])
 		for k in list.size():
-			var w := {"id": "%s~%s~%d" % [_map.data["id"], key, k], "type": "button",
-				"mode": "toggle", "setup": "zone", "cw": _item_size.x, "ch": _item_size.y,
-				"style": _item_style, "value": {"default": 0, "min": 0, "max": 1, "step": 1}}
+			var w := {"type": "button", "mode": "toggle",
+				"value": {"default": 0, "min": 0, "max": 1, "step": 1}}
+			w.merge(_item_template.duplicate(true), true)
+			w.merge({"id": "%s~%s~%d" % [_map.data["id"], key, k], "setup": "zone",
+				"col": 0, "row": 0, "cw": _item_size.x, "ch": _item_size.y}, true)
+			# $zone is the zone number, $dev its device (16 zones each).
+			var n := int(key)
 			var item := GuiWidgetView.new()
-			item.setup(w, _view.pkg_theme, _view.is_interactive(), {"zone": int(key)})
+			item.setup(w, _view.pkg_theme, _view.is_interactive(), {"zone": n, "dev": (n - 1) / 16 + 1})
 			item.set_meta("map_place", [key, k])
 			_map.content.add_child(item)
 			_view.register_view(w["id"], item)
-			if _view.is_interactive():
+			if _view.is_interactive() and _editing:
 				_forward(item)
 			_items.append(item)
 

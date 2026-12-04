@@ -356,7 +356,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group33_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -403,7 +403,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group34_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -448,7 +448,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group35_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -493,7 +493,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group36_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -538,7 +538,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group37_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -583,7 +583,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group38_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -628,7 +628,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group39_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -673,7 +673,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group40_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -718,7 +718,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group41_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -763,7 +763,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group42_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -808,7 +808,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group43_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -853,7 +853,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group44_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -898,7 +898,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group45_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -943,7 +943,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group46_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -988,7 +988,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group47_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1033,7 +1033,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group48_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1078,7 +1078,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group49_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1123,7 +1123,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group50_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1168,7 +1168,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group51_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1213,7 +1213,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group52_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1258,7 +1258,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group53_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1303,7 +1303,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group54_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1348,7 +1348,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group55_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1393,7 +1393,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group56_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1438,7 +1438,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group57_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1483,7 +1483,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group58_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1528,7 +1528,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group59_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1573,7 +1573,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group60_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1618,7 +1618,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group61_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1663,7 +1663,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group62_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1708,7 +1708,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group63_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1753,7 +1753,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group64_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 1,
@@ -1805,7 +1805,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group65_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1818,7 +1818,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 0,
@@ -1838,7 +1839,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group66_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1851,7 +1852,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 4,
@@ -1871,7 +1873,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group67_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1884,7 +1886,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 8,
@@ -1904,7 +1907,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group68_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1917,7 +1920,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 12,
@@ -1937,7 +1941,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group69_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1950,7 +1954,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 16,
@@ -1970,7 +1975,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group70_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -1983,7 +1988,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 20,
@@ -2003,7 +2009,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group71_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2016,7 +2022,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 24,
@@ -2036,7 +2043,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group72_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2049,7 +2056,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 28,
@@ -2069,7 +2077,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group73_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2082,7 +2090,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 32,
@@ -2102,7 +2111,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group74_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2115,7 +2124,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 36,
@@ -2135,7 +2145,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group75_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2148,7 +2158,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 40,
@@ -2168,7 +2179,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group76_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2181,7 +2192,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 44,
@@ -2201,7 +2213,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group77_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2214,7 +2226,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 48,
@@ -2234,7 +2247,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group78_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2247,7 +2260,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 52,
@@ -2267,7 +2281,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group79_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2280,7 +2294,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 56,
@@ -2300,7 +2315,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group80_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2313,7 +2328,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 60,
@@ -2333,7 +2349,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group81_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2346,7 +2362,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 64,
@@ -2366,7 +2383,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group82_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2379,7 +2396,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 68,
@@ -2399,7 +2417,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group83_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2412,7 +2430,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 72,
@@ -2432,7 +2451,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group84_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2445,7 +2464,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 76,
@@ -2465,7 +2485,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group85_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2478,7 +2498,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 80,
@@ -2498,7 +2519,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group86_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2511,7 +2532,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 84,
@@ -2531,7 +2553,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group87_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2544,7 +2566,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 88,
@@ -2564,7 +2587,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group88_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2577,7 +2600,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 92,
@@ -2597,7 +2621,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group89_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2610,7 +2634,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 96,
@@ -2630,7 +2655,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group90_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2643,7 +2668,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 100,
@@ -2663,7 +2689,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group91_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2676,7 +2702,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 104,
@@ -2696,7 +2723,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group92_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2709,7 +2736,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 108,
@@ -2729,7 +2757,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group93_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2742,7 +2770,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 112,
@@ -2762,7 +2791,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group94_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2775,7 +2804,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 116,
@@ -2795,7 +2825,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group95_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2808,7 +2838,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 120,
@@ -2828,7 +2859,7 @@
                       "col": 0,
                       "cw": 4,
                       "id": "group96_button13",
-                      "mode": "momentary",
+                      "mode": "toggle",
                       "on": {},
                       "receive": [],
                       "row": 0,
@@ -2841,7 +2872,8 @@
                         "max": 1,
                         "min": 0,
                         "step": 1
-                      }
+                      },
+                      "setup": "pick:group"
                     }
                   ],
                   "col": 124,
@@ -2865,7 +2897,7 @@
               "type": "scroll"
             },
             {
-              "id": "zones1",
+              "id": "spk_list1",
               "type": "scroll",
               "col": 0,
               "row": 11,
@@ -2878,111 +2910,15 @@
               "bankLabel": "number",
               "bankNames": "",
               "grid": {
-                "cols": 96
+                "cols": 160
               },
-              "children": [
-                {
-                  "id": "SMX",
-                  "type": "repeat",
-                  "col": 0,
-                  "row": 0,
-                  "cw": 96,
-                  "ch": 8,
-                  "count": 10,
-                  "param": "dev",
-                  "start": 1,
-                  "across": 1,
-                  "down": 4,
-                  "spaceCols": 0,
-                  "spaceRows": 0,
-                  "children": [
-                    {
-                      "id": "SMX_1",
-                      "type": "group",
-                      "col": 0,
-                      "row": 0,
-                      "cw": 32,
-                      "ch": 2,
-                      "params": {
-                        "dev": 1,
-                        "devName": "1"
-                      },
-                      "children": [
-                        {
-                          "id": "SMX_1_title",
-                          "type": "label",
-                          "col": 0,
-                          "row": 0,
-                          "cw": 8,
-                          "ch": 2,
-                          "style": {
-                            "text": "DEVICE $dev",
-                            "align": "left",
-                            "fontSize": 18,
-                            "fontWeight": "bold"
-                          },
-                          "receive": []
-                        },
-                        {
-                          "id": "SMX_1_zone",
-                          "type": "repeat",
-                          "col": 8,
-                          "row": 0,
-                          "cw": 24,
-                          "ch": 2,
-                          "count": 16,
-                          "param": "zone",
-                          "start": 1,
-                          "across": 8,
-                          "down": 2,
-                          "spaceCols": 0,
-                          "spaceRows": 0,
-                          "children": [
-                            {
-                              "id": "SMX_1_zone_1",
-                              "type": "group",
-                              "col": 0,
-                              "row": 0,
-                              "cw": 3,
-                              "ch": 1,
-                              "params": {
-                                "zone": 1,
-                                "zoneName": "1"
-                              },
-                              "children": [
-                                {
-                                  "id": "SMX_1_zone_1_button",
-                                  "type": "button",
-                                  "col": 0,
-                                  "row": 0,
-                                  "cw": 3,
-                                  "ch": 1,
-                                  "mode": "toggle",
-                                  "style": {
-                                    "text": "ZONE $zone",
-                                    "fontSize": 16
-                                  },
-                                  "value": {
-                                    "min": 0,
-                                    "max": 1,
-                                    "step": 1,
-                                    "default": 0
-                                  },
-                                  "on": {
-                                    "change": "send main \"ZONE $dev $zone $value\\n\""
-                                  },
-                                  "receive": []
-                                }
-                              ]
-                            }
-                          ],
-                          "numbering": "continue"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "children": [],
+              "barStyle": "pages",
+              "setup": "map",
+              "style": {
+                "background": "#141414",
+                "color": "#6A6A6A"
+              }
             }
           ]
         },
@@ -15601,7 +15537,8 @@
                             "step": 1
                           },
                           "on": {},
-                          "receive": []
+                          "receive": [],
+                          "setup": "pick:group"
                         }
                       ]
                     }
@@ -18053,16 +17990,19 @@
       "out": 1,
       "map": [
         {
-          "col": 4,
+          "col": 8,
           "row": 0
         }
+      ],
+      "groups": [
+        1
       ]
     },
     "4": {
       "out": 2,
       "map": [
         {
-          "col": 0,
+          "col": 4,
           "row": 1
         }
       ]
@@ -18074,6 +18014,9 @@
           "col": 0,
           "row": 5
         }
+      ],
+      "groups": [
+        3
       ]
     },
     "12": {
@@ -18083,6 +18026,9 @@
           "col": 4,
           "row": 5
         }
+      ],
+      "groups": [
+        3
       ]
     },
     "9": {
@@ -18092,6 +18038,9 @@
           "col": 0,
           "row": 4
         }
+      ],
+      "groups": [
+        3
       ]
     },
     "10": {
@@ -18101,6 +18050,9 @@
           "col": 4,
           "row": 4
         }
+      ],
+      "groups": [
+        3
       ]
     },
     "6": {
@@ -18110,6 +18062,9 @@
           "col": 0,
           "row": 2
         }
+      ],
+      "groups": [
+        2
       ]
     },
     "7": {
@@ -18119,6 +18074,9 @@
           "col": 0,
           "row": 3
         }
+      ],
+      "groups": [
+        2
       ]
     },
     "8": {
@@ -18128,6 +18086,9 @@
           "col": 4,
           "row": 3
         }
+      ],
+      "groups": [
+        2
       ]
     },
     "13": {
@@ -18137,6 +18098,9 @@
           "col": 0,
           "row": 6
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "14": {
@@ -18146,6 +18110,9 @@
           "col": 4,
           "row": 6
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "15": {
@@ -18155,6 +18122,9 @@
           "col": 0,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "16": {
@@ -18164,6 +18134,9 @@
           "col": 4,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "1": {
@@ -18173,6 +18146,9 @@
           "col": 0,
           "row": 0
         }
+      ],
+      "groups": [
+        1
       ]
     },
     "18": {
@@ -18182,6 +18158,9 @@
           "col": 12,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "19": {
@@ -18191,6 +18170,9 @@
           "col": 16,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "17": {
@@ -18200,6 +18182,9 @@
           "col": 8,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "20": {
@@ -18209,6 +18194,9 @@
           "col": 20,
           "row": 7
         }
+      ],
+      "groups": [
+        4
       ]
     },
     "25": {

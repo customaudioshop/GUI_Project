@@ -604,7 +604,14 @@ static func insert_asset(pkg: Dictionary, layout: Dictionary, page: Dictionary, 
 	if index < 0 or index >= assets.size():
 		error.append("There is no such asset.")
 		return []
-	var ids := paste_widgets(pkg, layout, page, assets[index].get("widgets", []), false, error)
+	return insert_widgets(pkg, layout, page, assets[index].get("widgets", []), error)
+
+
+## Puts an asset's [param widgets] on [param page] as insert_asset() does;
+## also for the Builder's built-in assets, which are not in the package.
+static func insert_widgets(pkg: Dictionary, layout: Dictionary, page: Dictionary, widgets: Array,
+		error: Array[String] = []) -> Array[String]:
+	var ids := paste_widgets(pkg, layout, page, widgets, false, error)
 	refresh_repeats(pkg)
 	return ids
 

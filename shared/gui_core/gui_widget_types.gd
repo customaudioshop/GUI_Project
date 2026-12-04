@@ -83,7 +83,7 @@ const TYPES := {
 			{"key": "style.textShadowColor", "label": "Shadow color", "kind": "color", "theme": "textShadowColor"},
 			{"key": "style.textShadowBlur", "label": "Shadow blur (px)", "kind": "int", "min": 0, "max": 20, "theme": "textShadowBlur"},
 			{"key": "mode", "label": "Mode", "kind": "choice", "options": ["momentary", "toggle"]},
-			{"key": "setup", "label": "Speaker setup role", "kind": "choice", "options": ["none", "mode:out", "mode:group", "mode:area", "mode:info", "pick:out", "zone", "arrange", "clear"]},
+			{"key": "setup", "label": "Speaker setup role", "kind": "choice", "options": ["none", "mode:out", "mode:group", "mode:area", "mode:info", "pick:out", "pick:group", "zone", "arrange", "clear"]},
 			{"key": "style.look", "label": "Look", "kind": "choice", "options": ["2D", "3D"], "theme": "buttonLook"},
 			{"key": "style.color", "label": "Color", "kind": "color", "theme": "primary"},
 			{"key": "style.background", "label": "Face color (off)", "kind": "color", "theme": "surface"},

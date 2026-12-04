@@ -389,6 +389,14 @@ static func _rounded_rect(rect: Rect2, r: float) -> PackedVector2Array:
 	return pts
 
 
+## A button's text colour: style.textColorOn while it is on, when set, else textColor.
+func _button_ink() -> Color:
+	var on_ink: Variant = _style("textColorOn", "")
+	if _norm() > 0.5 and on_ink != null and not str(on_ink).is_empty():
+		return GuiTheme.to_color(on_ink)
+	return _color("textColor", "text")
+
+
 ## Text and icon of a button, centred in its block.
 func _draw_button_content() -> void:
 	var text := expand(str(_style("text", "")))
@@ -401,7 +409,7 @@ func _draw_button_content() -> void:
 		if not text.is_empty():
 			icon_rect.size.y = size.y * 0.6
 			_draw_text(Rect2(0, size.y * 0.55, size.x, size.y * 0.45), text,
-					_color("textColor", "text"))
+					_button_ink())
 		match icon:
 			"stop": _draw_stop(icon_rect, icon_color)
 			"pause": _draw_pause(icon_rect, icon_color)
@@ -413,7 +421,7 @@ func _draw_button_content() -> void:
 			"next": _draw_track_arrow(icon_rect, "right", icon_color)
 			_: _draw_arrow(icon_rect, icon, icon_color)
 	else:
-		_draw_text(Rect2(Vector2.ZERO, size), text, _color("textColor", "text"))
+		_draw_text(Rect2(Vector2.ZERO, size), text, _button_ink())
 	_draw_badge()
 
 
@@ -424,7 +432,7 @@ func _draw_badge() -> void:
 	var badge := "" if raw == null else expand(str(raw))
 	if badge.is_empty():
 		return
-	var ink := _color("textColor", "text")
+	var ink := _button_ink()
 	ink.a *= 0.7
 	var h := size.y * 0.42
 	var pad := maxf(3.0, size.y * 0.08)
