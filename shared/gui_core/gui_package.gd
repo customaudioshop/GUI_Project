@@ -438,6 +438,9 @@ static func move_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, i
 			error.append("'%s' cannot hold other widgets." % parent_id)
 			return ""
 		target = parent["children"]
+		if parent["type"] == "repeat" and not is_same(target, at["list"]):
+			error.append("A repeat area holds one block. Put the widget inside that block instead.")
+			return ""
 	var source: Array = at["list"]
 
 	if is_same(source, target):
@@ -474,6 +477,8 @@ static func ungroup(page: Dictionary, id: String) -> Array:
 	var at := locate(page, id)
 	if at.is_empty() or not at["widget"].has("children"):
 		return []
+	if not at["parent"].is_empty() and at["parent"]["type"] == "repeat":
+		return []  # a repeat's block stays one block
 	var group: Dictionary = at["widget"]
 	var list: Array = at["list"]
 	var index := list.find(group)
@@ -686,6 +691,255 @@ static func _ids_of(widget: Dictionary) -> Array[String]:
 	return out
 
 
+## --- repeat areas -------------------------------------------------------------
+##
+## A "repeat" widget holds one block, its template, and shows "count" copies
+## of it, e.g. 64 device blocks of 16 zone buttons. Each copy is the template
+## with its number in the group param "param" ($dev): "start", "start" + 1 …
+## Only the template is saved (for_saving) and edited; the copies are made
+## again from it whenever it or the repeat's fields change, so 1024 zone
+## buttons are one button in the file and in the editor.
+##
+## Copies go in banks of "across" x "down" blocks, banks side by side, so in
+## a scroll area as wide as one bank each bank button shows the next blocks:
+## across 2, down 2 puts devices 1-4 on the first screen, 5-8 on the next.
+## "spaceCols", "spaceRows" leave empty cells between blocks.
+##
+## "names" (optional) is a text per copy, read as $<param>Name ($zoneName):
+## "1층 로비" on zone 1's button, and so on. A copy without a name reads its
+## number. Being text, it is for texts only; scripts read numbers.
+##
+## The template is sized to what it holds (unless it has an inner grid), so
+## widening the zone button widens the zone block, the zone repeat, the
+## device block around it and the device repeat in one go.
+##
+## Ids: the template is "<repeat id>_<start>" (dev_1, dev_1_label) and copy
+## n is the same with n (dev_7, dev_7_label). Copies of a repeat inside the
+## template follow: dev_7_zone_16.
+
+const MAX_REPEAT := 1024
+
+
+## Makes the copies of every repeat area in [param pkg] again where its
+## template or settings changed since the last time. Returns true when any
+## copies were made, i.e. views of those pages need rebuilding.
+static func refresh_repeats(pkg: Dictionary) -> bool:
+	var changed := false
+	for layout: Dictionary in pkg.get("layouts", []):
+		for page: Dictionary in layout.get("pages", []):
+			changed = _refresh_list(page.get("widgets", [])) or changed
+	return changed
+
+
+static func _refresh_list(list: Array) -> bool:
+	var changed := false
+	for w: Dictionary in list:
+		if not w.has("children"):
+			continue
+		if w["type"] == "repeat":
+			changed = _refresh_repeat(w) or changed
+		else:
+			changed = _refresh_list(w["children"]) or changed
+	return changed
+
+
+static func _refresh_repeat(w: Dictionary) -> bool:
+	var kids: Array = w["children"]
+	if kids.is_empty():
+		return false
+	var template: Dictionary = kids[0]
+	# Repeats inside the template first: the copies are made from the result.
+	var changed := _refresh_list([template])
+	if not template.has("children"):
+		# A plain block becomes a group, which can hold the copy's number.
+		var group := {"id": template["id"], "type": "group", "col": 0, "row": 0,
+			"cw": template.get("cw", 1), "ch": template.get("ch", 1), "params": {}}
+		template["col"] = 0
+		template["row"] = 0
+		group["children"] = [template]
+		template = group
+		kids[0] = template
+	var count := clampi(int(w.get("count", 1)), 1, MAX_REPEAT)
+	var param := str(w.get("param", "n"))
+	if not is_valid_id(param):
+		param = "n"
+	var start := int(w.get("start", 1))
+	var across := maxi(1, int(w.get("across", count)))
+	var down := maxi(1, int(w.get("down", 1)))
+	var space := Vector2i(maxi(0, int(w.get("spaceCols", 0))), maxi(0, int(w.get("spaceRows", 0))))
+	var names: Array = w.get("names", [])
+	var name_key := param + "Name"
+
+	var tag := "%s_%d" % [w["id"], start]
+	_retag(template, tag)
+	var params: Dictionary = template.get_or_add("params", {})
+	if w.get("_param", param) != param:
+		params.erase(w["_param"])  # renamed: the old name goes
+		params.erase(w["_param"] + "Name")
+	w["_param"] = param
+	params[param] = start
+	params[name_key] = _copy_name(names, 0, start)
+	template["col"] = 0
+	template["row"] = 0
+	if not template.has("grid"):
+		_fit_to_children(template)
+
+	var source := JSON.stringify([template, count, param, start, across, down, space.x, space.y, names])
+	if not changed and w.get("_src") == source and kids.size() == count:
+		return false
+	w["_src"] = source
+
+	var block := cells_of_template(template)
+	var per := across * down
+	var out := [template]
+	var extent := block
+	for i in range(1, count):
+		var copy: Dictionary = template.duplicate(true)
+		var copy_tag := "%s_%d" % [w["id"], start + i]
+		walk([copy], func(x: Dictionary) -> void:
+			var id: String = x["id"]
+			if id == tag or id.begins_with(tag + "_"):
+				x["id"] = copy_tag + id.substr(tag.length()))
+		copy["params"][param] = start + i
+		copy["params"][name_key] = _copy_name(names, i, start + i)
+		@warning_ignore("integer_division")
+		var bank := i / per
+		var k := i % per
+		@warning_ignore("integer_division")
+		var line := k / across
+		var at := Vector2i((bank * across + k % across) * (block.x + space.x),
+				line * (block.y + space.y))
+		copy["col"] = at.x
+		copy["row"] = at.y
+		extent = extent.max(at + block)
+		out.append(copy)
+	w["children"] = out
+	w["cw"] = extent.x
+	w["ch"] = extent.y
+	w.erase("grid")  # inner cells line up with the outer ones
+	return true
+
+
+## Copy [param i]'s name: its entry in [param names], else its number.
+static func _copy_name(names: Array, i: int, number: int) -> String:
+	var n := str(names[i]).strip_edges() if i < names.size() else ""
+	return n if not n.is_empty() else str(number)
+
+
+## Sets [param group]'s size to the cells its children cover.
+static func _fit_to_children(group: Dictionary) -> void:
+	var end := Vector2i.ONE
+	for c: Dictionary in group.get("children", []):
+		end = end.max(Vector2i(int(c.get("col", 0)) + int(c.get("cw", 1)),
+				int(c.get("row", 0)) + int(c.get("ch", 1))))
+	group["cw"] = end.x
+	group["ch"] = end.y
+
+
+static func cells_of_template(template: Dictionary) -> Vector2i:
+	return Vector2i(maxi(1, int(template.get("cw", 1))), maxi(1, int(template.get("ch", 1))))
+
+
+## Renames [param w] to [param tag] and everything inside it to tag_<rest>:
+## ids that started with w's old id keep their rest (group1_button1 ->
+## dev_1_button1), others get the tag in front.
+static func _retag(w: Dictionary, tag: String) -> void:
+	var old: String = w["id"]
+	if old == tag:
+		walk(w.get("children", []), func(x: Dictionary) -> void:
+			if not (x["id"] as String).begins_with(tag + "_"):
+				x["id"] = tag + "_" + x["id"])
+		return
+	walk([w], func(x: Dictionary) -> void:
+		var id: String = x["id"]
+		if id == old:
+			x["id"] = tag
+		elif id.begins_with(old + "_"):
+			x["id"] = tag + id.substr(old.length())
+		elif not id.begins_with(tag + "_"):
+			x["id"] = tag + "_" + id)
+
+
+## True when widget [param id] is a copy made by a repeat area, or inside
+## one. Copies cannot be edited: their template can.
+static func is_repeat_copy(page: Dictionary, id: String) -> bool:
+	var current := id
+	while true:
+		var at := locate(page, current)
+		if at.is_empty() or at["parent"].is_empty():
+			return false
+		if at["parent"]["type"] == "repeat" and (at["list"] as Array).find(at["widget"]) > 0:
+			return true
+		current = at["parent"]["id"]
+	return false
+
+
+## The blocks of [param w] that can be picked and edited: a repeat area's
+## template only, every child of other containers.
+static func editable_children(w: Dictionary) -> Array:
+	var kids: Array = w.get("children", [])
+	return kids.slice(0, 1) if w.get("type") == "repeat" else kids
+
+
+## Puts the selected widgets [param ids] into a new repeat area. Several
+## widgets, or one that holds nothing, are grouped first. The repeat starts
+## at the block's cells, numbered by the block's first number param (else
+## "n"), with 4 copies in a row; the inspector sets the rest.
+## Returns the repeat, or {} with [param error] filled in.
+static func make_repeat(pkg: Dictionary, page: Dictionary, ids: Array,
+		error: Array[String] = []) -> Dictionary:
+	if ids.is_empty():
+		error.append("Select the block to repeat first, e.g. a device group.")
+		return {}
+	var block: Dictionary = locate(page, ids[0]).get("widget", {})
+	if ids.size() > 1 or not block.has("children"):
+		block = group_widgets(pkg, page, ids)
+	if block.is_empty():
+		error.append("The selected widgets must be on the same grid.")
+		return {}
+	var at := locate(page, block["id"])
+	if not at["parent"].is_empty() and at["parent"]["type"] == "repeat":
+		error.append("This is already the block of a repeat area: select the area to change it.")
+		return {}
+	var list: Array = at["list"]
+	var repeat := new_widget(pkg, "repeat", block["col"], block["row"])
+	var param := "n"
+	for key: String in block.get("params", {}):
+		if block["params"][key] is int or block["params"][key] is float:
+			param = key
+			repeat["start"] = int(block["params"][key])
+			break
+	repeat["param"] = param
+	list.insert(list.find(block), repeat)
+	list.erase(block)
+	block["col"] = 0
+	block["row"] = 0
+	repeat["children"] = [block]
+	_refresh_repeat(repeat)
+	return repeat
+
+
+## [param pkg] as it is written to a file: each repeat area keeps only its
+## template, and the editor's bookkeeping is left out. A deep copy.
+static func for_saving(pkg: Dictionary) -> Dictionary:
+	var out := pkg.duplicate(true)
+	for layout: Dictionary in out.get("layouts", []):
+		for page: Dictionary in layout.get("pages", []):
+			_collapse(page.get("widgets", []))
+	return out
+
+
+static func _collapse(list: Array) -> void:
+	for w: Dictionary in list:
+		w.erase("_src")
+		w.erase("_param")
+		if not w.has("children"):
+			continue
+		if w["type"] == "repeat" and w["children"].size() > 1:
+			w["children"] = w["children"].slice(0, 1)
+		_collapse(w["children"])
+
+
 static func _next_free(used: Dictionary, base: String) -> String:
 	var n := 1
 	while used.has(base + str(n)):
@@ -760,7 +1014,7 @@ static func save_file(pkg: Dictionary, path: String) -> Error:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()
-	f.store_string(JSON.stringify(_whole_numbers(pkg), "  ", false))
+	f.store_string(JSON.stringify(_whole_numbers(for_saving(pkg)), "  ", false))
 	return OK
 
 
@@ -796,6 +1050,7 @@ static func normalize(pkg: Dictionary) -> void:
 	for key in ["theme", "styles"]:
 		if not pkg.get(key) is Dictionary:
 			pkg[key] = {}
+	refresh_repeats(pkg)
 
 
 ## Early drafts had one screen and its pages at the top level.

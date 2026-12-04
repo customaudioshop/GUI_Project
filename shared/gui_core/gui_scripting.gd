@@ -79,8 +79,10 @@ static func holder_of(page: Dictionary, widget_id: String) -> Dictionary:
 ## The variable names a widget's scripts may read.
 static func variable_names(page: Dictionary, widget_id: String) -> Array:
 	var names := WIDGET_VARIABLES.duplicate()
-	for key: String in GuiPackage.params_for(page, widget_id.get_slice(".", 0)):
-		names.append(key)
+	var params := GuiPackage.params_for(page, widget_id.get_slice(".", 0))
+	for key: String in params:
+		if params[key] is int or params[key] is float:  # texts ($zoneName) are for texts only
+			names.append(key)
 	return names
 
 
@@ -132,4 +134,5 @@ func _collect(page: Dictionary, widgets: Array, found: Array) -> void:
 					if d["severity"] == "error":
 						found.append({"widget": pair[0], "event": event, "problem": d})
 						break
-		_collect(page, w.get("children", []), found)
+		# A repeat area's copies have their template's scripts: check those once.
+		_collect(page, GuiPackage.editable_children(w), found)

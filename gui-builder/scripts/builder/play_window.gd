@@ -22,10 +22,17 @@ var _page_view: GuiPageView
 var _page: Dictionary       ## The page on show.
 var _log := ItemList.new()
 var _scripting := GuiScripting.new()
+var _column := VBoxContainer.new()
 
 
 func _init() -> void:
 	title = "Play"
+	# A window of its own, not drawn inside the Builder's, so it can be moved
+	# anywhere, even to another screen. Godot refuses the change on a window
+	# that is showing, and a new Window starts out showing, so hide it first;
+	# popup_centered() shows it.
+	visible = false
+	force_native = true
 	close_requested.connect(queue_free)
 	min_size = Vector2i(640, 480)
 
@@ -33,9 +40,8 @@ func _init() -> void:
 	bg.color = Color(0.09, 0.09, 0.1)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var column := VBoxContainer.new()
-	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(column)
+	_column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_column)
 
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
@@ -51,26 +57,24 @@ func _init() -> void:
 	hint.clip_text = true
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(hint)
-	column.add_child(bar)
+	_column.add_child(bar)
 
 	_stage.clip_contents = true
 	_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stage.resized.connect(_fit)
-	column.add_child(_stage)
+	_column.add_child(_stage)
 
 	var log_heading := Label.new()
 	log_heading.text = "  Events"
-	column.add_child(log_heading)
+	_column.add_child(log_heading)
 	_log.custom_minimum_size.y = 140
 	_log.focus_mode = Control.FOCUS_NONE
-	column.add_child(_log)
+	_column.add_child(_log)
 
 
 ## Starts playing [param layout_index] of a copy of [param pkg] on page
 ## [param page_index].
 func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
-	# It opens inside the Builder's window, so it is sized from that.
-	size = Vector2i(get_tree().root.get_visible_rect().size * 0.85).max(min_size)
 	_pkg = GuiPackage.deep_copy(pkg)
 	if _scripting.setup(_pkg):
 		_scripting.command_requested.connect(func(command: String, args: Array) -> void:
@@ -87,11 +91,29 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 	_layout = _pkg["layouts"][layout_index]
 	var s := GuiPackage.screen_size(_layout)
 	title = "Play - %s (%d x %d)" % [_layout["name"], s.x, s.y]
+	_size_to(s)
 	_page_select.clear()
 	for page: Dictionary in _layout["pages"]:
 		_page_select.add_item(page["name"])
 	_page_select.selected = page_index
 	_show_page(page_index)
+
+
+## Sizes the window so the page shows at the layout's own resolution, 1:1,
+## with the page bar and event list around it. A layout bigger than the screen
+## is shrunk to fit (the page is then scaled down, as in _fit).
+func _size_to(screen_size: Vector2i) -> void:
+	var chrome := Vector2i(0, ceili(_column.get_combined_minimum_size().y))
+	var usable := DisplayServer.screen_get_usable_rect(get_tree().root.current_screen)
+	# Leave room for the title bar.
+	var room := usable.size - Vector2i(0, 40)
+	var want := screen_size + chrome
+	size = want.min(room).max(min_size)
+	# The bars' real height is only known once laid out: correct by the difference.
+	await get_tree().process_frame
+	var short := screen_size.y - roundi(_stage.size.y)
+	if short != 0:
+		size.y = mini(size.y + short, room.y)
 
 
 func _show_page(index: int) -> void:

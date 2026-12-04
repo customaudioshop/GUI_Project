@@ -36,6 +36,9 @@ extends RefCounted
 ## A "scroll" area is a strict container with more columns than it shows
 ## (grid "cols"), moved sideways by its arrows and bank buttons, a swipe or the
 ## mouse wheel.
+##
+## A "repeat" area holds one block (its template) and shows "count" numbered
+## copies of it; see GuiPackage.refresh_repeats.
 
 const CATEGORIES: Array = [
 	["basic", "Basic"],
@@ -293,6 +296,27 @@ const TYPES := {
 		"events": [],
 		"props": [],
 		"defaults": {"params": {}, "children": []},
+	},
+	# One block drawn "count" times, numbered: 64 devices of 16 zones each
+	# from one device block. Only the first copy is stored and edited; the
+	# others are made from it (GuiPackage.refresh_repeats). Made with the
+	# Builder's Repeat command, not from the palette.
+	"repeat": {
+		"name": "Repeat", "category": "structure", "palette": false,
+		"size": [1, 1], "container": "free",
+		"events": [],
+		"props": [
+			{"key": "count", "label": "Copies", "kind": "int", "min": 1, "max": 1024},
+			{"key": "param", "label": "Number name ($)", "kind": "text"},
+			{"key": "start", "label": "First number", "kind": "int", "min": 0, "max": 100000},
+			{"key": "across", "label": "Across per bank", "kind": "int", "min": 1, "max": 1024},
+			{"key": "down", "label": "Down per bank", "kind": "int", "min": 1, "max": 1024},
+			{"key": "spaceCols", "label": "Space between (columns)", "kind": "int", "min": 0, "max": 64},
+			{"key": "spaceRows", "label": "Space between (rows)", "kind": "int", "min": 0, "max": 64},
+			{"key": "names", "label": "Names, one per line ($<number name>Name)", "kind": "lines"},
+		],
+		"defaults": {"count": 4, "param": "n", "start": 1, "across": 4, "down": 1,
+			"spaceCols": 0, "spaceRows": 0, "children": []},
 	},
 }
 

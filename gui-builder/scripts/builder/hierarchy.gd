@@ -7,6 +7,7 @@ extends Tree
 ## put the widget inside it. Widgets that can never show on the screen are red.
 ## Delete removes the selected row's widget, also one
 ## the canvas cannot show (beyond the screen's edge).
+## A repeat area shows only its template; its copies follow the template.
 
 const OFF_SCREEN_COLOR := Color(1.0, 0.38, 0.38)
 
@@ -48,10 +49,13 @@ func _add(parent: TreeItem, widgets: Array) -> int:
 	var count := 0
 	for w: Dictionary in widgets:
 		var item := create_item(parent)
-		item.set_text(0, "%s   (%s)" % [w["id"], w["type"]])
+		if w["type"] == "repeat":
+			item.set_text(0, "%s   (repeat x%d)" % [w["id"], w["children"].size()])
+		else:
+			item.set_text(0, "%s   (%s)" % [w["id"], w["type"]])
 		item.set_metadata(0, w["id"])
 		_items[w["id"]] = item
-		var inside := _add(item, w["children"]) if w.has("children") else 0
+		var inside := _add(item, GuiPackage.editable_children(w)) if w.has("children") else 0
 		if _off_screen.has(w["id"]):
 			_mark(item, "%s   — off screen" % item.get_text(0),
 					"Players cannot see or use this: it is outside the screen.\nMove it onto the screen or into a scroll area, or press Delete.")

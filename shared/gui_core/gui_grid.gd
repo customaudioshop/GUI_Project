@@ -69,7 +69,7 @@ static func _content_size(theme: Dictionary, layout: Dictionary) -> Vector2:
 
 
 ## The most columns a scroll area can hold.
-const MAX_SCROLL_COLS := 256
+const MAX_SCROLL_COLS := 1024
 
 
 ## Every rectangle on [param page]:

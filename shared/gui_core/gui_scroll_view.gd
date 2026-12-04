@@ -93,10 +93,28 @@ func step_cols() -> float:
 ## The places the area rests at: the left edge of each block, and both ends.
 func _stops() -> Array[float]:
 	var out: Array[float] = [0.0, _max]
+	for b: Dictionary in _blocks():
+		if b["col"] < _max:
+			out.append(b["col"])
+	return out
+
+
+## The area's blocks as {"col": left column, "params"}, backgrounds left
+## out. Each copy in a repeat area counts as a block of its own, with the
+## repeat's number as its params ({"dev": 5}), so banks of copies read "1–4".
+func _blocks() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	for w: Dictionary in data.get("children", []):
-		var col := float(w.get("col", 0))
-		if not GuiWidgetTypes.is_back(w["type"]) and col < _max:
-			out.append(col)
+		if GuiWidgetTypes.is_back(w["type"]):
+			continue
+		if w["type"] != "repeat":
+			out.append({"col": float(w.get("col", 0)), "params": w.get("params", {})})
+			continue
+		var param := str(w.get("param", "n"))
+		for copy: Dictionary in w.get("children", []):
+			var number: Variant = copy.get("params", {}).get(param)
+			out.append({"col": float(w.get("col", 0)) + float(copy.get("col", 0)),
+				"params": {param: number} if number != null else {}})
 	return out
 
 
@@ -178,19 +196,18 @@ func banks() -> Array[Dictionary]:
 func _bank_range(from: float, to: float) -> String:
 	var lo := INF
 	var hi := -INF
-	var children: Array = data.get("children", [])
-	for w: Dictionary in children:
-		var values: Array = w.get("params", {}).values()
-		var col := float(w.get("col", 0))
+	var blocks := _blocks()
+	for b: Dictionary in blocks:
+		var values: Array = b["params"].values()
+		var col: float = b["col"]
 		if col >= from and col < to and not values.is_empty() \
 				and (values[0] is float or values[0] is int):
 			lo = minf(lo, values[0])
 			hi = maxf(hi, values[0])
-	if lo > hi and not children.any(_has_number):
+	if lo > hi and not blocks.any(_has_number):
 		var cols := {}
-		for w: Dictionary in children:
-			if not GuiWidgetTypes.is_back(w.get("type", "")):
-				cols[int(w.get("col", 0))] = true
+		for b: Dictionary in blocks:
+			cols[int(b["col"])] = true
 		var order := cols.keys()
 		order.sort()
 		for i in order.size():
@@ -203,8 +220,8 @@ func _bank_range(from: float, to: float) -> String:
 	return first if is_equal_approx(lo, hi) else "%s–%s" % [first, GuiPackage.param_text(float(hi))]
 
 
-static func _has_number(w: Dictionary) -> bool:
-	var values: Array = w.get("params", {}).values()
+static func _has_number(b: Dictionary) -> bool:
+	var values: Array = b["params"].values()
 	return not values.is_empty() and (values[0] is float or values[0] is int)
 
 
@@ -228,7 +245,11 @@ func bar_parts() -> Dictionary:
 	var count := banks().size()
 	if count > 0:
 		var width := minf(_bar.size.y * 2.0, (end - x) * 0.65 / count - gap)
-		if width >= _bar.size.y * 0.8:
+		if width < _bar.size.y * 0.8:
+			# Many banks (32 pages of 2 devices): narrower buttons, and they
+			# take most of the bar, leaving the track a short stub.
+			width = (end - x) * 0.9 / count - gap
+		if width >= _bar.size.y * 0.55:
 			for i in count:
 				buttons.append(Rect2(x, _bar.position.y, width, _bar.size.y))
 				x += width + gap

@@ -18,6 +18,9 @@ extends Control
 ## outermost widget under the mouse, a double click goes one level into a
 ## panel or group, Shift+click adds or removes siblings, and dragging from an
 ## empty spot draws a box that selects every block it touches.
+##
+## In a repeat area only the first copy (the template) can be picked; the
+## others are made from it and follow its edits.
 
 ## A scroll area here (arrows, bank buttons, wheel) scrolls only the view; the
 ## position is not saved.
@@ -144,6 +147,25 @@ func _list(container_id: String) -> Array:
 	return page()["widgets"] if container_id.is_empty() else _find(container_id)["children"]
 
 
+## The blocks of [param container_id] that can be picked: all of them, but
+## in a repeat area only its template.
+func _pickable(container_id: String) -> Array:
+	if container_id.is_empty():
+		return page()["widgets"]
+	return GuiPackage.editable_children(_find(container_id))
+
+
+func _is_repeat(container_id: String) -> bool:
+	return not container_id.is_empty() and _find(container_id).get("type") == "repeat"
+
+
+## Makes the widget views again after repeat copies were made again; the
+## selection and scroll positions stay.
+func rebuild_views() -> void:
+	_page_view.build(pkg, layout, page(), false)
+	_layout()
+
+
 ## --- layout ------------------------------------------------------------------
 
 func _layout() -> void:
@@ -195,7 +217,7 @@ func _draw_overlay() -> void:
 
 	# Groups are invisible on the device, so outline them here.
 	GuiPackage.walk(page()["widgets"], func(w: Dictionary) -> void:
-		if w["type"] == "group":
+		if w["type"] in ["group", "repeat"]:
 			_outline(_shown(w["id"]), GROUP_COLOR, 1.0))
 	_draw_conflicts()
 
@@ -342,7 +364,7 @@ func _gui_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_A and event.is_command_or_control_pressed():
 			# Everything in the selection's container, or on the page.
 			var parent := _parent_id(selected_id) if not selected_id.is_empty() else ""
-			select_many(_list(parent).map(func(w: Dictionary) -> String: return w["id"]))
+			select_many(_pickable(parent).map(func(w: Dictionary) -> String: return w["id"]))
 			accept_event()
 
 
@@ -364,7 +386,7 @@ func _scroll_at(p: Vector2) -> GuiScrollView:
 			return found
 		if hit["type"] == "scroll":
 			found = _page_view.get_view(hit["id"]) as GuiScrollView
-		list = hit["children"]
+		list = GuiPackage.editable_children(hit)
 	return found
 
 
@@ -428,7 +450,7 @@ func _pick(page_pos: Vector2) -> Dictionary:
 	if not selected_id.is_empty():
 		var parent := _parent_id(selected_id)
 		if not parent.is_empty() and _shown(parent).has_point(page_pos):
-			var hit := _page_view.widget_at(page_pos, _list(parent))
+			var hit := _page_view.widget_at(page_pos, _pickable(parent))
 			if not hit.is_empty():
 				return hit
 	return _page_view.widget_at(page_pos)
@@ -475,7 +497,7 @@ func _enter_container(screen_pos: Vector2) -> void:
 	var w := _find(selected_id)
 	if not w.has("children"):
 		return
-	var hit := _page_view.widget_at(_to_page(screen_pos), w["children"])
+	var hit := _page_view.widget_at(_to_page(screen_pos), GuiPackage.editable_children(w))
 	if not hit.is_empty():
 		select(hit["id"])
 
@@ -497,7 +519,7 @@ func _continue_marquee(screen_pos: Vector2) -> void:
 	_marquee.size = _to_page(screen_pos) - _marquee.position
 	var box := _marquee.abs()
 	var ids: Array[String] = _marquee_base.duplicate()
-	for w: Dictionary in _list(_marquee_parent):
+	for w: Dictionary in _pickable(_marquee_parent):
 		if box.intersects(_shown(w["id"])) and not w["id"] in ids:
 			ids.append(w["id"])
 	select_many(ids)
@@ -534,7 +556,9 @@ func _continue_drag(screen_pos: Vector2) -> void:
 		if cells != GuiGrid.cells_of(w):
 			GuiGrid.set_cells(w, cells)
 			_drag_changed = true
-		if GuiWidgetTypes.is_back(w["type"]):
+		if _is_repeat(parent):
+			pass  # a repeat's block: the repeat places it and its copies
+		elif GuiWidgetTypes.is_back(w["type"]):
 			ok = ok and GuiGrid.bounds(box).encloses(cells)  # may lie under anything
 		else:
 			ok = ok and GuiGrid.fits(box, _list(parent), cells, _drag_orig.keys())
@@ -584,7 +608,7 @@ func _container_at(p: Vector2) -> String:
 		if hit.is_empty() or not hit.has("children"):
 			return found
 		found = hit["id"]
-		list = hit["children"]
+		list = GuiPackage.editable_children(hit)
 	return found
 
 
@@ -593,6 +617,8 @@ func _container_at(p: Vector2) -> String:
 ## room. A background takes the whole grid of the page or panel it lands on.
 func _drop_target(p: Vector2, block: Vector2i, type := "") -> Dictionary:
 	var parent := _container_at(p)
+	if _is_repeat(parent):
+		return {}  # a repeat holds one block; drop into that block instead
 	var box := _box(parent)
 	if GuiWidgetTypes.is_back(type):
 		return {"parent": parent, "cells": GuiGrid.bounds(box)}

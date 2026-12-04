@@ -9,6 +9,11 @@
       "host": "192.168.0.10",
       "port": 5000,
       "protocol": "tcp"
+    },
+    "amp": {
+      "protocol": "serial",
+      "port": "COM1",
+      "baud": 38400
     }
   },
   "format": "guipkg",
@@ -2834,6 +2839,141 @@
               "row": 8,
               "step": 0,
               "type": "scroll"
+            },
+            {
+              "id": "zones",
+              "type": "scroll",
+              "col": 0,
+              "row": 11,
+              "cw": 32,
+              "ch": 9,
+              "bar": "bottom",
+              "step": 32,
+              "bankButtons": true,
+              "bank": 0,
+              "bankLabel": "number",
+              "bankNames": "",
+              "grid": {
+                "cols": 1024
+              },
+              "children": [
+                {
+                  "id": "dev",
+                  "type": "repeat",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 32,
+                  "ch": 7,
+                  "count": 64,
+                  "param": "dev",
+                  "start": 1,
+                  "across": 1,
+                  "down": 2,
+                  "spaceCols": 0,
+                  "spaceRows": 1,
+                  "children": [
+                    {
+                      "id": "dev_1",
+                      "type": "group",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 16,
+                      "ch": 3,
+                      "params": {
+                        "dev": 1
+                      },
+                      "children": [
+                        {
+                          "id": "dev_1_title",
+                          "type": "label",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 32,
+                          "ch": 1,
+                          "style": {
+                            "text": "DEVICE $dev",
+                            "align": "left",
+                            "fontSize": 18,
+                            "fontWeight": "bold"
+                          },
+                          "receive": []
+                        },
+                        {
+                          "id": "dev_1_zone",
+                          "type": "repeat",
+                          "col": 0,
+                          "row": 1,
+                          "cw": 16,
+                          "ch": 2,
+                          "count": 16,
+                          "param": "zone",
+                          "start": 1,
+                          "across": 8,
+                          "down": 2,
+                          "spaceCols": 0,
+                          "spaceRows": 0,
+                          "children": [
+                            {
+                              "id": "dev_1_zone_1",
+                              "type": "group",
+                              "col": 0,
+                              "row": 0,
+                              "cw": 4,
+                              "ch": 1,
+                              "params": {
+                                "zone": 1
+                              },
+                              "children": [
+                                {
+                                  "id": "dev_1_zone_1_button",
+                                  "type": "button",
+                                  "col": 0,
+                                  "row": 0,
+                                  "cw": 4,
+                                  "ch": 1,
+                                  "mode": "toggle",
+                                  "style": {
+                                    "text": "$zoneName",
+                                    "fontSize": 16
+                                  },
+                                  "value": {
+                                    "min": 0,
+                                    "max": 1,
+                                    "step": 1,
+                                    "default": 0
+                                  },
+                                  "on": {
+                                    "change": "send amp \"ZONE $dev $zone $value\\n\""
+                                  },
+                                  "receive": []
+                                }
+                              ]
+                            }
+                          ],
+                          "names": [
+                            "1층 로비",
+                            "1층 사무실",
+                            "1층 회의실",
+                            "1층 화장실",
+                            "2층 로비",
+                            "2층 사무실",
+                            "2층 회의실",
+                            "2층 화장실",
+                            "3층 로비",
+                            "3층 사무실",
+                            "3층 회의실",
+                            "3층 화장실",
+                            "주차장",
+                            "옥외",
+                            "비상계단",
+                            "엘리베이터"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2888,7 +3028,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -3114,7 +3254,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -3340,7 +3480,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -3566,7 +3706,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -3792,7 +3932,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -4018,7 +4158,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -4244,7 +4384,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -4470,7 +4610,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -4696,7 +4836,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -4922,7 +5062,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -5148,7 +5288,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -5374,7 +5514,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -5600,7 +5740,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -5826,7 +5966,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -6052,7 +6192,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -6278,7 +6418,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -6504,7 +6644,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -6730,7 +6870,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -6956,7 +7096,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -7182,7 +7322,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -7408,7 +7548,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -7634,7 +7774,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -7860,7 +8000,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -8086,7 +8226,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -8312,7 +8452,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -8538,7 +8678,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -8764,7 +8904,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -8990,7 +9130,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -9216,7 +9356,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -9442,7 +9582,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -9668,7 +9808,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -9894,7 +10034,7 @@
                       "row": 7,
                       "style": {
                         "background": "#d2d5dc",
-                        "capImage": "/Volumes/WD/develope/GUI_Project/images/fader_knob.png",
+                        "capImage": "images/fader_knob.png",
                         "meterBackground": "#101113",
                         "meterBottom": 80,
                         "meterRight": 10,
@@ -10253,7 +10393,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -10405,7 +10546,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -10557,7 +10699,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -10709,7 +10852,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -10861,7 +11005,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11013,7 +11158,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11165,7 +11311,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11317,7 +11464,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11469,7 +11617,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11621,7 +11770,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11773,7 +11923,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -11925,7 +12076,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12077,7 +12229,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12229,7 +12382,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12381,7 +12535,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12533,7 +12688,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12685,7 +12841,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12837,7 +12994,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -12989,7 +13147,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13141,7 +13300,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13293,7 +13453,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13445,7 +13606,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13597,7 +13759,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13749,7 +13912,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -13901,7 +14065,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14053,7 +14218,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14205,7 +14371,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14357,7 +14524,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14509,7 +14677,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14661,7 +14830,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14813,7 +14983,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },
@@ -14965,7 +15136,8 @@
                         "trackWidth": 4,
                         "travelBottom": 0,
                         "travelTop": 0,
-                        "yellowCount": 3
+                        "yellowCount": 3,
+                        "capImage": "images/fader_knob.png"
                       },
                       "type": "fader_meter"
                     },

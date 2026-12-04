@@ -63,6 +63,7 @@ func _build_toolbar() -> void:
 			["Group", _group, "Select several widgets (drag a box over them or Shift+click), then Group (Ctrl+G)"],
 			["Ungroup", _ungroup, "Break the selected group back into its widgets (Ctrl+Shift+G)"],
 			["Scroll area", _wrap_in_scroll, "Put the selection into a scroll area with arrows and bank buttons, e.g. 32 channels behind 16"],
+			["Repeat", _repeat, "Show the selected block many times, numbered: e.g. one device block as 64 devices ($dev). Only the first copy is edited; the rest follow it"],
 			["Duplicate", _duplicate, "Copy the selection into the nearest free cells; a group's names and numbers go up by one (Ctrl+D)"],
 			["Copy", _copy, "Copy the selection, to paste on this or another page (Ctrl+C)"],
 			["Paste", _paste.bind(false), "Paste with new ids: separate buttons with their own scripts (Ctrl+V)"],
@@ -300,10 +301,14 @@ func _record_soon() -> void:
 			_record()).call_deferred()
 
 
-## Remembers the package as it is now, after an edit.
+## Remembers the package as it is now, after an edit. Repeat areas whose
+## template or settings changed get their copies made again first. The
+## history keeps templates only, like a saved file.
 func _record() -> void:
+	if GuiPackage.refresh_repeats(pkg) and not _canvas.layout.is_empty():
+		_canvas.rebuild_views()
 	_history.resize(_history_at + 1)
-	_history.append(JSON.stringify(pkg))
+	_history.append(JSON.stringify(GuiPackage.for_saving(pkg)))
 	if _history.size() > HISTORY_LIMIT:
 		_history.pop_front()
 	_history_at = _history.size() - 1
@@ -368,6 +373,17 @@ func _ungroup() -> void:
 	_canvas.show_page(pkg, _layout(), _canvas.page_index)
 	_canvas.select_many(ids)
 	_record()
+
+
+## Puts the selection into a repeat area: the block shown "count" times,
+## numbered (see GuiPackage.make_repeat). The inspector sets how many.
+func _repeat() -> void:
+	var error: Array[String] = []
+	var area := GuiPackage.make_repeat(pkg, _canvas.page(), _canvas.selected_ids, error)
+	if area.is_empty():
+		OS.alert(error[0], "Repeat")
+		return
+	_after_structure_change(area["id"])
 
 
 func _wrap_in_scroll() -> void:

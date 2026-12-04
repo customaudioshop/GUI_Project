@@ -19,9 +19,20 @@ static var _cache := {}       ## resolved path -> Texture2D, or null when it fai
 
 
 static func resolve(path: String) -> String:
-	if path.is_empty() or path.is_absolute_path() or base_dir.is_empty():
+	if path.is_empty() or base_dir.is_empty():
 		return path
-	return base_dir.path_join(path)
+	if not path.is_absolute_path():
+		return base_dir.path_join(path).simplify_path()
+	if FileAccess.file_exists(path):
+		return path
+	# An absolute path from another computer (e.g. /Volumes/WD/... saved on a
+	# Mac, opened on Windows): look for the same file in the package's own
+	# images/ folder, then beside the package.
+	for dir in [base_dir.path_join("images"), base_dir]:
+		var local: String = dir.path_join(path.replace("\\", "/").get_file())
+		if FileAccess.file_exists(local):
+			return local
+	return path
 
 
 ## The image at [param path], or null when it is empty or cannot be read.
@@ -36,11 +47,28 @@ static func texture(path: String) -> Texture2D:
 
 
 ## [param path] as the package should store it: relative to the package's
-## folder when it is inside it, else absolute.
+## folder, with "../" when the file is beside it rather than inside (e.g. a
+## shared images/ folder in the repo), so the package works wherever the
+## folders are checked out. Absolute only when there is no common root (no
+## package folder yet, or another drive on Windows).
 static func to_package_path(path: String) -> String:
-	if not base_dir.is_empty() and path.begins_with(base_dir.path_join("")):
-		return path.substr(base_dir.path_join("").length())
-	return path
+	if base_dir.is_empty() or not path.is_absolute_path():
+		return path
+	var from := base_dir.simplify_path().replace("\\", "/").split("/", false)
+	var to := path.simplify_path().replace("\\", "/").split("/", false)
+	var same := 0
+	var nocase := OS.has_feature("windows")
+	while same < mini(from.size(), to.size()):
+		if (from[same].nocasecmp_to(to[same]) if nocase else from[same].casecmp_to(to[same])) != 0:
+			break
+		same += 1
+	if same == 0:
+		return path
+	var parts := PackedStringArray()
+	for i in from.size() - same:
+		parts.append("..")
+	parts.append_array(to.slice(same))
+	return "/".join(parts)
 
 
 ## Points every image in [param pkg] at the same files after the package

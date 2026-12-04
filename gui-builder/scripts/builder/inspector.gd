@@ -90,7 +90,14 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 	if type in ["button", "image"]:
 		_action_section()
 
-	if type == "scroll":
+	if type == "repeat":
+		_heading("Repeat")
+		var first := int(widget.get("start", 1))
+		_note("Shows its block %d times, numbered $%s = %d, %d, %d … (scripts and texts read it). Edit the first copy; the others follow. Width and height follow from the copies." % [
+				widget["children"].size(), widget.get("param", "n"), first, first + 1, first + 2])
+		_note("Names: each line is one copy's $%sName (copy 1 on line 1). A copy without one reads its number." % widget.get("param", "n"))
+		_note("Copies go in banks of across x down blocks, banks side by side: in a scroll area one bank wide, each bank button shows the next blocks.")
+	elif type == "scroll":
 		_heading("Scroll area")
 		_note("Columns is the whole width, screen and beyond. Playing ends at the last block.")
 		var total := _spin(1, GuiGrid.MAX_SCROLL_COLS, 1)
@@ -118,7 +125,10 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 		_note("Scripts inside this group read these as $name. Duplicate adds 1 to each number.")
 		var params: Dictionary = widget["params"]
 		for key: String in params:
-			_number_field("$" + key, params, key)
+			if params[key] is String:
+				_note("$%s = %s  (from the repeat's names)" % [key, params[key]])
+			else:
+				_number_field("$" + key, params, key)
 		_text_field("Add param", "", func(t: String) -> void:
 			if GuiPackage.is_valid_id(t) and not params.has(t):
 				params[t] = 1
@@ -250,6 +260,23 @@ func _prop_field(prop: Dictionary) -> void:
 	match prop["kind"]:
 		"text":
 			_text_field(prop["label"], str(current if current != null else ""), apply)
+		"lines":
+			# One entry per line; applied when the field is left, not per key.
+			var lines: Array = current if current is Array else []
+			var t := TextEdit.new()
+			t.text = "\n".join(lines.map(func(x: Variant) -> String: return str(x)))
+			t.custom_minimum_size = Vector2(FIELD_WIDTH, 160)
+			t.focus_exited.connect(func() -> void:
+				var out: Array = Array(t.text.split("\n")).map(func(x: String) -> String: return x.strip_edges())
+				while not out.is_empty() and out.back() == "":
+					out.pop_back()
+				if out != lines:
+					lines = out
+					apply.call(out))
+			var l := Label.new()
+			l.text = prop["label"]
+			add_child(l)
+			add_child(t)
 		"image":
 			_image_field(prop["label"], str(current if current != null else ""), apply)
 		"int":
