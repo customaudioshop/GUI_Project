@@ -7,7 +7,7 @@ extends Window
 ## Values carry over between pages, as in the Player. Every widget event is
 ## listed at the bottom so the user can see what would be sent.
 ##
-## Scripts run as in the Player (needs the .NET build of Godot). What they would
+## Scripts run as in the Player. What they would
 ## send to a device is listed instead, since no device is connected here.
 
 const LOG_LIMIT := 200
@@ -78,7 +78,7 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 	_pkg = GuiPackage.deep_copy(pkg)
 	if _scripting.setup(_pkg):
 		_scripting.command_requested.connect(func(command: String, args: Array) -> void:
-			_say("SEND  %s %s" % [command, " ".join(args.map(func(a: Variant) -> String: return str(a))).strip_edges()]))
+			_say("SEND  %s %s" % [command, " ".join(args.map(func(a: Variant) -> String: return GuiScript.text_of(a))).strip_edges()]))
 		_scripting.page_requested.connect(_go_to_page)
 		_scripting.quit_requested.connect(_on_quit_requested)
 		_scripting.logged.connect(func(message: String) -> void: _say("log  " + message))
@@ -86,8 +86,6 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 			_say("SCRIPT ERROR  %s %s, line %d: %s" % [widget_id, event, line, message]))
 		for problem: Dictionary in _scripting.problems(_pkg):
 			_say("SCRIPT ERROR  %s %s: %s (not run)" % [problem["widget"], problem["event"], problem["problem"]["message"]])
-	else:
-		_say("GuiScript is off: this is not the .NET build of Godot.")
 	_layout = _pkg["layouts"][layout_index]
 	var s := GuiPackage.screen_size(_layout)
 	title = "Play - %s (%d x %d)" % [_layout["name"], s.x, s.y]

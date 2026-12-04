@@ -40,7 +40,7 @@ var _layout: Dictionary
 var _page: Dictionary
 var _strict := true
 var _scripting := GuiScripting.new()
-var _scripting_on := false   ## False without the .NET build of Godot.
+var _scripting_on := false   ## True once scripting is set up for the package.
 
 
 ## [param strict]: the widget's container keeps blocks to their types' sizes.
@@ -594,7 +594,7 @@ func _script_field(event_name: String, on: Dictionary, part := "") -> void:
 	if _scripting_on:
 		show_problems.call()
 	elif not on.get(event_name, "").is_empty():
-		problems.text = "Not checked: needs the .NET build of Godot."
+		problems.text = "Not checked."
 
 
 func _set_id(new_id: String) -> void:

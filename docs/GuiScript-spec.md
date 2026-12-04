@@ -2,12 +2,20 @@
 
 GuiScript는 GUI Builder 사용자가 위젯 이벤트(버튼 클릭, 페이더 이동 등)에 연결하는 간단한 명령 언어입니다.
 
-- 사용자는 C#/GDScript를 쓰지 않고 GuiScript만 씁니다.
-- 명령의 실제 동작은 개발자가 C#으로 구현하고 `CommandRegistry`에 등록합니다.
+- 사용자는 GDScript를 쓰지 않고 GuiScript만 씁니다.
+- 명령의 실제 동작은 개발자가 GDScript로 구현하고 명령 목록에 등록합니다(9장).
 - 패키지에는 실행 코드가 아닌 텍스트 스크립트만 들어가므로 iOS/앱스토어 제약이 없습니다.
 - 반복 횟수가 고정이고 `while`이 없으므로 **모든 스크립트는 반드시 끝납니다.**
 
-구현: `shared/GuiScript/` (Godot 비의존 C# 라이브러리), 테스트: `shared/GuiScript.Tests/`
+구현: `shared/gui_core/gui_script*.gd` (순수 GDScript, 모든 플랫폼에서 동작), 테스트: `shared/tests/test_guiscript.gd`
+
+| 파일 | 역할 |
+|---|---|
+| `gui_script.gd` (`GuiScript`) | 공통 정의(토큰·타입·오류 코드·제한), 내장 명령과 함수, `check()` |
+| `gui_script_lexer.gd` | 텍스트 → 토큰 |
+| `gui_script_parser.gd` | 토큰 → 문장(Dictionary, `k` = 종류) |
+| `gui_script_validator.gd` | 명령·장치·타입·범위·제한 검사 |
+| `gui_script_interpreter.gd` | 검사를 통과한 스크립트 실행 |
 
 ## 1. 예시
 
@@ -99,7 +107,7 @@ dmx light1 1 $value * 2      # ❌ GS201: 괄호 필요
 
 ## 8. 검증 단계
 
-`ScriptChecker.Check(source, context)` 한 번 호출로 4단계를 모두 수행합니다. 오류가 있어도 멈추지 않고 가능한 한 모든 오류를 줄/칸 위치와 함께 보고합니다.
+`GuiScript.check(source, context)` 한 번 호출로 4단계를 모두 수행합니다. 오류가 있어도 멈추지 않고 가능한 한 모든 오류를 줄/칸 위치와 함께 보고합니다.
 
 | 단계 | 검사 내용 |
 |---|---|
@@ -114,22 +122,20 @@ dmx light1 1 $value * 2      # ❌ GS201: 괄호 필요
 
 스크립트는 패키지 정보와 함께 검증됩니다.
 
-```csharp
-var context = new ValidationContext
-{
-    Devices = { ["mixer1"] = Protocols.Tcp, ["light1"] = Protocols.ArtNet },
-    Pages = { "main", "scene2" },
-    ContextVariables = { ["value"] = ScriptType.Number },  // 위젯이 제공하는 읽기 전용 변수
-};
-var result = ScriptChecker.Check(scriptText, context);
-if (!result.IsValid)
-    foreach (var d in result.Diagnostics)
-        Console.WriteLine(d);   // 2:14 error GS304: <channel> must be from 1 to 512, got 600
+```gdscript
+var context := GuiScript.context(
+    {"mixer1": GuiScript.TCP, "light1": GuiScript.ARTNET},   # 장치 이름 -> 프로토콜
+    ["main", "scene2"],                                      # 페이지
+    {"value": GuiScript.NUMBER})                             # 위젯이 제공하는 읽기 전용 변수
+var result := GuiScript.check(script_text, context)
+if not result["valid"]:
+    for d in result["diagnostics"]:
+        print(d)   # {severity: "error", code: "GS304", message: "<channel> must be from 1 to 512, got 600", line: 2, column: 14, length: 3}
 ```
 
 ### 정적 검증의 한계 → 실행 시 검사 필요
 
-`$value`처럼 실행 중에만 알 수 있는 값은 범위를 미리 검사할 수 없습니다. 예를 들어 `dmx light1 1 ($value * 300)`은 검증을 통과합니다. 그래서 **인터프리터가 실행 시에도 같은 `ParamSpec` 범위를 다시 검사**합니다. 범위를 벗어나거나(`GS304`와 같은 조건), 정수 자리에 소수가 오거나, 0으로 나누면 그 스크립트는 거기서 멈추고 오류를 알립니다.
+`$value`처럼 실행 중에만 알 수 있는 값은 범위를 미리 검사할 수 없습니다. 예를 들어 `dmx light1 1 ($value * 300)`은 검증을 통과합니다. 그래서 **인터프리터가 실행 시에도 같은 인자 범위를 다시 검사**합니다. 범위를 벗어나거나(`GS304`와 같은 조건), 정수 자리에 소수가 오거나, 0으로 나누면 그 스크립트는 거기서 멈추고 오류를 알립니다.
 
 ### Player의 재검증 원칙
 
@@ -139,15 +145,15 @@ Player는 Builder의 검증 결과를 믿지 않고 **패키지를 불러올 때
 
 파서를 고칠 필요 없이 등록만 하면 검증기가 자동으로 검사합니다.
 
-```csharp
-context.Commands.Register("mixer.mute", "Mute a mixer channel",
-    ParamSpec.Device("device", Protocols.Tcp),
-    ParamSpec.Int("channel", 1, 32),
-    ParamSpec.Bool("muted"));
-// 사용자: mixer.mute mixer1 4 true
+```gdscript
+GuiScript.add_command(context["commands"], "mixer.mute", "Mute a mixer channel", [
+    GuiScript.p_device("device", [GuiScript.TCP]),
+    GuiScript.p_int("channel", 1, 32),
+    GuiScript.p_bool("muted")])
+# 사용자: mixer.mute mixer1 4 true
 ```
 
-인자 종류: `Int`, `Number`, `Text`, `Bool`, `AnyValue`, `Device(프로토콜...)`, `Choice(값...)`, `Page`, `Hex`
+인자 종류: `p_int`, `p_text`, `p_bool`, `p_any`, `p_device(이름, [프로토콜...])`, `p_choice(이름, [값...])`, `p_page`, `p_hex`. 모든 플레이어에 넣을 명령은 `GuiScript.built_in_commands()`에 추가합니다.
 
 ## 10. 오류 코드
 
@@ -176,21 +182,23 @@ context.Commands.Register("mixer.mute", "Mute a mixer channel",
 
 ## 11. 실행 (인터프리터)
 
-`Interpreter`(`shared/GuiScript/Interpreter.cs`)가 검사를 통과한 스크립트를 실행합니다.
+`GuiScriptInterpreter`(`shared/gui_core/gui_script_interpreter.gd`)가 검사를 통과한 스크립트를 실행합니다.
 
-```csharp
-var interpreter = new Interpreter(context);
-await interpreter.RunAsync(source, new Dictionary<string, object> { ["value"] = 0.5 }, host);
+```gdscript
+var interpreter := GuiScriptInterpreter.new(context)
+interpreter.execute = func(command: String, args: Array) -> void: print(command, args)
+var error: Dictionary = await interpreter.run_source(source, {"value": 0.5})   # {} = 끝까지 실행됨
 ```
 
-- `IScriptHost`가 명령의 실제 동작을 맡습니다. `Execute(command, args)`가 장치 명령(`send`, `dmx` …)과 `page`, `log`, `quit`을 받고, `WaitAsync`가 `wait`을 맡습니다. 인자는 이미 검사된 값(숫자 `double`, 텍스트 `string`, `bool`, 장치/선택값은 이름)입니다.
-- 오류가 있는 스크립트는 실행하지 않습니다(`ScriptRuntimeException`).
-- 한 번 실행에서 문장은 최대 20,000개까지 실행합니다(`ScriptLimits.MaxSteps`). 중첩된 `repeat`가 곱해져도 끝납니다.
+- `execute`가 명령의 실제 동작을 맡습니다. 장치 명령(`send`, `dmx` …)과 `page`, `log`, `quit`을 받습니다. 인자는 이미 검사된 값(숫자 `float`, 텍스트 `String`, `bool`, 장치/선택값은 이름)입니다. `wait`은 인터프리터가 SceneTree 타이머로 기다립니다.
+- 오류가 있는 스크립트는 실행하지 않고, 실행 중 문제가 생기면 거기서 멈춥니다. 어느 경우든 `{message, line, column}`을 돌려줍니다.
+- `cancelled`가 true를 돌려주면(페이지 전환 등) 기다리던 스크립트는 다음 단계에서 조용히 끝납니다.
+- 한 번 실행에서 문장은 최대 20,000개까지 실행합니다(`GuiScript.MAX_STEPS`). 중첩된 `repeat`가 곱해져도 끝납니다.
 - `and` / `or`는 왼쪽 값으로 결과가 정해지면 오른쪽은 계산하지 않습니다.
 
 ### Godot 연결
 
-Godot에서는 `shared/gui_core/GuiScriptRunner.cs`(C#)와 `shared/gui_core/gui_scripting.gd`(GDScript)를 씁니다. **.NET 빌드의 Godot가 필요합니다.** 일반 빌드에서는 스크립트가 꺼지고 나머지 기능은 그대로 동작합니다.
+Builder와 Player는 `shared/gui_core/gui_scripting.gd`(`GuiScripting`)로 스크립트를 검사하고 실행합니다. 모두 GDScript라서 일반 Godot(.NET 없는 빌드)으로 Windows, Mac, Android, iOS 어디서나 동작합니다.
 
 - 위젯 이벤트가 일어나면 위젯의 `on`에서 같은 이름의 스크립트를 찾아 실행합니다. `$value`와 둘러싼 그룹의 `params`(`$ch`)를 읽을 수 있습니다.
 - Builder의 Inspector는 스크립트를 입력하는 동안 오류를 줄 번호와 함께 보여 줍니다.

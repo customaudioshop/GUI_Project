@@ -2841,7 +2841,7 @@
               "type": "scroll"
             },
             {
-              "id": "zones",
+              "id": "zones1",
               "type": "scroll",
               "col": 0,
               "row": 11,
@@ -2849,22 +2849,22 @@
               "ch": 9,
               "bar": "bottom",
               "step": 32,
-              "bankButtons": false,
+              "bankButtons": true,
               "bank": 0,
               "bankLabel": "number",
               "bankNames": "",
               "grid": {
-                "cols": 1024
+                "cols": 96
               },
               "children": [
                 {
-                  "id": "dev",
+                  "id": "SMX",
                   "type": "repeat",
                   "col": 0,
                   "row": 0,
-                  "cw": 1024,
-                  "ch": 7,
-                  "count": 64,
+                  "cw": 96,
+                  "ch": 8,
+                  "count": 10,
                   "param": "dev",
                   "start": 1,
                   "across": 1,
@@ -2873,19 +2873,19 @@
                   "spaceRows": 0,
                   "children": [
                     {
-                      "id": "dev_1",
+                      "id": "SMX_1",
                       "type": "group",
                       "col": 0,
                       "row": 0,
                       "cw": 32,
-                      "ch": 3,
+                      "ch": 2,
                       "params": {
                         "dev": 1,
                         "devName": "1"
                       },
                       "children": [
                         {
-                          "id": "dev_1_title",
+                          "id": "SMX_1_title",
                           "type": "label",
                           "col": 0,
                           "row": 0,
@@ -2900,11 +2900,11 @@
                           "receive": []
                         },
                         {
-                          "id": "dev_1_zone",
+                          "id": "SMX_1_zone",
                           "type": "repeat",
                           "col": 8,
                           "row": 0,
-                          "cw": 32,
+                          "cw": 24,
                           "ch": 2,
                           "count": 16,
                           "param": "zone",
@@ -2915,7 +2915,7 @@
                           "spaceRows": 0,
                           "children": [
                             {
-                              "id": "dev_1_zone_1",
+                              "id": "SMX_1_zone_1",
                               "type": "group",
                               "col": 0,
                               "row": 0,
@@ -2927,7 +2927,7 @@
                               },
                               "children": [
                                 {
-                                  "id": "dev_1_zone_1_button",
+                                  "id": "SMX_1_zone_1_button",
                                   "type": "button",
                                   "col": 0,
                                   "row": 0,
@@ -15363,5 +15363,149 @@
     "name": "Untitled"
   },
   "styles": {},
-  "theme": {}
+  "theme": {},
+  "assets": [
+    {
+      "name": "Device zones",
+      "widgets": [
+        {
+          "id": "zones",
+          "type": "scroll",
+          "col": 0,
+          "row": 11,
+          "cw": 32,
+          "ch": 9,
+          "bar": "bottom",
+          "step": 32,
+          "bankButtons": false,
+          "bank": 0,
+          "bankLabel": "number",
+          "bankNames": "",
+          "grid": {
+            "cols": 1024
+          },
+          "children": [
+            {
+              "id": "dev",
+              "type": "repeat",
+              "col": 0,
+              "row": 0,
+              "cw": 1024,
+              "ch": 7,
+              "count": 64,
+              "param": "dev",
+              "start": 1,
+              "across": 1,
+              "down": 4,
+              "spaceCols": 0,
+              "spaceRows": 0,
+              "children": [
+                {
+                  "id": "dev_1",
+                  "type": "group",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 32,
+                  "ch": 3,
+                  "params": {
+                    "dev": 1,
+                    "devName": "1"
+                  },
+                  "children": [
+                    {
+                      "id": "dev_1_title",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 8,
+                      "ch": 2,
+                      "style": {
+                        "text": "DEVICE $dev",
+                        "align": "left",
+                        "fontSize": 18,
+                        "fontWeight": "bold"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "dev_1_zone",
+                      "type": "repeat",
+                      "col": 8,
+                      "row": 0,
+                      "cw": 32,
+                      "ch": 2,
+                      "count": 16,
+                      "param": "zone",
+                      "start": 1,
+                      "across": 8,
+                      "down": 2,
+                      "spaceCols": 0,
+                      "spaceRows": 0,
+                      "children": [
+                        {
+                          "id": "dev_1_zone_1",
+                          "type": "group",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 3,
+                          "ch": 1,
+                          "params": {
+                            "zone": 1,
+                            "zoneName": "1층 로비"
+                          },
+                          "children": [
+                            {
+                              "id": "dev_1_zone_1_button",
+                              "type": "button",
+                              "col": 0,
+                              "row": 0,
+                              "cw": 3,
+                              "ch": 1,
+                              "mode": "toggle",
+                              "style": {
+                                "text": "$zoneName",
+                                "fontSize": 16
+                              },
+                              "value": {
+                                "min": 0,
+                                "max": 1,
+                                "step": 1,
+                                "default": 0
+                              },
+                              "on": {
+                                "change": "send main \"ZONE $dev $zone $value\\n\""
+                              },
+                              "receive": []
+                            }
+                          ]
+                        }
+                      ],
+                      "names": [
+                        "1층 로비",
+                        "1층 사무실",
+                        "1층 회의실",
+                        "1층 화장실",
+                        "2층 로비",
+                        "2층 사무실",
+                        "2층 회의실",
+                        "2층 화장실",
+                        "3층 로비",
+                        "3층 사무실",
+                        "3층 회의실",
+                        "3층 화장실",
+                        "주차장",
+                        "옥외",
+                        "비상계단",
+                        "엘리베이터"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

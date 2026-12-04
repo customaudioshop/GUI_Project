@@ -10,7 +10,7 @@ extends Control
 ## the layout's base resolution and the aspect rule is its "fit" value, so
 ## every widget keeps the position it had in the Builder.
 ##
-## Widget scripts run with GuiScript (needs the .NET build of Godot). Commands
+## Widget scripts run with GuiScript. Commands
 ## that reach a device are only printed so far: device connections and receive
 ## rules come next.
 ##
@@ -94,7 +94,7 @@ func _open(path: String) -> bool:
 func _set_up_scripting() -> void:
 	_scripting = GuiScripting.new()
 	if not _scripting.setup(pkg):
-		push_warning("GuiScript is off: this is not the .NET build of Godot, or the project is not built.")
+		push_warning("GuiScript could not be set up for this package.")
 		return
 	_scripting.command_requested.connect(func(command: String, args: Array) -> void:
 		# TODO(devices): hand to the device driver

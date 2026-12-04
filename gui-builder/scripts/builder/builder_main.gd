@@ -35,10 +35,12 @@ var _open_dialog := FileDialog.new()
 var _save_dialog := FileDialog.new()
 ## Widgets copied with Ctrl+C (deep copies), for Paste on any page.
 var _clipboard: Array = []
+var _assets_box := VBoxContainer.new()  ## The Assets rows in the palette.
 var _record_pending := false
 
 
 func _ready() -> void:
+	_grey_unchecked_boxes()
 	_build_toolbar()
 	_build_work_area()
 	_build_dialogs()
@@ -46,6 +48,33 @@ func _ready() -> void:
 	_set_package(GuiPackage.create(1920, 1080, "landscape", "PC FHD"), "")
 	# The first thing to decide for a new layout is the target screen.
 	_ask_new.call_deferred()
+
+
+## Godot's empty check box is a faint outline on the dark background, so an
+## unchecked option (a scroll area's Bank buttons) is easy to miss. Every
+## CheckBox in the Builder shows a solid grey box instead.
+func _grey_unchecked_boxes() -> void:
+	var t := ThemeDB.get_project_theme()
+	if t == null:
+		return
+	var checked := ThemeDB.get_default_theme().get_icon("checked", "CheckBox")
+	var side := maxi(12, int(checked.get_size().y)) if checked else 16
+	var img := Image.create(side, side, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var border := Color(0.62, 0.62, 0.66)
+	var inside := Color(0.33, 0.33, 0.36)
+	var edge := maxi(1, side / 8)
+	for y in side:
+		for x in side:
+			# Corners left out, so it reads as a box with rounded corners.
+			var corner := (x == 0 or x == side - 1) and (y == 0 or y == side - 1)
+			if corner:
+				continue
+			var on_edge := x < edge or y < edge or x >= side - edge or y >= side - edge
+			img.set_pixel(x, y, border if on_edge else inside)
+	var box := ImageTexture.create_from_image(img)
+	t.set_icon("unchecked", "CheckBox", box)
+	t.set_icon("unchecked_disabled", "CheckBox", box)
 
 
 ## --- layout of the screen -------------------------------------------------------
@@ -67,7 +96,8 @@ func _build_toolbar() -> void:
 			["Duplicate", _duplicate, "Copy the selection into the nearest free cells; a group's names and numbers go up by one (Ctrl+D)"],
 			["Copy", _copy, "Copy the selection, to paste on this or another page (Ctrl+C)"],
 			["Paste", _paste.bind(false), "Paste with new ids: separate buttons with their own scripts (Ctrl+V)"],
-			["Paste linked", _paste.bind(true), "Paste on another page with the same ids: one control on several pages, sharing value, scripts and look; only position and size stay apart (Ctrl+Shift+V)"], [],
+			["Paste linked", _paste.bind(true), "Paste on another page with the same ids: one control on several pages, sharing value, scripts and look; only position and size stay apart (Ctrl+Shift+V)"],
+			["Save as asset", _ask_save_asset, "Keep the selection (e.g. the device zone area) in this package's Assets, to put on any page later"], [],
 			["Resolution", _ask_resolution], [],
 			["Play", _play, "Try this layout as the Player runs it, without saving (F5)"], []]:
 		if item.is_empty():
@@ -168,6 +198,10 @@ func _build_work_area() -> void:
 			for item: Dictionary in GuiWidgetTypes.palette_items(type):
 				flow.add_child(_palette_item(type, item))
 		palette.add_child(flow)
+	var assets_heading := Label.new()
+	assets_heading.text = "  Assets"
+	palette.add_child(assets_heading)
+	palette.add_child(_assets_box)
 	var tree_heading := Label.new()
 	tree_heading.text = "  Hierarchy"
 	palette.add_child(tree_heading)
@@ -282,8 +316,69 @@ func _refresh_all(page_index: int) -> void:
 	_page_select.selected = page_index
 	_canvas.show_page(pkg, _layout(), page_index)
 	_show_hierarchy()
+	_show_assets()
 	_on_selection(_canvas.selected_id)
 	_update_status()
+
+
+## --- assets --------------------------------------------------------------------
+
+## One row per asset in the palette: its name puts it on this page, x removes it.
+func _show_assets() -> void:
+	for child in _assets_box.get_children():
+		child.queue_free()
+	var assets: Array = pkg.get("assets", [])
+	if assets.is_empty():
+		var hint := Label.new()
+		hint.text = "  Select a block, then Save as asset."
+		hint.add_theme_color_override("font_color", Color(0.6, 0.6, 0.65))
+		_assets_box.add_child(hint)
+		return
+	for i in assets.size():
+		var line := HBoxContainer.new()
+		var put := Button.new()
+		put.text = "+ " + str(assets[i].get("name", "asset"))
+		put.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		put.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		put.focus_mode = Control.FOCUS_NONE
+		put.tooltip_text = "Put on this page, in the first free cells (new ids: a control of its own)"
+		put.pressed.connect(_insert_asset.bind(i))
+		line.add_child(put)
+		var remove := Button.new()
+		remove.text = "x"
+		remove.focus_mode = Control.FOCUS_NONE
+		remove.tooltip_text = "Remove this asset (what is already on pages stays). Undo brings it back"
+		remove.pressed.connect(func() -> void:
+			(pkg["assets"] as Array).remove_at(i)
+			_show_assets()
+			_record())
+		line.add_child(remove)
+		_assets_box.add_child(line)
+
+
+func _ask_save_asset() -> void:
+	var ids: Array = _canvas.selected_ids
+	if ids.is_empty():
+		OS.alert("Select the block to keep first (e.g. the zone area).", "Save as asset")
+		return
+	_ask_name("Save as asset", ids[0], func(name: String) -> void:
+		if GuiPackage.save_asset(pkg, _canvas.page(), ids, name) < 0:
+			return
+		_show_assets()
+		_record(), "Save")
+
+
+func _insert_asset(index: int) -> void:
+	var error: Array[String] = []
+	var ids := GuiPackage.insert_asset(pkg, _layout(), _canvas.page(), index, error)
+	if ids.is_empty():
+		if not error.is_empty():
+			OS.alert(error[0], "Asset")
+		return
+	_canvas.show_page(pkg, _layout(), _canvas.page_index)
+	_canvas.select_many(ids)
+	_canvas.reveal(ids[0])
+	_record()
 
 
 func _show_hierarchy() -> void:
@@ -483,10 +578,11 @@ func _add_page() -> void:
 
 
 ## Asks for a name, starting from [param current]; calls [param done] with it.
-func _ask_name(dialog_title: String, current: String, done: Callable) -> void:
+## [param ok_text] other than "Rename" also takes the name unchanged.
+func _ask_name(dialog_title: String, current: String, done: Callable, ok_text := "Rename") -> void:
 	var dialog := ConfirmationDialog.new()
 	dialog.title = dialog_title
-	dialog.ok_button_text = "Rename"
+	dialog.ok_button_text = ok_text
 	var edit := LineEdit.new()
 	edit.text = current
 	edit.custom_minimum_size.x = 280
@@ -495,7 +591,7 @@ func _ask_name(dialog_title: String, current: String, done: Callable) -> void:
 	dialog.register_text_enter(edit)
 	dialog.confirmed.connect(func() -> void:
 		var new_name := edit.text.strip_edges()
-		if not new_name.is_empty() and new_name != current:
+		if not new_name.is_empty() and (new_name != current or ok_text != "Rename"):
 			done.call(new_name))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)

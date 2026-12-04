@@ -52,11 +52,9 @@ Claude Code 메모리는 저장소의 `.claude/memory/`에 있습니다. 각 컴
 - 시작할 때: `git pull`
 - 끝낼 때: 커밋 후 `git push`
 
-## GuiScript(C#)와 Godot .NET 빌드
+## GuiScript와 테스트
 
-GuiScript를 실행하려면 **.NET 빌드의 Godot**(Godot_mono)와 **.NET 8 SDK**가 필요합니다. 모든 컴퓨터(집 Mac, 사무실 Mac과 Windows)에 같은 4.7.x .NET 빌드를 설치하세요. 일반 빌드는 스크립트 없이 열리기는 합니다.
+GuiScript(위젯 스크립트 언어)는 GDScript로 되어 있습니다(`shared/gui_core/gui_script*.gd`). **일반 Godot 4.7.x**(.NET 없는 빌드)만 있으면 되고, .NET SDK나 따로 빌드하는 과정은 필요 없습니다. (2026-12-04까지는 C#이었습니다.)
 
-- 프로젝트마다 `GUI_Builder.csproj`, `GUI_Player.csproj`가 있고, `shared/GuiScript`를 참조합니다.
-- Godot 편집기에서 열면 자동으로 빌드됩니다. 터미널에서는 `dotnet build gui-builder/GUI_Builder.csproj`로 빌드합니다. C# 코드를 고친 뒤에는 다시 빌드해야 합니다.
-- 언어 자체의 테스트: `cd shared/GuiScript.Tests && dotnet test`
-- 새 `class_name` 스크립트를 추가한 뒤 터미널에서 실행하면 클래스를 찾지 못할 수 있습니다. 그때는 `Godot_mono --headless --path gui-builder --import`를 한 번 실행하세요.
+- 언어 테스트: 저장소 폴더에서 `godot --headless --path gui-builder --script ../shared/tests/test_guiscript.gd` (스크립트 경로는 `gui-builder` 기준. Windows는 `Godot_v4.7.x.exe`로 같은 명령). 끝에 `N passed, 0 failed`가 나와야 합니다.
+- 새 `class_name` 스크립트를 추가한 뒤 터미널에서 실행하면 클래스를 찾지 못할 수 있습니다. 그때는 `godot --headless --path gui-builder --import`를 한 번 실행하세요.

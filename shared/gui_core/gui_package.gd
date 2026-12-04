@@ -548,16 +548,65 @@ static func _renumber(copy: Dictionary, used: Dictionary) -> void:
 
 	var old_tag := stem + str(old_n) if m else id
 	var new_tag := stem + str(new_n)
+	# Inner ids without the tag (a "dev" repeat inside "zones") get their own
+	# next number, and what starts with them follows: dev -> dev1, dev_1 ->
+	# dev1_1, so a pasted block keeps readable ids, not button13.
+	var renamed := {}  ## old id -> new id
 	walk([copy], func(w: Dictionary) -> void:
-		var new_id := (w["id"] as String).replace(old_tag, new_tag)
-		if new_id == w["id"] or used.has(new_id) or new_id.length() > 32:
+		var old: String = w["id"]
+		var new_id := old.replace(old_tag, new_tag)
+		if new_id == old:
+			new_id = _follow_renamed(old, renamed)
+		if new_id == old or used.has(new_id):
+			new_id = _next_numbered(used, old)
+		if new_id.length() > 32:
 			new_id = _next_free(used, w["type"])
 		used[new_id] = true
+		renamed[old] = new_id
 		w["id"] = new_id)
 	var params: Dictionary = copy.get("params", {})
 	for key: String in params:
 		if params[key] is float or params[key] is int:
 			params[key] += step
+
+
+## --- assets ------------------------------------------------------------------------
+##
+## An asset is a block kept in the package to put on any page later: the
+## device zone area, a channel strip … "assets": [{"name", "widgets"}], the
+## widgets as they were (a repeat area as its template only). Putting one on a
+## page is a paste with new ids (dev -> dev1), so each placed copy is a
+## control of its own.
+
+## Keeps widgets [param ids] of [param page] as asset [param name] (an asset
+## with that name is replaced). Returns its index in "assets", or -1.
+static func save_asset(pkg: Dictionary, page: Dictionary, ids: Array, name: String) -> int:
+	var widgets := copy_widgets(page, ids)
+	if widgets.is_empty() or name.strip_edges().is_empty():
+		return -1
+	_collapse(widgets)
+	var assets: Array = pkg.get_or_add("assets", [])
+	var asset := {"name": name.strip_edges(), "widgets": widgets}
+	for i in assets.size():
+		if assets[i].get("name") == asset["name"]:
+			assets[i] = asset
+			return i
+	assets.append(asset)
+	return assets.size() - 1
+
+
+## Puts asset [param index] on [param page] at its old cells when free, else
+## the nearest free cells. Returns the new top-level ids, or [] with
+## [param error] filled in.
+static func insert_asset(pkg: Dictionary, layout: Dictionary, page: Dictionary, index: int,
+		error: Array[String] = []) -> Array[String]:
+	var assets: Array = pkg.get("assets", [])
+	if index < 0 or index >= assets.size():
+		error.append("There is no such asset.")
+		return []
+	var ids := paste_widgets(pkg, layout, page, assets[index].get("widgets", []), false, error)
+	refresh_repeats(pkg)
+	return ids
 
 
 ## --- copy and paste --------------------------------------------------------------
@@ -926,6 +975,8 @@ static func for_saving(pkg: Dictionary) -> Dictionary:
 	for layout: Dictionary in out.get("layouts", []):
 		for page: Dictionary in layout.get("pages", []):
 			_collapse(page.get("widgets", []))
+	for asset: Dictionary in out.get("assets", []):
+		_collapse(asset.get("widgets", []))
 	return out
 
 
@@ -938,6 +989,26 @@ static func _collapse(list: Array) -> void:
 		if w["type"] == "repeat" and w["children"].size() > 1:
 			w["children"] = w["children"].slice(0, 1)
 		_collapse(w["children"])
+
+
+## [param id] with the longest already renamed id it starts with ("dev" for
+## "dev_1_zone") swapped for that one's new name; [param id] when none.
+static func _follow_renamed(id: String, renamed: Dictionary) -> String:
+	var best := ""
+	for old: String in renamed:
+		if old.length() > best.length() and id.begins_with(old + "_"):
+			best = old
+	return id if best.is_empty() else renamed[best] + id.substr(best.length())
+
+
+## [param id] with the next free number on its end: dev -> dev1, ch3 -> ch4.
+static func _next_numbered(used: Dictionary, id: String) -> String:
+	var m := RegEx.create_from_string("^(.*?)(\\d+)$").search(id)
+	var stem := m.get_string(1) if m else id
+	var n := int(m.get_string(2)) + 1 if m else 1
+	while used.has(stem + str(n)):
+		n += 1
+	return stem + str(n)
 
 
 static func _next_free(used: Dictionary, base: String) -> String:
@@ -1050,6 +1121,8 @@ static func normalize(pkg: Dictionary) -> void:
 	for key in ["theme", "styles"]:
 		if not pkg.get(key) is Dictionary:
 			pkg[key] = {}
+	if pkg.has("assets") and not pkg["assets"] is Array:
+		pkg.erase("assets")
 	refresh_repeats(pkg)
 
 
