@@ -96,10 +96,22 @@ func step_cols() -> float:
 ## The places the area rests at: the left edge of each block, and both ends.
 func _stops() -> Array[float]:
 	var out: Array[float] = [0.0, _max]
-	for b: Dictionary in _blocks():
+	var blocks := _blocks()
+	for b: Dictionary in blocks:
 		if b["col"] < _max:
 			out.append(b["col"])
+	if blocks.is_empty():
+		# Nothing to line up with (an empty 선번장): every arrow step is a stop.
+		var at := step_cols()
+		while at < _max:
+			out.append(at)
+			at += step_cols()
 	return out
+
+
+## The control that clips the blocks (drops onto the area land on it).
+func window() -> Control:
+	return _window
 
 
 ## The area's blocks as {"col": left column, "params"}, backgrounds left

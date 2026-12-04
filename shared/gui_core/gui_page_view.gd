@@ -41,8 +41,10 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_PASS if interactive else Control.MOUSE_FILTER_IGNORE
 	_add_views(self, page.get("widgets", []), interactive, {})
-	relayout()
 	zone_setup = GuiZoneSetup.new(self, pkg, setup_state)
+	relayout()
+	zone_setup.build_map()
+	zone_setup.layout_map()
 	zone_setup.paint()
 
 
@@ -139,6 +141,8 @@ func relayout() -> void:
 		if view is GuiScrollView:
 			view.set_metrics(entry)
 		view.queue_redraw()
+	if zone_setup:
+		zone_setup.layout_map()
 	queue_redraw()
 
 
@@ -217,6 +221,25 @@ func rects() -> Dictionary:
 
 func views() -> Array:
 	return _views.values()
+
+
+func is_interactive() -> bool:
+	return _interactive
+
+
+## A view made while running (a zone placed on the 선번장), not from page data.
+func register_view(widget_id: String, view: GuiWidgetView) -> void:
+	_views[widget_id] = view
+	view.widget_event.connect(_on_widget_event)
+
+
+func unregister_view(widget_id: String) -> void:
+	_views.erase(widget_id)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and zone_setup:
+		zone_setup.drag_ended()
 
 
 func get_view(widget_id: String) -> GuiWidgetView:
