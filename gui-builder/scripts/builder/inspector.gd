@@ -265,13 +265,15 @@ func _prop_field(prop: Dictionary) -> void:
 			var lines: Array = current if current is Array else []
 			var t := TextEdit.new()
 			t.text = "\n".join(lines.map(func(x: Variant) -> String: return str(x)))
+			var last := [lines]
 			t.custom_minimum_size = Vector2(FIELD_WIDTH, 160)
 			t.focus_exited.connect(func() -> void:
 				var out: Array = Array(t.text.split("\n")).map(func(x: String) -> String: return x.strip_edges())
 				while not out.is_empty() and out.back() == "":
 					out.pop_back()
-				if out != lines:
-					lines = out
+				# In a one-item array: a lambda cannot reassign a captured local.
+				if out != last[0]:
+					last[0] = out
 					apply.call(out))
 			var l := Label.new()
 			l.text = prop["label"]

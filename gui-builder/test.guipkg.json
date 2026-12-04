@@ -10,10 +10,10 @@
       "port": 5000,
       "protocol": "tcp"
     },
-    "amp": {
-      "protocol": "serial",
-      "port": "COM1",
-      "baud": 38400
+    "main": {
+      "protocol": "tcp",
+      "host": "192.168.0.100",
+      "port": 5000
     }
   },
   "format": "guipkg",
@@ -2849,7 +2849,7 @@
               "ch": 9,
               "bar": "bottom",
               "step": 32,
-              "bankButtons": true,
+              "bankButtons": false,
               "bank": 0,
               "bankLabel": "number",
               "bankNames": "",
@@ -2862,25 +2862,26 @@
                   "type": "repeat",
                   "col": 0,
                   "row": 0,
-                  "cw": 32,
+                  "cw": 1024,
                   "ch": 7,
                   "count": 64,
                   "param": "dev",
                   "start": 1,
                   "across": 1,
-                  "down": 2,
+                  "down": 4,
                   "spaceCols": 0,
-                  "spaceRows": 1,
+                  "spaceRows": 0,
                   "children": [
                     {
                       "id": "dev_1",
                       "type": "group",
                       "col": 0,
                       "row": 0,
-                      "cw": 16,
+                      "cw": 32,
                       "ch": 3,
                       "params": {
-                        "dev": 1
+                        "dev": 1,
+                        "devName": "1"
                       },
                       "children": [
                         {
@@ -2888,8 +2889,8 @@
                           "type": "label",
                           "col": 0,
                           "row": 0,
-                          "cw": 32,
-                          "ch": 1,
+                          "cw": 8,
+                          "ch": 2,
                           "style": {
                             "text": "DEVICE $dev",
                             "align": "left",
@@ -2901,9 +2902,9 @@
                         {
                           "id": "dev_1_zone",
                           "type": "repeat",
-                          "col": 0,
-                          "row": 1,
-                          "cw": 16,
+                          "col": 8,
+                          "row": 0,
+                          "cw": 32,
                           "ch": 2,
                           "count": 16,
                           "param": "zone",
@@ -2918,10 +2919,11 @@
                               "type": "group",
                               "col": 0,
                               "row": 0,
-                              "cw": 4,
+                              "cw": 3,
                               "ch": 1,
                               "params": {
-                                "zone": 1
+                                "zone": 1,
+                                "zoneName": "1층 로비"
                               },
                               "children": [
                                 {
@@ -2929,7 +2931,7 @@
                                   "type": "button",
                                   "col": 0,
                                   "row": 0,
-                                  "cw": 4,
+                                  "cw": 3,
                                   "ch": 1,
                                   "mode": "toggle",
                                   "style": {
@@ -2943,7 +2945,7 @@
                                     "default": 0
                                   },
                                   "on": {
-                                    "change": "send amp \"ZONE $dev $zone $value\\n\""
+                                    "change": "send main \"ZONE $dev $zone $value\\n\""
                                   },
                                   "receive": []
                                 }

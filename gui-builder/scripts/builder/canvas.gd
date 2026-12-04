@@ -317,14 +317,21 @@ func _outline(r: Rect2, color: Color, width: float) -> void:
 
 
 ## Blocks that overlap or stick out (hand-edited or migrated packages).
+## Runs on every redraw (each scroll step), so it visits each container once
+## with its list in hand, and in a repeat area only the template: the copies
+## are laid out by the repeat and repeat the template's own conflicts. (Looking
+## each of 1,220 zone containers up by id made scrolling take half a second.)
 func _draw_conflicts() -> void:
-	var check := func(container_id: String) -> void:
-		for id in GuiGrid.conflicts(_box(container_id), _list(container_id)):
+	_check_conflicts("", page()["widgets"], false)
+
+
+func _check_conflicts(container_id: String, list: Array, in_repeat: bool) -> void:
+	if not in_repeat:
+		for id in GuiGrid.conflicts(_box(container_id), list):
 			_outline(_shown(id).grow(-2.0 / _zoom), BAD_COLOR, 2.0)
-	check.call("")
-	GuiPackage.walk(page()["widgets"], func(w: Dictionary) -> void:
+	for w: Dictionary in list:
 		if w.has("children"):
-			check.call(w["id"]))
+			_check_conflicts(w["id"], GuiPackage.editable_children(w), w["type"] == "repeat")
 
 
 func _handle_rect(screen_rect: Rect2) -> Rect2:
@@ -415,8 +422,10 @@ func _scroll_wheel(event: InputEvent) -> bool:
 	var area := _scroll_at(_to_page(event.position))
 	if area == null:
 		return false
-	var step := direction * (0.5 if event is InputEventPanGesture else 2.0)
-	_scroll(area, _scroll_cols(area) + step)
+	# Like the arrows: a page of devices per wheel click or pan stroke.
+	var step := area.wheel_step(event, direction)
+	if step != 0:
+		_scroll(area, area.arrow_target(step))
 	return true
 
 

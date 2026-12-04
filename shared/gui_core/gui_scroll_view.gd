@@ -19,6 +19,8 @@ signal scrolled(widget_id: String, cols: float)
 const SWIPE_START := 8.0      ## px a press must travel before it is a swipe.
 const SNAP_TIME := 0.18
 const WHEEL_COLS := 2.0
+## How much sideways trackpad pan makes one arrow step.
+const PAN_PER_STEP := 6.0
 
 var content := Control.new()  ## Holds the area's blocks.
 var _window := Control.new()  ## Clips them; takes swipes on empty spots.
@@ -34,6 +36,7 @@ enum Grab { NONE, CONTENT, THUMB }
 var _grab := Grab.NONE
 var _grab_x := 0.0
 var _grab_offset := 0.0
+var _pan := 0.0               ## Trackpad pan not yet turned into a step.
 var _swiping := false
 var _tween: Tween
 
@@ -356,7 +359,8 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 	elif event is InputEventMouseMotion and _grab == Grab.THUMB:
 		var track: Rect2 = bar_parts()["track"]
-		scroll_to(_grab_offset + (event.position.x - _grab_x) / track.size.x * (_view_cols + _max))
+		# The thumb jumps by arrow steps (a page of devices), not column by column.
+		scroll_to(step_stop(_grab_offset + (event.position.x - _grab_x) / track.size.x * (_view_cols + _max)))
 		accept_event()
 
 
@@ -371,7 +375,7 @@ func _press_bar(pos: Vector2) -> void:
 		var thumb := _thumb()
 		if pos.x < thumb.position.x or pos.x > thumb.end.x:
 			var track: Rect2 = parts["track"]
-			scroll_to((pos.x - track.position.x) / track.size.x * (_view_cols + _max) - _view_cols / 2.0)
+			scroll_to(step_stop((pos.x - track.position.x) / track.size.x * (_view_cols + _max) - _view_cols / 2.0))
 		_grab = Grab.THUMB
 		_grab_x = pos.x
 		_grab_offset = _offset
@@ -413,11 +417,33 @@ func _wheel(event: InputEvent) -> bool:
 	if is_zero_approx(direction):
 		return false
 	_stop_glide()
-	if event is InputEventPanGesture:
-		scroll_to(_offset + direction * WHEEL_COLS / 4.0)
-	else:
-		_glide_to(_next_stop(signf(direction)))
+	var step := wheel_step(event, direction)
+	if step != 0:
+		_glide_to(arrow_target(step))
 	return true
+
+
+## Turns a wheel or pan into arrow steps: each wheel click is one step; a
+## trackpad pan is one step per PAN_PER_STEP of movement. 0 = not yet.
+func wheel_step(event: InputEvent, direction: float) -> int:
+	if not event is InputEventPanGesture:
+		_pan = 0.0
+		return int(signf(direction))
+	if signf(direction) != signf(_pan):
+		_pan = 0.0
+	_pan += direction
+	if absf(_pan) < PAN_PER_STEP:
+		return 0
+	var step := int(signf(_pan))
+	_pan = 0.0
+	return step
+
+
+## The place an arrow step lines up with nearest to [param cols]: a multiple
+## of the step, moved onto a block edge.
+func step_stop(cols: float) -> float:
+	var step := step_cols()
+	return _nearest_stop(clampf(roundf(cols / step) * step, 0.0, _max))
 
 
 ## Which way [param event] scrolls sideways: negative is left, positive right,
