@@ -1,0 +1,57 @@
+{
+  "timers": {
+    "sun": [
+      {
+        "name": "방송예약이름",
+        "start": "09:00",
+        "end": "09:05",
+        "func": "timer",
+        "source": "",
+        "groups": 0.0
+      },
+      {
+        "name": "방송예약이름",
+        "start": "09:00",
+        "end": "09:05",
+        "func": "timer",
+        "source": "bell-02.mp3",
+        "groups": 3.0
+      }
+    ],
+    "fri": [
+      {
+        "name": "방송예약이름",
+        "start": "09:00",
+        "end": "09:05",
+        "func": "timer",
+        "source": "",
+        "groups": 0.0
+      },
+      {
+        "name": "방송예약이름",
+        "start": "09:00",
+        "end": "09:05",
+        "func": "timer",
+        "source": "bell-02.mp3",
+        "groups": 3.0
+      },
+      {
+        "name": "방송예약이름",
+        "func": "timer",
+        "source": "Bell-02.mp3",
+        "groups": 12.0,
+        "start": "10:00",
+        "end": "10:05"
+      },
+      {
+        "name": "test3",
+        "func": "timer",
+        "source": "Bell-02.mp3",
+        "groups": 12,
+        "start": "10:00",
+        "end": "10:05"
+      }
+    ]
+  },
+  "version": 1
+}

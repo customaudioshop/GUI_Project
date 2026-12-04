@@ -256,12 +256,13 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 
 | `type` | 분류 | 기본 크기 | 크기 (페이지·패널) | 값 | 이벤트 | 설명 |
 |---|---|---|---|---|---|---|
-| `button` | Basic | 1×1 | 1×1 ~ 4×4 (가로·세로 1칸 단위) | 0/1 | `press`, `release`, `change` | `mode`: `momentary`(누르는 동안 1) \| `toggle`(누를 때마다 0↔1). 팔레트에는 Button 하나만 있습니다(1×1로 놓이고, 캔버스나 인스펙터에서 4×4까지 늘립니다). `style.icon`: `none` \| `up` \| `down` \| `left` \| `right` (화살표) \| `stop` (정지 ■) \| `pause` (일시정지 ❚❚) \| `record` (녹화 ●, 기본 빨간색) \| `rewind` (되감기 ◀◀) \| `ffwd` (빨리 감기 ▶▶) \| `prev` (이전 트랙 ⏮) \| `next` (다음 트랙 ⏭). `style.iconColor`로 아이콘 색을 바꿀 수 있습니다(기본: 글자색, record는 테마 `danger`). 팔레트의 Arrow ↑↓←→, Stop ■, Pause ❚❚, Record ●, Rewind ◀◀, Fast fwd ▶▶, Prev track ⏮, Next track ⏭는 아이콘만 있는 1×1 버튼이며 ID는 `arrow_up1`, `stop1`, `pause1`, `record1`, `rewind1`, `ffwd1`, `prev1`, `next1` 식입니다. 아이콘과 `text`가 둘 다 있으면 아이콘이 위, 글자가 아래에 놓입니다. |
+| `button` | Basic | 1×1 | 1×1 ~ 4×4 (가로·세로 1칸 단위) | 0/1 | `press`, `release`, `change` | `mode`: `momentary`(누르는 동안 1) \| `toggle`(누를 때마다 0↔1). `radio`: 이름(예: `"weekday"`). 같은 페이지에서 `radio` 이름이 같은 버튼은 **하나만 켜집니다**. 누르면 그 버튼이 켜지고 나머지는 꺼지며(`change` 0이 나감), 켜진 버튼을 다시 눌러도 켜진 채입니다. `options`: 글자 목록(예: `["타이머", "매크로"]`). 누를 때마다 다음 글자로 바뀌고(끝 다음은 처음), 값은 그 순서 번호(0부터)입니다. 켜짐 색으로 바뀌지 않습니다. `optionsPick`: `step`(기본, 누를 때마다 다음) \| `list`(누르면 버튼 바로 아래에 목록이 펼쳐지고 하나를 눌러 고름. 아래 자리가 없으면 위로. 목록 밖 클릭이나 Esc는 닫기만 함). 값이 -1이면 고른 것이 없고 버튼 자기 글자가 보입니다(예: 차임파일). `input`: `number`면 숫자 입력 버튼입니다. 누르면 버튼 위에 입력칸이 열리고(Enter·다른 곳 클릭 = 적용, Esc = 취소), 휠로 1씩 바뀝니다. 값은 그 숫자(`value.min`~`value.max`로 맞춤, 정수가 아니면 무시)이고 버튼에 그 숫자가 보입니다. 켜짐 색으로 바뀌지 않습니다. `input`: `text`면 글자 입력 버튼입니다(예: 예약이름). 누르면 같은 입력칸이 열리고, 입력한 글자가 버튼에 보입니다. 비우면 버튼 자기 글자가 다시 보입니다. 입력한 글자는 페이지를 옮겨도 남습니다. `weekday`: `sun` \| `mon` \| `tue` \| `wed` \| `thu` \| `fri` \| `sat`. 프로그램을 켠 뒤 그 `radio` 묶음이 처음 보일 때 오늘 요일인 버튼이 켜집니다(그 뒤에는 사용자가 고른 것이 유지됨). 팔레트에는 Button 하나만 있습니다(1×1로 놓이고, 캔버스나 인스펙터에서 4×4까지 늘립니다). `style.icon`: `none` \| `up` \| `down` \| `left` \| `right` (화살표) \| `stop` (정지 ■) \| `pause` (일시정지 ❚❚) \| `record` (녹화 ●, 기본 빨간색) \| `rewind` (되감기 ◀◀) \| `ffwd` (빨리 감기 ▶▶) \| `prev` (이전 트랙 ⏮) \| `next` (다음 트랙 ⏭). `style.iconColor`로 아이콘 색을 바꿀 수 있습니다(기본: 글자색, record는 테마 `danger`). 팔레트의 Arrow ↑↓←→, Stop ■, Pause ❚❚, Record ●, Rewind ◀◀, Fast fwd ▶▶, Prev track ⏮, Next track ⏭는 아이콘만 있는 1×1 버튼이며 ID는 `arrow_up1`, `stop1`, `pause1`, `record1`, `rewind1`, `ffwd1`, `prev1`, `next1` 식입니다. 아이콘과 `text`가 둘 다 있으면 아이콘이 위, 글자가 아래에 놓입니다. |
 | `fader` | Basic | 1×3 | 1×2 ~ 1×5, 2×8, 2×1 ~ 4×1, 8×2 | min~max | `change`, `touch`, `release` | 직선 슬라이더. 긴 쪽 방향으로 움직입니다(세로 블록이면 세로 페이더). 아래 "페이더 모양" |
 | `fader_meter` | Basic | 2×8 | 2×4 ~ 2×8 | `fader`, `meter` 각각 min~max | `fader`만 `change`, `touch`, `release` | 페이더 + VU 미터(팔레트 이름 "Fader + VU"). 왼쪽 2/3는 세로 페이더, 오른쪽 1/3은 VU 미터입니다. 블록 어디를 만져도 페이더가 움직이고, 미터는 수신한 값만 표시합니다(`meter`에는 `on`이 없음). 이벤트는 `ch1.fader` 식으로 나갑니다. 페이더 모양은 `fader`와 같습니다(아래 "페이더 모양"). 미터 스타일: `style.meterTop`, `style.meterBottom`(미터 위·아래 여백 px, 기본 0), `style.meterWidth`(미터 폭 px, 0 = 오른쪽 1/3 자동), `style.meterRight`(오른쪽 여백 px, 기본 0), `style.segmentGap`(칸 사이 간격 px, 기본 2), `style.meterBackground`(미터 칸 뒤 띠 색, 새 위젯은 `#101113`, 값이 없으면 배경색을 50 % 어둡게). `style.background`는 페이더와 미터를 포함한 블록 전체를 칠합니다, `style.segments`(기본 16), `style.yellowCount`, `style.redCount`, `style.lowColor`(테마 `ok`), `style.warnColor`, `style.peakColor`. 아래 "여러 값을 가진 위젯" |
 | `encoder` | Basic | 1×1 | 1×1, 2×2, 3×3 | min~max | `change`, `touch`, `release` | 1단 엔코더(팔레트 이름 "Encoder 1-layer"). 로터리 엔코더/노브. 끝이 있는 노브와 무한 회전 모두 (5.5) |
 | `dual_encoder` | Basic | 2×2 | 1×1, 2×2, 3×3 | `outer`, `inner` 각각 min~max | 부분마다 `change`, `touch`, `release` | 2단 엔코더(팔레트 이름 "Encoder 2-layer"). 바깥 링과 안쪽 노브가 한 축에 있습니다(예: 바깥 = 주파수, 안쪽 = 게인). 아래 "여러 값을 가진 위젯" |
 | `label` | Display | 2×1 | 아무 크기 | 텍스트 | — | 글자 표시. 수신으로 글자를 바꿀 수 있습니다. `style.align`: `center`(기본) \| `left` \| `right`. 왼쪽/오른쪽 정렬은 블록 가장자리에서 8px 안쪽에 맞춥니다. |
+| `table` | Display | 8×4 | 아무 크기 | 고른 줄 번호(0 = 없음) | `press`, `change` | 목록 표(팔레트 이름 "List table"). 맨 위 한 칸은 머리글, 그 아래 한 칸마다 한 줄이라 `ch`칸 블록은 `ch - 1`줄을 보여 줍니다. **줄 하나가 항목 하나**이고 칸마다 버튼이 아닙니다: 줄 어디를 눌렀다 떼면 그 줄이 골라지고 값이 **목록 전체에서의 순번**(1부터, 화면 위치가 아님)이 되어 `$value`로 나갑니다. 보이는 줄보다 항목이 많으면 휠이나 위아래 끌기로 스크롤되고 오른쪽에 스크롤 막대가 나옵니다. 끌어서 스크롤한 터치는 줄을 고르지 않습니다. `maxItems`: 목록이 담는 최대 항목 수(기본 100. 타이머는 요일당 100개). 넘는 항목은 보이지 않습니다. `press`는 누를 때마다, `change`는 고른 줄이 바뀔 때 나갑니다. 머리글이나 항목이 없는 빈 줄은 눌러도 아무 일도 없습니다. `columns`: `"제목:폭"` 문자열 목록(폭은 블록 너비를 나누는 비율, 없으면 1). `items`: 줄마다 `"1\|이름\|09 : 00"`처럼 칸을 `\|`로 나눈 문자열. 스타일: `headerColor`(머리글 글자), `textColor`, `background`(줄 색), `color`(고른 줄 색), `colGap`(옆 칸 사이 간격 px), `rowGap`(줄 사이 간격 px). 둘 다 없으면 테마의 `tableColGap`, `tableRowGap`(기본 3), `radius`(칸 모서리 px, 기본 4), `fontSize`, `fontWeight`. |
 | `led` | Display | 1×1 | 아무 크기 | 0~1 | — | 상태 표시등. 값에 따라 밝기/색이 바뀝니다. |
 | `meter` | Display | 1×4 | 아무 크기 | min~max | — | VU 미터(팔레트 이름 "VU Meter"). LED 칸이 아래부터 값만큼 켜집니다(가로가 더 긴 블록이면 왼쪽부터). `style.segments`: 칸 수(기본 12). `style.yellowCount`, `style.redCount`: 맨 위 빨간 칸 수(기본 1)와 그 아래 노란 칸 수(기본 3). 나머지는 초록입니다. 색은 `style.color`(낮음, 테마 `ok`), `style.warnColor`(중간, 테마 `warning`), `style.peakColor`(높음, 테마 `danger`). 수신으로 값을 받아 표시합니다. |
 | `image` | Display | 2×2 | 아무 크기 | — | `press` | 그림. 누르면 이벤트를 낼 수 있습니다. `style.image`(경로), `style.fit`: `contain`(기본, 비율 유지하며 전부 보임) \| `cover`(비율 유지하며 꽉 채움, 넘치는 부분 잘림) \| `stretch`(늘려서 채움) |
@@ -514,8 +515,9 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `text`, `textDim` | 글자색 |
 | `ok` | LED 색 |
 | `fontSize`, `radius` | 기본 글자 크기, 모서리 둥글기 |
-| `buttonLook` | 버튼 모양: `2D`(평면, 기본) \| `3D`(입체: 그림자, 아래쪽 두께, 위가 밝고 아래가 어두운 면. 켜지면 눌려 들어간 모양). Builder에서 아무것도 선택하지 않았을 때 Theme의 "Button look" |
+| `buttonLook` | 버튼 모양: `2D`(평면, 기본) \| `3D`(입체: 그림자, 아래쪽 두께, 위가 밝고 아래가 어두운 면. 켜지면 눌려 들어간 모양) \| `check`(면 없이 왼쪽 체크박스 + 글자. 켜지면 `color`로 채워진 체크 표시. 한국어/영어 같은 선택 항목). Builder에서 아무것도 선택하지 않았을 때 Theme의 "Button look" |
 | `gap`, `padding` | 그리드의 기본 칸 간격과 바깥 여백 (5.2) |
+| `tableColGap`, `tableRowGap` | 목록 표(`table`)의 기본 칸 사이·줄 사이 간격(px, 기본 3). 표의 `style.colGap`/`style.rowGap`이 있으면 그것을 씁니다. Builder에서 아무것도 선택하지 않았을 때 Theme의 "Table gap, cells/rows" |
 | `panel.*` | 패널 바탕, 테두리, 안쪽 여백, 제목 띠 |
 
 패키지에는 바꾼 키만 저장합니다. 빠진 키는 기본 테마 값입니다. 기본값은 `shared/gui_core/gui_theme.gd`에 있습니다.
@@ -547,7 +549,7 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `textShadow`, `textShadowColor` | button, label. 글자 그림자(오른쪽 아래로 밀리는 거리 px, 0 = 없음)와 색 | `textShadow` = 0, `textShadowColor` = `#000000A0` |
 | `textShadowBlur` | button, label. 그림자 흐림 정도(px, 0 = 선명). 반투명 외곽선을 점점 넓게 여러 겹 겹쳐 그려서 흐리게 보이게 합니다. | `textShadowBlur` = 0 |
 | `radius` | button, panel | `radius` (panel은 `panel.radius`) |
-| `look` | button | `buttonLook` (`2D` \| `3D`) |
+| `look` | button | `buttonLook` (`2D` \| `3D` \| `check`) |
 | `borderColor`, `borderWidth` | panel | `panel.border`, `panel.borderWidth` |
 | `image`, `font` | image, (예정) 이미지 스킨, 글꼴 | — |
 
@@ -628,7 +630,8 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `widgets` | 블록들(페이지의 `widgets`와 같은 형식). 반복 영역은 템플릿만 들어 있습니다. |
 
 - **Builder**: 블록을 선택하고 **Save as asset**을 누르면 이름을 묻고 저장합니다. 왼쪽 **Assets** 목록에서 이름을 누르면 지금 페이지에 넣고, `x`는 목록에서만 지웁니다(이미 넣은 것은 그대로, Undo로 되돌릴 수 있음).
-- **기본 에셋**: Builder의 Assets 목록 맨 위에는 모든 프로젝트에 나오는 기본 에셋이 있습니다(`gui-builder/library/builtin_assets.json`, 지울 수 없음): `Speaker zones (spk_zone)` (64장치 × 16존 = 존 1–1024), `선번장 (spk_list)`. 존 버튼이 든 에셋을 넣을 때 패키지에 `outputs`가 없으면 기본 8색을 함께 넣습니다.
+- **기본 에셋**: Builder의 Assets 목록 맨 위에는 모든 프로젝트에 나오는 기본 에셋이 있습니다(`gui-builder/library/builtin_assets.json`, 지울 수 없음): `Speaker zones (spk_zone)` (64장치 × 16존 = 존 1–1024), `선번장 (spk_list)`, `Groups (spk_grp)`, `Timer list (timer_list)`(타이머 예약 목록 표: 열과 모양만, 내용 없음). 존 버튼이 든 에셋을 넣을 때 패키지에 `outputs`가 없으면 기본 8색을 함께 넣습니다.
+- **목록 표의 내용은 넣지 않습니다**: `table`의 `items`(줄 내용)는 데이터이므로 에셋에 저장할 때 빠지고 `columns`와 스타일만 남습니다. 넣은 뒤의 내용은 나중에 만들어지는 데이터를 따릅니다.
 - **넣을 때**: 저장할 때의 칸이 비어 있으면 그 자리에, 아니면 가장 가까운 빈칸에 놓습니다. 자리가 없으면 그 칸에 놓고 겹침을 빨갛게 보여 줍니다.
 - **ID**: 붙여넣기(Paste)처럼 새 ID를 받습니다. 바깥부터 번호가 붙고 안쪽은 따라갑니다: `zones` → `zones1`, `dev` → `dev1`, `dev_7_zone_16_button` → `dev1_7_zone_16_button`. 그래서 넣은 블록마다 따로 동작합니다. 그룹 변수(`$dev`, `$zone`)는 그대로라 같은 장치를 가리킵니다. 같은 컨트롤을 여러 페이지에서 공유하려면 Copy와 **Paste linked**를 씁니다.
 
@@ -659,6 +662,67 @@ GuiScript에서 쓰는 장치 이름(`mixer1`, `light1` …)을 여기서 정의
 | `clear` | RESET. 선번장을 비웁니다 (모든 존의 `map`을 지움). 출력 등 다른 존 데이터는 그대로 |
 
 출력설정 순서: 출력설정(`mode:out`) → 색 버튼 하나(`pick:out`) → 존 버튼들(`zone`)을 누르면 그 색으로 바뀌고 채널이 저장됩니다. Builder의 Play 창에서 한 설정은 창을 닫을 때 프로젝트의 `zones`로 들어가고 파일에 바로 저장됩니다 (Undo 한 번으로 되돌릴 수 있음). Player에서는 아직 메모리에만 있고, 저장/취소/불러오기(DEV ↔ PC)는 다음 단계입니다.
+
+### 5.12 현장 데이터 (`data` 폴더)
+
+그룹·존 같은 것의 **이름과 파라미터는 패키지가 아니라 현장 데이터**에 둡니다. 같은 GUI 디자인(패키지)을 여러 현장에서 쓰고, 현장 데이터만 현장마다 다르며 장치와 주고받기 때문입니다. 모든 읽기·쓰기는 `GuiSiteData`(`shared/gui_core/gui_site_data.gd`)가 합니다.
+
+- 위치: 패키지 파일 옆의 `data/` 폴더. 종류마다 JSON 파일 하나.
+- 항목은 **번호(문자열)를 키**로 둡니다. 없는 번호는 그냥 없고, 항목에 파라미터를 더해도 옛 파일이 그대로 읽힙니다.
+- 저장은 임시 파일에 쓴 뒤 바꿔치기해서, 저장 중에 꺼져도 파일이 깨지지 않습니다. `version`은 형식 버전입니다.
+
+```json
+// data/groups.json
+{ "version": 1, "groups": { "1": { "name": "1층 로비" }, "3": { "name": "주차장" } } }
+```
+
+- **그룹 이름**: 스피커설정에서 그룹설정(`mode:group`)이 켜져 있을 때 그룹 버튼(`pick:group`)을 **오른쪽 클릭**하면 그 버튼 위에 바로 입력칸이 열립니다(따로 창이 뜨지 않음). Enter나 다른 곳 클릭이면 저장해서 바로 `groups.json`에 쓰고, Esc면 그대로 둡니다. 비우고 저장하면 이름이 지워집니다. 이름이 있는 그룹은 모든 페이지의 그룹 버튼에 그 이름이 보이고, 없으면 버튼 자체 글자(`GRP $grp`)가 보입니다. 그룹 기능(`setup`)이 없는 일반 버튼도 `"group": <그룹 번호>`를 주면 그 그룹의 이름을 보여 줍니다(이름이 없으면 자기 글자. 예: 타이머의 방송구역 GRP1~GRP24).
+- **타이머 목록** (`data/timers.json`): 요일(`sun` … `sat`)마다 예약 목록 하나, 요일당 최대 100개. 목록 순서가 순번(1부터)입니다.
+
+```json
+{ "version": 1, "timers": { "fri": [
+  { "name": "방송예약이름", "start": "09:00", "end": "09:05", "func": "timer", "source": "bell-02.mp3", "groups": 3 }
+] } }
+```
+
+| 키 | 설명 |
+|---|---|
+| `name` | 예약이름 |
+| `start`, `end` | 예약시간, 예약종료 (`"HH:MM"`) |
+| `func` | 사용기능 코드. `timer` → "타이머", `macro` → "매크로" (편집 칸의 사용 기능 버튼 값 0, 1과 같은 순서) |
+| `source` | 음원/MACRO |
+| `groups` | 방송할 그룹의 **32비트 마스크**. bit 0 = GRP 1 … bit 31 = GRP 32 (예: 3 = GRP 1, 2. `0x80800003` = GRP 1, 2, 24, 32). 그룹 **번호만** 저장하고, 목록의 지역설정 칸은 그릴 때마다 비트 연산으로 지금의 그룹 이름(`groups.json`, 없으면 `GRP n`)을 불러와 `,`로 잇습니다. 그래서 그룹 이름을 바꾸면 모든 예약의 지역설정이 따라 바뀝니다. |
+
+- 목록 표(`table`)에 `"source": "timers"`를 주면 줄 내용을 `items` 대신 이 파일에서 읽습니다. 보여 주는 요일은 페이지에서 켜진 요일 버튼(`radio` + `weekday`)이고, 없으면 오늘입니다. 요일을 바꾸면 그 요일 목록이 나오고 맨 위부터, 고른 줄 없음(값 0)으로 시작합니다.
+- **타이머 편집 (`timer` 역할)**: 버튼의 `timer` 키로 역할을 주면 스크립트 없이 함께 동작합니다(`GuiTimerEdit`).
+
+| `timer` | 동작 |
+|---|---|
+| `name` | 글자가 예약이름 |
+| `start_h`, `start_m`, `end_h`, `end_m` | 숫자 입력 버튼(`input: number`)의 값이 예약 시작·종료의 시·분 → `"HH:MM"`. 시작을 바꾸면 종료가 **5분 뒤**로 맞춰집니다. 자정은 넘기지 않아서 시작이 23:54보다 늦으면 종료는 0:00입니다(23:58 → 0:00). 그 뒤 종료는 직접 바꿀 수 있고, 목록에서 줄을 골라 채울 때는 저장된 종료가 그대로입니다. |
+| `func` | `options` 버튼의 값이 사용기능 (0 = `timer`, 1 = `macro`) |
+| `source` | 음원/MACRO. `options` 버튼이면 고른 항목(예: `Bell-01.mp3`, 고른 것 없음 = `""`), 아니면 글자(자기 글자 그대로면 `""`) |
+| `group` | `group` 번호가 있는 토글. 켜진 것들이 32비트 그룹 마스크가 됩니다 |
+| `add` | 추가하기: 위 칸들로 예약 하나를 만들어 **켜진 요일** 목록에 넣습니다. 목록 표는 새 줄이 보이게 스크롤하고 그 줄을 고릅니다. 그 요일이 이미 100개면 넣지 않습니다. |
+| `edit` | 수정하기: 목록에서 고른 줄을 위 칸들의 값으로 바꿉니다. 고른 줄이 없으면 아무 일도 없습니다. |
+| (정렬) | 추가하기·수정하기 뒤에는 그 요일 목록을 **예약시간(시작) 순, 같으면 예약종료 순**으로 정렬합니다(둘 다 같으면 원래 순서 유지). 순번은 정렬된 순서이고, 추가·수정한 예약은 정렬된 자리에서 골라진 채 보입니다. |
+| `delete` | 개별삭제: 고른 줄만 지웁니다(뒤의 줄이 한 칸씩 올라옴). |
+| `clear_day` | 요일삭제: 켜진 요일의 예약을 모두 지웁니다. |
+| `clear_all` | 전체삭제: 모든 요일의 예약을 지웁니다. |
+| `copy` | 요일복사: 버튼 아래에 일요일~토요일 목록이 펼쳐지고, 하나를 고르면 **켜진 요일의 예약이 그 요일로 복사**됩니다(그 요일에 있던 예약은 복사본으로 바뀜). 같은 요일을 고르면 아무 일도 없습니다. |
+| `hol_month`, `hol_day` | 공휴일 편집 칸: 숫자 입력 버튼(월 1–12, 일 1–31) |
+| `hol_add` | 공휴일 추가하기: 편집 칸 날짜를 공휴일 목록에 넣습니다. 날짜순으로 정렬되고, 이미 있는 날짜는 다시 넣지 않고 그 줄을 고릅니다. 없는 날짜(예: 4/31)는 넣지 않습니다(2/29는 됨). |
+| `hol_delete` | 지우기: 공휴일 목록에서 고른 줄을 지웁니다. |
+| `save` | 저장하기: 지금 타이머 전체를 `data/timers.json`에 씁니다. |
+| `load` | 불러오기: `data/timers.json`을 다시 읽어 지금 상태를 바꿉니다. |
+
+  공휴일 목록(`"source": "holidays"`인 표, 열: 순번, 날짜)에서 줄을 고르면 그 날짜가 `hol_month`, `hol_day` 칸에 들어갑니다. 공휴일은 `timers.json`의 `"holidays": ["01-01", "03-01", …]`(월-일, 날짜순, 최대 100개)에 타이머와 함께 저장되며, 저장하기·불러오기도 함께 적용됩니다. 전체삭제는 공휴일을 지우지 않습니다.
+
+  타이머는 **파일 하나(`timers.json`)로 따로 관리**합니다. 추가·수정·삭제는 지금 상태(메모리)만 바꾸고 파일에는 **저장하기**를 눌러야 써집니다. 그래서 저장 전이면 불러오기로 마지막 저장 상태로 되돌릴 수 있습니다(예: 잘못 누른 전체삭제). 그룹 이름은 지금처럼 바로 저장됩니다.
+
+  타이머 목록(`"source": "timers"`인 표)에서 줄을 고르면 그 예약의 값이 위 칸들에 들어갑니다: 예약이름, 시·분, 사용기능, 음원(목록에 없는 이름이면 고른 것 없음), 그리고 마스크의 비트가 켜진 그룹의 `group` 토글만 켜집니다.
+
+- 아직 존·출력은 패키지(`zones`, `outputs`)에 있습니다. 뒤따라 옮깁니다.
 
 ## 6. 보내기: 이벤트 → GuiScript
 

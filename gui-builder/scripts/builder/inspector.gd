@@ -234,6 +234,14 @@ func _show_layout() -> void:
 		own["buttonLook"] = looks[i]
 		layout_edited.emit())
 	_row("Button look", look)
+	# Defaults for every list table; a table's own style wins.
+	for f in [["tableColGap", "Table gap, cells (px)"], ["tableRowGap", "Table gap, rows (px)"]]:
+		var s := _spin(0, 100, 1)
+		s.value = float(GuiTheme.value(pkg_theme, f[0]))
+		s.value_changed.connect(func(v: float) -> void:
+			own[f[0]] = int(v)
+			layout_edited.emit())
+		_row(f[1], s)
 
 
 ## A field for one entry of a type's "props" (GuiWidgetTypes). Keys may be

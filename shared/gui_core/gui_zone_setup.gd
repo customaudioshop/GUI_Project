@@ -18,6 +18,11 @@ extends RefCounted
 ##        buttons (the main page) a group button is a plain toggle: turned on
 ##        it selects the zones in its group, turned off it deselects them.
 ##
+##        In 그룹설정 a right click on a group button opens a text field over
+##        it for the group's name (GuiSiteData, saved in the data folder at
+##        once). A named group's
+##        buttons show the name, on every page, instead of their own text.
+##
 ##   "arrange"   자동배열: lays every zone with an output out on the map
 ##        again (see arrange()).
 ##
@@ -100,9 +105,15 @@ func paint() -> void:
 		elif role == "pick:out":
 			var on := mode == "out" and int(state.get("out", 0)) == _number(view, "ch")
 			view.set_value_silently(1.0 if on else 0.0)
-		elif role == "pick:group" and _editing:
-			var on := mode == "group" and int(state.get("group", 0)) == _group_of(view)
-			view.set_value_silently(1.0 if on else 0.0)
+		elif role == "pick:group":
+			if _editing:
+				var on := mode == "group" and int(state.get("group", 0)) == _group_of(view)
+				view.set_value_silently(1.0 if on else 0.0)
+			var name := GuiSiteData.group_name(_group_of(view))
+			if name.is_empty():
+				view.overrides.erase("text")
+			else:
+				view.overrides["text"] = name
 		elif role == "zone":
 			var out := int(zone(_pkg, _number(view, "zone")).get("out", 0))
 			var colors: Dictionary = picks.get(out, output(_pkg, out))
@@ -244,6 +255,24 @@ func handle(widget_id: String, event: String) -> bool:
 	# After the button's own toggle, which follows the press event.
 	paint.call_deferred()
 	return true
+
+
+## A right click on [param widget_id]. In 그룹설정 on a group button: a text
+## field opens right over the button for the group's name. Enter or a click
+## elsewhere saves it (GuiSiteData), Esc leaves it as it was.
+func handle_secondary(widget_id: String) -> void:
+	var view := _view.get_view(widget_id)
+	if view == null or role_of(view) != "pick:group" or not _editing \
+			or str(state.get("mode", "")) != "group":
+		return
+	var group := _group_of(view)
+	if group <= 0:
+		return
+	view.open_inline_edit(GuiSiteData.group_name(group), "GRP %d" % group, func(text: String) -> void:
+		var err := GuiSiteData.set_group_name(group, text)
+		if err != OK:
+			push_warning("Group name not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
+		paint())
 
 
 ## --- 선번장 (zone map) -----------------------------------------------------------

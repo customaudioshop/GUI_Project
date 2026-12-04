@@ -585,6 +585,11 @@ static func save_asset(pkg: Dictionary, page: Dictionary, ids: Array, name: Stri
 	if widgets.is_empty() or name.strip_edges().is_empty():
 		return -1
 	_collapse(widgets)
+	# A list table's rows are data, filled in where it is used: an asset keeps
+	# only its columns and look.
+	walk(widgets, func(w: Dictionary) -> void:
+		if w.get("type") == "table":
+			w.erase("items"))
 	var assets: Array = pkg.get_or_add("assets", [])
 	var asset := {"name": name.strip_edges(), "widgets": widgets}
 	for i in assets.size():

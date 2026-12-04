@@ -236,6 +236,47 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Timer list (timer_list)",
+      "widgets": [
+        {
+          "id": "timer_list",
+          "type": "table",
+          "col": 6,
+          "row": 2,
+          "cw": 26,
+          "ch": 7,
+          "columns": [
+            "순번:2",
+            "예약이름:4",
+            "예약시간:3",
+            "예약종료:3",
+            "사용기능:2",
+            "음원/MACRO:4",
+            "지역설정:8"
+          ],
+          "style": {
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "headerColor": "#CCCCCC",
+            "textColor": "#202020",
+            "background": "#9A9A9A",
+            "color": "#E8E8E8",
+            "radius": 4
+          },
+          "value": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 0
+          },
+          "on": {},
+          "receive": [],
+          "maxItems": 100,
+          "source": "timers"
+        }
+      ]
     }
   ],
   "outputs": [

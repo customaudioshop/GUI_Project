@@ -32,6 +32,8 @@ const DEFAULT := {
 	"buttonLook": "2D",          ## "2D" flat or "3D" raised (bevel, shine, shadow; sinks when on)
 	"gap": 8,                    ## Space between cells, unless a grid sets its own
 	"padding": 16,               ## Space around the page grid
+	"tableColGap": 3,            ## List table: px between cells side by side
+	"tableRowGap": 3,            ## List table: px between rows
 	"panel": {
 		"background": "#1B2430",
 		"border": "#3A7BD5",

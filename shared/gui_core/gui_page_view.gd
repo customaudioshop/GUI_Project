@@ -27,6 +27,7 @@ var scroll_state := {}
 ## Speaker setup mode and pick (GuiZoneSetup.state); shared like scroll_state.
 var setup_state := {}
 var zone_setup: GuiZoneSetup
+var timer_edit: GuiTimerEdit
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
@@ -42,10 +43,12 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	mouse_filter = Control.MOUSE_FILTER_PASS if interactive else Control.MOUSE_FILTER_IGNORE
 	_add_views(self, page.get("widgets", []), interactive, {})
 	zone_setup = GuiZoneSetup.new(self, pkg, setup_state)
+	timer_edit = GuiTimerEdit.new(self)
 	relayout()
 	zone_setup.build_map()
 	zone_setup.layout_map()
 	zone_setup.paint()
+	refresh_tables(false)
 
 
 ## Container children become child Controls of the container's view, so they
@@ -60,6 +63,13 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 		view.name = w.get("id", "widget")
 		view.setup(w, pkg_theme, interactive, params)
 		view.widget_event.connect(_on_widget_event)
+		view.secondary_pressed.connect(_on_secondary_pressed)
+		if view.is_text_input():
+			# Typed texts outlive the page, like values do in the host.
+			var texts: Dictionary = setup_state.get_or_add("texts", {})
+			view.text_value = str(texts.get(w.get("id", ""), ""))
+			view.text_changed.connect(func(id: String, text: String) -> void:
+				setup_state.get_or_add("texts", {})[id] = text)
 		parent.add_child(view)
 		if view is GuiScrollView:
 			view.scrolled.connect(_on_scrolled)
@@ -71,9 +81,19 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 			_add_views(holder, w["children"], interactive, inner)
 
 
+func _on_secondary_pressed(widget_id: String) -> void:
+	if _interactive:
+		zone_setup.handle_secondary(widget_id)
+
+
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 	if _interactive:
 		zone_setup.handle(widget_id, event)
+		if event == "press":
+			_radio_pressed(widget_id)
+			timer_edit.handle(widget_id, event, value)
+		elif event == "change":
+			timer_edit.changed(widget_id)
 	widget_event.emit(widget_id, event, value)
 	if event != "press" or not _interactive:
 		return
@@ -99,14 +119,90 @@ func restore_values(values: Dictionary) -> void:
 		var view := get_view(id_part[0])
 		if view == null:
 			continue
-		if view.data.get("type") == "button" and view.data.get("mode", "momentary") == "momentary":
+		if view.data.get("type") == "button" and view.data.get("mode", "momentary") == "momentary" \
+				and not view.keeps_value():
 			values[key] = 0.0
 		view.set_value_silently(values[key], id_part[1] if id_part.size() > 1 else "")
 	for id: String in _views:
 		var view: GuiWidgetView = _views[id]
 		if view.data.get("type") == "button" and target_page(view.data) == page.get("id"):
 			view.set_value_silently(float(view.data.get("value", {}).get("max", 1)))
+	if _interactive:
+		_start_weekdays(values)
+	refresh_tables(false)
 	zone_setup.paint()
+
+
+const WEEKDAYS := ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
+
+
+## One-of groups ("radio") that the host has kept no value for yet, i.e. on
+## their first showing since the program started: the button whose
+## "weekday" is today goes on and the rest of its group off. Done with
+## set_value so the host keeps the choice and later visits keep it.
+func _start_weekdays(values: Dictionary) -> void:
+	var today: String = WEEKDAYS[Time.get_datetime_dict_from_system()["weekday"]]
+	var groups := {}
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view.is_radio():
+			groups.get_or_add(str(view.data["radio"]).strip_edges(), []).append(view)
+	for members: Array in groups.values():
+		if members.any(func(v: GuiWidgetView) -> bool: return values.has(v.data.get("id", ""))):
+			continue
+		if not members.any(func(v: GuiWidgetView) -> bool: return v.data.get("weekday", "") == today):
+			continue
+		for v: GuiWidgetView in members:
+			v.set_value(1.0 if v.data.get("weekday", "") == today else 0.0)
+
+
+## A button of a one-of group was pressed: every other button of the group
+## goes off. They fire "change" so hosts keep the new values.
+func _radio_pressed(widget_id: String) -> void:
+	var pressed := get_view(widget_id)
+	if pressed == null or not pressed.is_radio():
+		return
+	var group := str(pressed.data["radio"]).strip_edges()
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view != pressed and view.is_radio() and str(view.data["radio"]).strip_edges() == group:
+			view.set_value(0.0)
+	# After the pressed button's own toggle, which follows the press event.
+	refresh_tables.call_deferred(true)
+
+
+## The weekday ("sun" …) of the lit weekday button, else today's.
+func picked_weekday() -> String:
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view.is_radio() and view.get_value() > 0.5 and view.data.get("weekday", "") in WEEKDAYS:
+			return view.data["weekday"]
+	return WEEKDAYS[Time.get_datetime_dict_from_system()["weekday"]]
+
+
+## Timer [param number] of the picked weekday was added or changed: the
+## timer tables redraw, scroll it into view and pick it.
+func show_timer(number: int) -> void:
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view.data.get("type") == "table" and str(view.data.get("source", "")) == "timers":
+			view.table_show(number)
+
+
+## Points the timer tables ("source": "timers") at the picked weekday's
+## list. With [param reset] a table whose weekday changed starts at its top
+## with nothing picked.
+func refresh_tables(reset: bool) -> void:
+	var day := picked_weekday()
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if view.data.get("type") != "table" or str(view.data.get("source", "")) != "timers":
+			continue
+		var changed := view.table_day != day
+		view.table_day = day
+		if changed and reset:
+			view.table_reset()
+		view.queue_redraw()
 
 
 ## The id of the page widget [param w] goes to when pressed, or "": its

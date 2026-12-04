@@ -19,6 +19,13 @@ extends Control
 ## encoder) [param widget_id] names the part: "eq1.inner".
 signal widget_event(widget_id: String, event: String, value: float)
 
+## A right click (secondary press) on the widget, e.g. to rename a group.
+## Not a package event: no script runs and nothing is sent.
+signal secondary_pressed(widget_id: String)
+
+## A text button's typed text changed ("input": "text").
+signal text_changed(widget_id: String, text: String)
+
 ## Share of a dual encoder's radius that belongs to the inner knob. A touch
 ## inside it turns the inner knob, on the ring around it the outer one.
 const INNER_RATIO := 0.58
@@ -40,6 +47,19 @@ var _part := ""             ## The part being touched.
 var _dragging := false
 var _drag_start_pos := Vector2.ZERO
 var _drag_start_norm := 0.0
+## List table: the item shown in the first body row (0-based), and whether
+## the touch going on has scrolled (then its release picks nothing).
+var _table_top := 0
+var _table_scrolled := false
+## The touch going on moves the scroll bar's thumb, grabbed this far below
+## its top (px); -1 when it is not on the bar.
+var _table_bar_grab := -1.0
+## A table with "source": "timers" shows this weekday's timers ("sun" …);
+## the page view sets it from the picked weekday button.
+var table_day := ""
+## A text button's typed text ("input": "text"); "" shows its own text.
+## Kept by the page view across page switches (setup_state "texts").
+var text_value := ""
 
 
 func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
@@ -71,6 +91,258 @@ func set_value_silently(v: float, part := "") -> void:
 
 func get_value(part := "") -> float:
 	return _values.get(part, 0.0)
+
+
+## A button that steps through "options" (e.g. 타이머 → 매크로 → 타이머 …):
+## each press shows the next one; its value is the option's index (0 = first).
+func options() -> Array:
+	var o: Variant = data.get("options", []) if data.get("type") == "button" else []
+	return o if o is Array else []
+
+
+func is_cycle() -> bool:
+	return not options().is_empty()
+
+
+## A button you type a number into ("input": "number", e.g. hours 0-23):
+## a press opens a text field over it, the mouse wheel steps it. Its value
+## is the number, kept within value.min … value.max, and its text shows it.
+func is_number_input() -> bool:
+	return data.get("type") == "button" and str(data.get("input", "")) == "number"
+
+
+## Buttons whose value is data, not a pressed/lit state: they are never
+## drawn "on", never put back to 0 on release or a page switch.
+func keeps_value() -> bool:
+	return is_cycle() or is_number_input() or is_text_input()
+
+
+## A button you type text into ("input": "text", e.g. 예약이름): a press
+## opens a text field over it; the text typed shows on it. Cleared, it shows
+## its own text again.
+func is_text_input() -> bool:
+	return data.get("type") == "button" and str(data.get("input", "")) == "text"
+
+
+## Sets a text button's typed text and tells the page ("text_changed").
+func set_text_value(text: String) -> void:
+	text = text.strip_edges()
+	if text == text_value:
+		return
+	text_value = text
+	queue_redraw()
+	text_changed.emit(data.get("id", ""), text)
+
+
+## Opens a text field right over the widget, in its own lettering. Enter or
+## a click elsewhere calls [param done] with the text; Esc closes it and
+## calls nothing. Does nothing while one is already open.
+##
+## The field takes exactly the button's face (a 3D button's face, above its
+## 5 px lip), drawn in the button's colours with an accent border. A LineEdit
+## cannot be narrower than about four letters, so it sits centred in a box of
+## the face's size that clips it: short text (hours, minutes) shows in the
+## middle as on the button.
+func open_inline_edit(text: String, placeholder: String, done: Callable) -> void:
+	if has_node("InlineBox"):
+		return
+	var face := Rect2(Vector2.ZERO, size)
+	if data.get("type") == "button" and str(_style("look", "buttonLook")) == "3D":
+		face.size.y -= 5.0
+	var radius := minf(float(_style("radius", "radius")), minf(face.size.x, face.size.y) / 2.0)
+	var box := Panel.new()
+	box.name = "InlineBox"
+	box.clip_contents = true
+	box.position = face.position
+	box.size = face.size
+	var look := StyleBoxFlat.new()
+	look.bg_color = _color("background", "surface").lightened(0.15)
+	look.border_color = _color("color", "primary")
+	look.set_border_width_all(2)
+	look.set_corner_radius_all(int(radius))
+	box.add_theme_stylebox_override("panel", look)
+
+	var edit := LineEdit.new()
+	edit.name = "InlineEdit"
+	edit.text = text
+	edit.placeholder_text = placeholder
+	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	edit.select_all_on_focus = true
+	edit.flat = true
+	var empty := StyleBoxEmpty.new()
+	for state in ["normal", "focus", "read_only"]:
+		edit.add_theme_stylebox_override(state, empty)
+	var font_size := int(_style("fontSize", "fontSize"))
+	edit.add_theme_font_override("font", GuiFonts.of(str(_style("fontWeight", "fontWeight"))))
+	edit.add_theme_font_size_override("font_size", font_size)
+	var ink := _color("textColor", "text")
+	edit.add_theme_color_override("font_color", ink)
+	edit.add_theme_color_override("caret_color", ink)
+	edit.add_theme_color_override("font_placeholder_color", Color(ink, 0.45))
+	edit.add_theme_color_override("selection_color", Color(_color("color", "primary"), 0.45))
+	box.add_child(edit)
+	# Centred in the box; as wide as the box, or wider (then clipped evenly).
+	var want := edit.get_combined_minimum_size()
+	var w := maxf(face.size.x, want.x)
+	edit.position = Vector2((face.size.x - w) / 2.0, 0.0)
+	edit.size = Vector2(w, face.size.y)
+
+	var finished := [false]  # one finish only: Enter is followed by focus loss
+	var finish := func(keep: bool) -> void:
+		if finished[0]:
+			return
+		finished[0] = true
+		box.queue_free()
+		if keep:
+			done.call(edit.text)
+		queue_redraw()
+	edit.text_submitted.connect(func(_t: String) -> void: finish.call(true))
+	edit.focus_exited.connect(func() -> void: finish.call(true))
+	edit.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
+			edit.accept_event()
+			finish.call(false))
+	add_child(box)
+	edit.grab_focus()
+
+
+## The open inline text field, or null.
+func inline_edit() -> LineEdit:
+	return get_node_or_null("InlineBox/InlineEdit") as LineEdit
+
+
+## An options button that shows its options as a list to pick from
+## ("optionsPick": "list") instead of stepping through them.
+func is_option_list() -> bool:
+	return is_cycle() and str(data.get("optionsPick", "")) == "list"
+
+
+## The option the button shows, "" when none is picked (value -1).
+func picked_option() -> String:
+	var opts := options()
+	var index := roundi(get_value())
+	return str(opts[index]) if index >= 0 and index < opts.size() else ""
+
+
+## Opens the options as a list on the page, right under the button (above it
+## when there is no room below), each option as tall and wide as the button's
+## face. A click on one picks it (its index becomes the value, a "change");
+## a click anywhere else or Esc closes the list and keeps the value.
+##
+## With [param list] the list shows those texts instead of the options,
+## [param picked] marks one (-1 = none), and a click calls [param on_pick]
+## with the index instead of setting the value (e.g. 요일복사 → a weekday).
+func open_option_list(list: Array = [], picked: int = -2, on_pick := Callable()) -> void:
+	var page := _page_view()
+	if page == null or page.has_node("OptionCatcher"):
+		return
+	var opts := list if not list.is_empty() else options()
+	if picked == -2:
+		picked = roundi(get_value())
+	var row_h := size.y - (5.0 if str(_style("look", "buttonLook")) == "3D" else 0.0)
+	var at := page.get_global_transform().affine_inverse() * get_global_transform()
+	var top_left: Vector2 = at * Vector2.ZERO
+	var scale_y: float = at.get_scale().y
+	var item_size := Vector2(size.x, row_h) * at.get_scale()
+	var list_h: float = item_size.y * opts.size()
+	var y: float = top_left.y + size.y * scale_y
+	if y + list_h > page.size.y:
+		y = maxf(0.0, top_left.y - list_h)
+
+	# Covers the page: a click outside the list lands here and closes it.
+	var catcher := Control.new()
+	catcher.name = "OptionCatcher"
+	catcher.size = page.size
+	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
+	page.add_child(catcher)
+	var close := func() -> void:
+		catcher.queue_free()
+		queue_redraw()
+	catcher.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed:
+			catcher.accept_event()
+			close.call())
+
+	var panel := Panel.new()
+	panel.position = Vector2(top_left.x, y)
+	panel.size = Vector2(item_size.x, list_h)
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = _color("background", "surface").darkened(0.35)
+	frame.border_color = _color("color", "primary")
+	frame.set_border_width_all(2)
+	frame.set_corner_radius_all(4)
+	frame.shadow_color = Color(0, 0, 0, 0.5)
+	frame.shadow_size = 8
+	panel.add_theme_stylebox_override("panel", frame)
+	catcher.add_child(panel)
+	var font := GuiFonts.of(str(_style("fontWeight", "fontWeight")))
+	var font_size := int(int(_style("fontSize", "fontSize")) * scale_y)
+	var ink := _color("textColor", "text")
+	for i in opts.size():
+		var item := Button.new()
+		item.text = expand(str(opts[i]))
+		item.position = Vector2(0, item_size.y * i)
+		item.size = item_size
+		item.focus_mode = Control.FOCUS_ALL
+		item.add_theme_font_override("font", font)
+		item.add_theme_font_size_override("font_size", font_size)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var box := StyleBoxFlat.new()
+			box.bg_color = _color("background", "surface")
+			if i == picked:
+				box.bg_color = _color("color", "primary")
+			if state in ["hover", "pressed"]:
+				box.bg_color = box.bg_color.lightened(0.2)
+			if state == "focus":
+				box.draw_center = false
+				box.border_color = _color("color", "primary").lightened(0.3)
+				box.set_border_width_all(2)
+			box.set_corner_radius_all(3)
+			box.set_content_margin_all(2)
+			item.add_theme_stylebox_override(state, box)
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			item.add_theme_color_override(c, ink)
+		item.pressed.connect(func() -> void:
+			close.call()
+			if on_pick.is_valid():
+				on_pick.call(i)
+			else:
+				_set_value(float(i)))
+		item.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
+				item.accept_event()
+				close.call())
+		panel.add_child(item)
+	var first: Button = panel.get_child(clampi(picked, 0, opts.size() - 1))
+	first.grab_focus()
+
+
+## The page view this widget is on, or null.
+func _page_view() -> GuiPageView:
+	var n := get_parent()
+	while n != null and not n is GuiPageView:
+		n = n.get_parent()
+	return n as GuiPageView
+
+
+## A number typed into a number button: whole numbers only, kept in range.
+func _enter_number(text: String) -> void:
+	var t := text.strip_edges()
+	if not t.is_valid_int():
+		return
+	var r := _range()
+	_set_value(clampf(float(t.to_int()), float(r.get("min", 0)), float(r.get("max", 1))))
+
+
+## A button in a one-of group ("radio"): pressing it turns it on and the
+## page turns the others of the group off (GuiPageView).
+func is_radio() -> bool:
+	return data.get("type") == "button" and not str(data.get("radio", "")).strip_edges().is_empty()
+
+
+## Sets the value as if the user had: fires "change" when it differs.
+func set_value(v: float, part := "") -> void:
+	_set_value(v, part)
 
 
 ## [param text] with every $name of a group param replaced by its value:
@@ -201,6 +473,23 @@ func _gui_input(event: InputEvent) -> void:
 	if not interactive:
 		return
 	var type: String = data.get("type", "")
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		secondary_pressed.emit(data.get("id", ""))
+		accept_event()
+		return
+	if is_number_input() and event is InputEventMouseButton and event.pressed \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		var r := _range()
+		var step := maxf(1.0, float(r.get("step", 1)))
+		var up: bool = event.button_index == MOUSE_BUTTON_WHEEL_UP
+		_set_value(clampf(get_value() + (step if up else -step), float(r.get("min", 0)), float(r.get("max", 1))))
+		accept_event()
+		return
+	if type == "table" and event is InputEventMouseButton and event.pressed \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		_table_scroll_to(_table_top + (1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1))
+		accept_event()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_part = _part_at(event.position)
@@ -234,12 +523,40 @@ func _press(type: String, pos: Vector2) -> void:
 	match type:
 		"button":
 			widget_event.emit(id, "press", get_value())
-			if data.get("mode", "momentary") == "toggle":
+			if is_number_input():
+				open_inline_edit(str(roundi(get_value())), "", _enter_number)
+			elif is_text_input():
+				open_inline_edit(text_value, expand(str(_style("text", ""))), set_text_value)
+			elif is_option_list():
+				open_option_list()
+			elif is_cycle():
+				_set_value(float((roundi(get_value()) + 1) % options().size()))
+			elif is_radio():
+				_set_norm(1.0)  # pressing the one that is on keeps it on
+			elif data.get("mode", "momentary") == "toggle":
 				_set_norm(0.0 if _norm() > 0.5 else 1.0)
 			else:
 				_set_norm(1.0)
 		"image":
 			widget_event.emit(id, "press", 0.0)
+		"table":
+			# Picked on release, so a drag can scroll the list instead.
+			_dragging = true
+			_table_scrolled = false
+			_drag_start_pos = pos
+			_drag_start_norm = float(_table_top)
+			_table_bar_grab = -1.0
+			var bar := _table_bar()
+			if not bar.is_empty() and pos.x >= size.x - TABLE_BAR_SPACE and pos.y >= bar["track"].position.y:
+				# On the scroll bar: the thumb follows the pointer. A press on
+				# the track off the thumb first brings the thumb's middle there.
+				var thumb: Rect2 = bar["thumb"]
+				_table_scrolled = true  # never a pick
+				if pos.y >= thumb.position.y and pos.y <= thumb.end.y:
+					_table_bar_grab = pos.y - thumb.position.y
+				else:
+					_table_bar_grab = thumb.size.y / 2.0
+					_table_bar_drag_to(pos.y)
 		"fader", "fader_meter", "encoder", "dual_encoder":
 			_dragging = true
 			_drag_start_pos = pos
@@ -253,8 +570,14 @@ func _press(type: String, pos: Vector2) -> void:
 func _release(type: String) -> void:
 	var id := _event_id(_part)
 	match type:
+		"table":
+			if _dragging:
+				_dragging = false
+				_table_bar_grab = -1.0
+				if not _table_scrolled:
+					_table_pick(id, _drag_start_pos)
 		"button":
-			if data.get("mode", "momentary") == "momentary":
+			if data.get("mode", "momentary") == "momentary" and not is_radio() and not keeps_value():
 				_set_norm(0.0)
 			widget_event.emit(id, "release", get_value())
 		"fader", "fader_meter", "encoder", "dual_encoder":
@@ -264,6 +587,17 @@ func _release(type: String) -> void:
 
 
 func _drag(type: String, pos: Vector2) -> void:
+	if type == "table":
+		if _table_bar_grab >= 0.0:
+			_table_bar_drag_to(pos.y)
+			return
+		# A few px of wobble is still a tap; more is a scroll, row by row.
+		var moved := pos.y - _drag_start_pos.y
+		if absf(moved) > 8.0:
+			_table_scrolled = true
+		if _table_scrolled:
+			_table_scroll_to(roundi(_drag_start_norm - moved / _table_row_height()))
+		return
 	var sens := float(_motion(_part).get("sensitivity", 1.0))
 	if type in ["fader", "fader_meter"]:
 		if _motion(_part).get("touchMode", "relative") == "jump":
@@ -304,6 +638,7 @@ func _draw() -> void:
 		"encoder": _draw_encoder()
 		"dual_encoder": _draw_dual_encoder()
 		"label": _draw_label()
+		"table": _draw_table()
 		"led": _draw_led()
 		"meter": _draw_meter(_meter_rect(), "", "color")
 		"image": _draw_image()
@@ -326,11 +661,190 @@ func _draw_label() -> void:
 			expand(str(_style("text", ""))), _color("textColor", "text"), 0, align)
 
 
+## --- list table ----------------------------------------------------------------
+
+## Body rows the block shows: one per grid cell below the header row.
+func _table_rows() -> int:
+	return maxi(0, int(data.get("ch", 1)) - 1)
+
+
+func _table_row_height() -> float:
+	return size.y / maxf(1.0, float(data.get("ch", 1)))
+
+
+## The rows' texts, each split into its cells ("1|Name|09:00").
+## Most items the list holds ("maxItems", e.g. 100 timers per weekday);
+## items past it are not shown.
+func _table_max() -> int:
+	return maxi(1, int(data.get("maxItems", 100)))
+
+
+## Only an item can be picked (header and empty rows do nothing). The value
+## is the item's number in the whole list (1 = first), not its row on screen.
+func _table_pick(id: String, pos: Vector2) -> void:
+	var row := int(pos.y / _table_row_height())
+	var item := _table_top + row
+	if row >= 1 and row <= _table_rows() and item <= _table_items().size():
+		widget_event.emit(id, "press", float(item))
+		_set_value(float(item))
+
+
+## Starts the list at its top with nothing picked (another weekday's list
+## came in). The pick goes out as a "change" to 0 so hosts forget it.
+func table_reset() -> void:
+	_table_top = 0
+	_set_value(0.0)
+	queue_redraw()
+
+
+## Scrolls item [param number] (1-based) into view and picks it ("change").
+func table_show(number: int) -> void:
+	var rows := maxi(1, _table_rows())
+	if number - 1 < _table_top:
+		_table_scroll_to(number - 1)
+	elif number > _table_top + rows:
+		_table_scroll_to(number - rows)
+	_set_value(float(number))
+	queue_redraw()
+
+
+func _table_scroll_to(top: int) -> void:
+	top = clampi(top, 0, maxi(0, _table_items().size() - _table_rows()))
+	if top != _table_top:
+		_table_top = top
+		queue_redraw()
+
+
+func _table_items() -> Array:
+	var out: Array = []
+	if str(data.get("source", "")) == "holidays":
+		var days := GuiSiteData.holidays()
+		for i in mini(days.size(), _table_max()):
+			out.append(GuiSiteData.holiday_cells(days[i], i + 1))
+		return out
+	if str(data.get("source", "")) == "timers":
+		# Rows come from the site data (data/timers.json), not the package.
+		var list := GuiSiteData.timers(table_day)
+		for i in mini(list.size(), _table_max()):
+			out.append(GuiSiteData.timer_cells(list[i], i + 1))
+		return out
+	for line: Variant in data.get("items", []):
+		if out.size() >= _table_max():
+			break
+		out.append(str(line).split("|"))
+	return out
+
+
+## [title, start x, width] per column. "title:width" lines; the widths are
+## shares of the block's width (a column without one gets 1).
+## Width of the scroll bar on the right, and the space kept for it, when the
+## list has more items than rows.
+const TABLE_BAR := 10.0
+const TABLE_BAR_SPACE := 14.0
+
+
+## The scroll bar of a list with more items than rows: {"track", "thumb"}
+## (Rects in the widget) and "max_top"; {} when the list fits.
+func _table_bar() -> Dictionary:
+	var count := _table_items().size()
+	var rows := _table_rows()
+	if rows <= 0 or count <= rows:
+		return {}
+	var h := _table_row_height()
+	var row_gap := maxf(0.0, float(_style_or("rowGap", GuiTheme.value(pkg_theme, "tableRowGap"))))
+	var track := Rect2(size.x - TABLE_BAR, h + row_gap / 2.0, TABLE_BAR, h * rows - row_gap)
+	var thumb_h := maxf(16.0, track.size.y * float(rows) / count)
+	var max_top := count - rows
+	var at := float(clampi(_table_top, 0, max_top)) / max_top
+	var thumb := Rect2(track.position.x, track.position.y + (track.size.y - thumb_h) * at, TABLE_BAR, thumb_h)
+	return {"track": track, "thumb": thumb, "max_top": max_top}
+
+
+## Scroll bar drag: the thumb's top goes to [param y] less where it was
+## grabbed, and the list scrolls in proportion.
+func _table_bar_drag_to(y: float) -> void:
+	var bar := _table_bar()
+	if bar.is_empty():
+		return
+	var track: Rect2 = bar["track"]
+	var room: float = track.size.y - bar["thumb"].size.y
+	var share := 0.0 if room <= 0.0 else clampf((y - _table_bar_grab - track.position.y) / room, 0.0, 1.0)
+	_table_scroll_to(roundi(share * int(bar["max_top"])))
+
+
+func _table_columns(width: float) -> Array:
+	var cols: Array = []
+	var total := 0.0
+	for line: Variant in data.get("columns", []):
+		var text := str(line)
+		var weight := 1.0
+		var colon := text.rfind(":")
+		if colon >= 0 and text.substr(colon + 1).strip_edges().is_valid_float():
+			weight = maxf(0.1, text.substr(colon + 1).to_float())
+			text = text.substr(0, colon)
+		cols.append([text.strip_edges(), weight])
+		total += weight
+	var x := 0.0
+	for c: Array in cols:
+		var w: float = width * float(c[1]) / maxf(0.1, total)
+		c[1] = x
+		c.append(w)
+		x += w
+	return cols
+
+
+## Header titles, then one flat box per cell of each row with an item; the
+## picked row (the value) in style.color.
+func _draw_table() -> void:
+	# Space between cells side by side (colGap) and between rows (rowGap), px.
+	var col_gap := maxf(0.0, float(_style_or("colGap", GuiTheme.value(pkg_theme, "tableColGap"))))
+	var row_gap := maxf(0.0, float(_style_or("rowGap", GuiTheme.value(pkg_theme, "tableRowGap"))))
+	var h := _table_row_height()
+	var items := _table_items()
+	var scrolls := items.size() > _table_rows() and _table_rows() > 0
+	var cols := _table_columns(size.x - (TABLE_BAR_SPACE if scrolls else 0.0))
+	var head_ink := _color("headerColor", "text")
+	for c: Array in cols:
+		_draw_text(Rect2(c[1], 0, c[2], h), c[0], head_ink)
+	var picked := roundi(get_value())
+	var ink := _color("textColor", "text")
+	var radius := minf(float(_style_or("radius", 4)), h / 3.0)
+	_table_top = clampi(_table_top, 0, maxi(0, items.size() - _table_rows()))
+	for r in clampi(items.size() - _table_top, 0, _table_rows()):
+		var item := _table_top + r  # 0-based in the whole list
+		var cells: PackedStringArray = items[item]
+		var box := StyleBoxFlat.new()
+		box.bg_color = _color("color", "primary") if item + 1 == picked else _color("background", "surface")
+		box.set_corner_radius_all(int(radius))
+		var y := h * (r + 1)
+		for i in cols.size():
+			var cell := Rect2(cols[i][1] + col_gap / 2.0, y + row_gap / 2.0,
+					maxf(1.0, cols[i][2] - col_gap), maxf(1.0, h - row_gap))
+			draw_style_box(box, cell)
+			if i < cells.size():
+				_draw_text(cell, cells[i].strip_edges(), ink)
+	# More items than rows: a thin bar on the right shows where the view is.
+	var bar := _table_bar()
+	if not bar.is_empty():
+		draw_rect(bar["track"], Color(1, 1, 1, 0.1))
+		var thumb: Rect2 = bar["thumb"]
+		var look := StyleBoxFlat.new()
+		look.bg_color = _color("background", "surface")
+		if _table_bar_grab >= 0.0:
+			look.bg_color = look.bg_color.lightened(0.25)  # being dragged
+		look.set_corner_radius_all(int(TABLE_BAR / 2.0))
+		draw_style_box(look, thumb)
+
+
 func _draw_button() -> void:
 	var accent := _color("color", "primary")
-	var on := _norm() > 0.5
+	# An options button is never "on": its value picks the text, not the colour.
+	var on := _norm() > 0.5 and not keeps_value()
 	var face := accent if on else _color("background", "surface")
 	var radius := int(_style("radius", "radius"))
+	if str(_style("look", "buttonLook")) == "check":
+		_draw_check(on)
+		return
 	if str(_style("look", "buttonLook")) == "3D":
 		# On and off are both raised; only the face colour tells them apart.
 		_draw_raised(face, radius)
@@ -346,6 +860,28 @@ func _draw_button() -> void:
 	box.set_corner_radius_all(radius)
 	draw_style_box(box, Rect2(Vector2.ZERO, size))
 	_draw_button_content()
+
+
+## The "check" look: no face, a tick box at the left and the text beside
+## it (한국어, 영어 …). Lit = a ticked box in the button's colour.
+func _draw_check(on: bool) -> void:
+	var side := minf(size.y * 0.6, 24.0)
+	var box := Rect2(2.0, (size.y - side) / 2.0, side, side)
+	var look := StyleBoxFlat.new()
+	look.bg_color = _color("color", "primary") if on else Color.WHITE
+	look.set_corner_radius_all(3)
+	look.border_color = _color("background", "surface")
+	look.set_border_width_all(1)
+	draw_style_box(look, box)
+	if on:
+		var tick := PackedVector2Array([
+			box.position + Vector2(side * 0.2, side * 0.5),
+			box.position + Vector2(side * 0.42, side * 0.74),
+			box.position + Vector2(side * 0.82, side * 0.26)])
+		draw_polyline(tick, Color.WHITE, maxf(2.0, side / 8.0), true)
+	var x := box.end.x + 6.0
+	_draw_text(Rect2(x, 0, maxf(1.0, size.x - x), size.y), _button_text(), _button_ink(),
+			0, HORIZONTAL_ALIGNMENT_LEFT)
 
 
 ## A raised 3D button face: a soft drop shadow, a darker lip along the
@@ -397,9 +933,31 @@ func _button_ink() -> Color:
 	return _color("textColor", "text")
 
 
+## A button's text. A button with a "group" number shows that group's name
+## from the site data (data/groups.json) when it has one, else its own text.
+## Text set while the app runs (overrides) wins over both.
+func _button_text() -> String:
+	if is_number_input() and not overrides.has("text"):
+		return str(roundi(get_value()))
+	if is_text_input() and not text_value.is_empty() and not overrides.has("text"):
+		return text_value
+	if is_cycle() and not overrides.has("text"):
+		var opts := options()
+		var index := roundi(get_value())
+		if index >= 0 and index < opts.size():
+			return expand(str(opts[index]))
+		# No option picked (value -1): the button's own text, e.g. 차임파일.
+	var group := int(data.get("group", 0))
+	if group > 0 and not overrides.has("text"):
+		var group_name := GuiSiteData.group_name(group)
+		if not group_name.is_empty():
+			return group_name
+	return expand(str(_style("text", "")))
+
+
 ## Text and icon of a button, centred in its block.
 func _draw_button_content() -> void:
-	var text := expand(str(_style("text", "")))
+	var text := _button_text()
 	var icon := str(_style("icon", "none"))
 	if icon in ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next"]:
 		# Record is red unless the widget sets its own icon colour.
