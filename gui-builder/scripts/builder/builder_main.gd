@@ -566,9 +566,26 @@ func _after_structure_change(select_id: String) -> void:
 
 func _play() -> void:
 	var window := preload("res://scripts/builder/play_window.gd").new()
+	window.zones_finished.connect(_keep_zones)
 	add_child(window)
 	window.play(pkg, _layout_index, _canvas.page_index)
 	window.popup_centered()
+
+
+## Zone data set up in Play (outputs of the zones) goes into the project and
+## is saved straight away, so the work done there is not lost. One undo step.
+func _keep_zones(zones: Dictionary) -> void:
+	if JSON.stringify(zones) == JSON.stringify(pkg.get("zones", {})):
+		return
+	if zones.is_empty():
+		pkg.erase("zones")
+	else:
+		pkg["zones"] = zones
+	_record()
+	if not _canvas.layout.is_empty():
+		_canvas.rebuild_views()
+	if not file_path.is_empty():
+		_save_to(file_path)
 
 
 func _add_page() -> void:

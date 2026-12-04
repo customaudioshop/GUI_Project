@@ -32,6 +32,9 @@ var params := {}
 
 ## part -> value in that part's own range (value.min..value.max). A widget
 ## with one value uses the part "".
+## Style keys set while the app runs, over the widget's own style (a zone
+## button painted in its output's colour). Never saved.
+var overrides := {}
 var _values := {}
 var _part := ""             ## The part being touched.
 var _dragging := false
@@ -138,6 +141,8 @@ func _event_id(part: String) -> String:
 
 ## Style [param key], or the theme value at [param theme_path].
 func _style(key: String, theme_path: String) -> Variant:
+	if overrides.has(key):
+		return overrides[key]
 	return GuiTheme.style(pkg_theme, data, key, theme_path)
 
 
@@ -409,6 +414,22 @@ func _draw_button_content() -> void:
 			_: _draw_arrow(icon_rect, icon, icon_color)
 	else:
 		_draw_text(Rect2(Vector2.ZERO, size), text, _color("textColor", "text"))
+	_draw_badge()
+
+
+## style.badge: a small text in the top-left corner, e.g. "$zone" for the
+## zone's number above its name.
+func _draw_badge() -> void:
+	var raw: Variant = _style("badge", "")
+	var badge := "" if raw == null else expand(str(raw))
+	if badge.is_empty():
+		return
+	var ink := _color("textColor", "text")
+	ink.a *= 0.7
+	var h := size.y * 0.42
+	var pad := maxf(3.0, size.y * 0.08)
+	_draw_text(Rect2(pad, pad * 0.5, size.x - pad * 2.0, h), badge, ink,
+			maxi(9, int(h * 0.85)), HORIZONTAL_ALIGNMENT_LEFT)
 
 
 ## A solid square, the same visual weight as an arrow, centred in [param rect].
@@ -751,6 +772,15 @@ func _draw_text(rect: Rect2, text: String, color: Color, font_size := 0,
 	var font := GuiFonts.of(weight)
 	if font_size <= 0:
 		font_size = int(_style("fontSize", "fontSize"))
+	if "\n" in text:
+		# Several lines ("불러오기\nDEV → PC"): stacked, the block centred.
+		var lines := text.split("\n")
+		var step := font.get_height(font_size) * 1.15
+		var top := rect.position.y + (rect.size.y - step * lines.size()) / 2.0
+		for i in lines.size():
+			_draw_text(Rect2(rect.position.x, top + step * i, rect.size.x, step), lines[i], color,
+					font_size, align, weight)
+		return
 	var y := rect.position.y + (rect.size.y + font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0
 	var pos := Vector2(rect.position.x, y)
 	var just := TextServer.JUSTIFICATION_NONE

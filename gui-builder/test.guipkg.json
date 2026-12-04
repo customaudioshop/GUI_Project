@@ -46,7 +46,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Input"
+                "text": "입력설정"
               },
               "type": "button",
               "value": {
@@ -70,7 +70,31 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Output"
+                "text": "출력설정"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 4,
+              "id": "button13",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"SPK_SETUP\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "스피커설정"
               },
               "type": "button",
               "value": {
@@ -118,7 +142,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Main"
+                "text": "방송하기"
               },
               "type": "button",
               "value": {
@@ -2923,7 +2947,7 @@
                               "ch": 1,
                               "params": {
                                 "zone": 1,
-                                "zoneName": "1층 로비"
+                                "zoneName": "1"
                               },
                               "children": [
                                 {
@@ -2935,7 +2959,7 @@
                                   "ch": 1,
                                   "mode": "toggle",
                                   "style": {
-                                    "text": "$zoneName",
+                                    "text": "ZONE $zone",
                                     "fontSize": 16
                                   },
                                   "value": {
@@ -2952,24 +2976,7 @@
                               ]
                             }
                           ],
-                          "names": [
-                            "1층 로비",
-                            "1층 사무실",
-                            "1층 회의실",
-                            "1층 화장실",
-                            "2층 로비",
-                            "2층 사무실",
-                            "2층 회의실",
-                            "2층 화장실",
-                            "3층 로비",
-                            "3층 사무실",
-                            "3층 회의실",
-                            "3층 화장실",
-                            "주차장",
-                            "옥외",
-                            "비상계단",
-                            "엘리베이터"
-                          ]
+                          "numbering": "continue"
                         }
                       ]
                     }
@@ -10237,7 +10244,7 @@
               "ch": 2,
               "col": 8,
               "cw": 4,
-              "id": "button2",
+              "id": "button14",
               "mode": "momentary",
               "on": {
                 "press": "page \"INPUT\""
@@ -10247,7 +10254,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Input"
+                "text": "입력설정"
               },
               "type": "button",
               "value": {
@@ -10261,7 +10268,7 @@
               "ch": 2,
               "col": 12,
               "cw": 4,
-              "id": "button3",
+              "id": "button15",
               "mode": "momentary",
               "on": {
                 "press": "page \"OUTPUT\""
@@ -10271,7 +10278,31 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Output"
+                "text": "출력설정"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 4,
+              "id": "button16",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"SPK_SETUP\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "스피커설정"
               },
               "type": "button",
               "value": {
@@ -10285,7 +10316,7 @@
               "ch": 2,
               "col": 32,
               "cw": 4,
-              "id": "button4",
+              "id": "button17",
               "mode": "momentary",
               "on": {
                 "press": "quit"
@@ -10309,7 +10340,7 @@
               "ch": 2,
               "col": 4,
               "cw": 4,
-              "id": "button10",
+              "id": "button18",
               "mode": "momentary",
               "on": {
                 "press": "page \"Main\""
@@ -10319,7 +10350,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Main"
+                "text": "방송하기"
               },
               "type": "button",
               "value": {
@@ -15253,7 +15284,7 @@
               "ch": 2,
               "col": 8,
               "cw": 4,
-              "id": "button2",
+              "id": "button19",
               "mode": "momentary",
               "on": {
                 "press": "page \"INPUT\""
@@ -15263,7 +15294,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Input"
+                "text": "입력설정"
               },
               "type": "button",
               "value": {
@@ -15277,7 +15308,7 @@
               "ch": 2,
               "col": 12,
               "cw": 4,
-              "id": "button3",
+              "id": "button20",
               "mode": "momentary",
               "on": {
                 "press": "page \"OUTPUT\""
@@ -15287,7 +15318,31 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Output"
+                "text": "출력설정"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 4,
+              "id": "button21",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"SPK_SETUP\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "스피커설정"
               },
               "type": "button",
               "value": {
@@ -15301,7 +15356,7 @@
               "ch": 2,
               "col": 32,
               "cw": 4,
-              "id": "button4",
+              "id": "button22",
               "mode": "momentary",
               "on": {
                 "press": "quit"
@@ -15325,7 +15380,7 @@
               "ch": 2,
               "col": 4,
               "cw": 4,
-              "id": "button10",
+              "id": "button23",
               "mode": "momentary",
               "on": {
                 "press": "page \"Main\""
@@ -15335,7 +15390,7 @@
               "style": {
                 "fontSize": 22,
                 "fontWeight": "bold",
-                "text": "Main"
+                "text": "방송하기"
               },
               "type": "button",
               "value": {
@@ -15344,6 +15399,1188 @@
                 "min": 0,
                 "step": 1
               }
+            }
+          ]
+        },
+        {
+          "id": "page3",
+          "name": "SPK_SETUP",
+          "widgets": [
+            {
+              "ch": 2,
+              "col": 8,
+              "cw": 4,
+              "id": "button24",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"INPUT\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "입력설정"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 12,
+              "cw": 4,
+              "id": "button25",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"OUTPUT\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "출력설정"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 4,
+              "id": "button26",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"SPK_SETUP\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "스피커설정",
+                "background": "#1B8A3A",
+                "textColor": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 32,
+              "cw": 4,
+              "id": "button27",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "Quit"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 4,
+              "cw": 4,
+              "id": "button28",
+              "mode": "momentary",
+              "on": {
+                "press": "page \"Main\""
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "text": "방송하기"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "id": "spk_grp",
+              "type": "scroll",
+              "col": 0,
+              "row": 2,
+              "cw": 32,
+              "ch": 2,
+              "bar": "bottom",
+              "step": 4,
+              "bankButtons": false,
+              "bank": 0,
+              "bankLabel": "number",
+              "bankNames": "",
+              "grid": {
+                "cols": 64
+              },
+              "style": {
+                "background": "#141414",
+                "color": "#6A6A6A"
+              },
+              "children": [
+                {
+                  "id": "spk_grp_rep",
+                  "type": "repeat",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 128,
+                  "ch": 1,
+                  "count": 32,
+                  "param": "grp",
+                  "start": 1,
+                  "across": 8,
+                  "down": 1,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "children": [
+                    {
+                      "id": "spk_grp_rep_1",
+                      "type": "group",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "params": {
+                        "grp": 1,
+                        "grpName": "1"
+                      },
+                      "children": [
+                        {
+                          "id": "spk_grp_rep_1_button",
+                          "type": "button",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 4,
+                          "ch": 1,
+                          "mode": "toggle",
+                          "style": {
+                            "text": "GRP $grp",
+                            "look": "3D",
+                            "fontWeight": "bold",
+                            "fontSize": 22,
+                            "background": "#D9D9D9",
+                            "color": "#2E8B3E",
+                            "textColor": "#202020",
+                            "radius": 24
+                          },
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          },
+                          "on": {},
+                          "receive": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "spk_out",
+              "type": "scroll",
+              "col": 0,
+              "row": 4,
+              "cw": 32,
+              "ch": 4,
+              "bar": "bottom",
+              "step": 4,
+              "bankButtons": false,
+              "bank": 0,
+              "bankLabel": "number",
+              "bankNames": "",
+              "grid": {
+                "cols": 128
+              },
+              "style": {
+                "background": "#141414",
+                "color": "#6A6A6A"
+              },
+              "children": [
+                {
+                  "id": "spk_ch_1",
+                  "type": "group",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 1
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_1_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_1_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#D58483",
+                        "color": "#B3201E",
+                        "textColor": "#5A0E0D",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_2",
+                  "type": "group",
+                  "col": 4,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 2
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_2_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_2_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#EAB283",
+                        "color": "#D9731F",
+                        "textColor": "#6B3608",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_3",
+                  "type": "group",
+                  "col": 8,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 3
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_3_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_3_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#E1CE89",
+                        "color": "#C9A62A",
+                        "textColor": "#5F4E0E",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_4",
+                  "type": "group",
+                  "col": 12,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 4
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_4_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_4_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#9DBE8A",
+                        "color": "#4E8A2C",
+                        "textColor": "#1F3A11",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_5",
+                  "type": "group",
+                  "col": 16,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 5
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_5_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_5_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#83A4D5",
+                        "color": "#1F5BB3",
+                        "textColor": "#0C2650",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_6",
+                  "type": "group",
+                  "col": 20,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 6
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_6_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_6_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#8A8CC4",
+                        "color": "#2B2F94",
+                        "textColor": "#121442",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_7",
+                  "type": "group",
+                  "col": 24,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 7
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_7_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_7_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#B586CE",
+                        "color": "#7A23A6",
+                        "textColor": "#360E4A",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                },
+                {
+                  "id": "spk_ch_8",
+                  "type": "group",
+                  "col": 28,
+                  "row": 0,
+                  "cw": 4,
+                  "ch": 3,
+                  "params": {
+                    "ch": 8
+                  },
+                  "children": [
+                    {
+                      "id": "spk_ch_8_label",
+                      "type": "label",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "style": {
+                        "text": "CH $ch",
+                        "fontSize": 22,
+                        "fontWeight": "bold",
+                        "textColor": "#BBBBBB"
+                      },
+                      "receive": []
+                    },
+                    {
+                      "id": "spk_ch_8_out",
+                      "type": "button",
+                      "col": 0,
+                      "row": 1,
+                      "cw": 4,
+                      "ch": 2,
+                      "mode": "toggle",
+                      "style": {
+                        "text": "OUT",
+                        "look": "3D",
+                        "fontWeight": "bold",
+                        "fontSize": 26,
+                        "background": "#DADADA",
+                        "color": "#BDBDBD",
+                        "textColor": "#6E6E6E",
+                        "radius": 8
+                      },
+                      "value": {
+                        "default": 0,
+                        "max": 1,
+                        "min": 0,
+                        "step": 1
+                      },
+                      "on": {},
+                      "receive": [],
+                      "setup": "pick:out"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "spk_zone",
+              "type": "scroll",
+              "col": 0,
+              "row": 8,
+              "cw": 32,
+              "ch": 3,
+              "bar": "bottom",
+              "step": 32,
+              "bankButtons": false,
+              "bank": 0,
+              "bankLabel": "number",
+              "bankNames": "",
+              "grid": {
+                "cols": 2048
+              },
+              "style": {
+                "background": "#141414",
+                "color": "#6A6A6A"
+              },
+              "children": [
+                {
+                  "id": "spk_dev",
+                  "type": "repeat",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 2048,
+                  "ch": 2,
+                  "count": 64,
+                  "param": "dev",
+                  "start": 1,
+                  "across": 1,
+                  "down": 1,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "children": [
+                    {
+                      "id": "spk_dev_1",
+                      "type": "group",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 32,
+                      "ch": 2,
+                      "params": {
+                        "dev": 1,
+                        "devName": "1"
+                      },
+                      "children": [
+                        {
+                          "id": "spk_dev_1_zone",
+                          "type": "repeat",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 32,
+                          "ch": 2,
+                          "count": 16,
+                          "param": "zone",
+                          "start": 1,
+                          "across": 8,
+                          "down": 2,
+                          "spaceCols": 0,
+                          "spaceRows": 0,
+                          "children": [
+                            {
+                              "id": "spk_dev_1_zone_1",
+                              "type": "group",
+                              "col": 0,
+                              "row": 0,
+                              "cw": 4,
+                              "ch": 1,
+                              "params": {
+                                "zone": 1,
+                                "zoneName": "1"
+                              },
+                              "children": [
+                                {
+                                  "id": "spk_dev_1_zone_1_button",
+                                  "type": "button",
+                                  "col": 0,
+                                  "row": 0,
+                                  "cw": 4,
+                                  "ch": 1,
+                                  "mode": "toggle",
+                                  "style": {
+                                    "text": "ZONE $zone",
+                                    "look": "3D",
+                                    "fontWeight": "bold",
+                                    "fontSize": 18,
+                                    "background": "#4A4A4A",
+                                    "color": "#2E8B3E",
+                                    "textColor": "#E0E0E0",
+                                    "radius": 4
+                                  },
+                                  "value": {
+                                    "default": 0,
+                                    "max": 1,
+                                    "min": 0,
+                                    "step": 1
+                                  },
+                                  "on": {},
+                                  "receive": [],
+                                  "setup": "zone"
+                                }
+                              ]
+                            }
+                          ],
+                          "numbering": "continue"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "barStyle": "pages"
+            },
+            {
+              "id": "spk_list",
+              "type": "scroll",
+              "col": 0,
+              "row": 11,
+              "cw": 32,
+              "ch": 9,
+              "bar": "bottom",
+              "step": 32,
+              "bankButtons": true,
+              "bank": 0,
+              "bankLabel": "number",
+              "bankNames": "",
+              "grid": {
+                "cols": 160
+              },
+              "style": {
+                "background": "#141414",
+                "color": "#6A6A6A"
+              },
+              "children": [
+                {
+                  "id": "spk_list_rep",
+                  "type": "repeat",
+                  "col": 0,
+                  "row": 0,
+                  "cw": 160,
+                  "ch": 2,
+                  "count": 40,
+                  "param": "n",
+                  "start": 1,
+                  "across": 4,
+                  "down": 2,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "children": [
+                    {
+                      "id": "spk_list_rep_1",
+                      "type": "group",
+                      "col": 0,
+                      "row": 0,
+                      "cw": 4,
+                      "ch": 1,
+                      "params": {
+                        "n": 1,
+                        "nName": "1"
+                      },
+                      "children": [
+                        {
+                          "id": "spk_list_rep_1_button",
+                          "type": "button",
+                          "col": 0,
+                          "row": 0,
+                          "cw": 4,
+                          "ch": 1,
+                          "mode": "toggle",
+                          "style": {
+                            "text": "ZONE $n",
+                            "look": "3D",
+                            "fontWeight": "bold",
+                            "fontSize": 18,
+                            "background": "#4A4A4A",
+                            "color": "#2E8B3E",
+                            "textColor": "#E0E0E0",
+                            "radius": 4
+                          },
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          },
+                          "on": {},
+                          "receive": []
+                        }
+                      ]
+                    }
+                  ],
+                  "bankCols": 32
+                }
+              ],
+              "barStyle": "pages"
+            },
+            {
+              "id": "spk_grpset",
+              "type": "button",
+              "col": 32,
+              "row": 2,
+              "cw": 4,
+              "ch": 1,
+              "mode": "toggle",
+              "style": {
+                "text": "그룹설정",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": [],
+              "setup": "mode:group"
+            },
+            {
+              "id": "spk_outset",
+              "type": "button",
+              "col": 32,
+              "row": 3,
+              "cw": 4,
+              "ch": 1,
+              "mode": "toggle",
+              "style": {
+                "text": "출력설정",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": [],
+              "setup": "mode:out"
+            },
+            {
+              "id": "spk_areaset",
+              "type": "button",
+              "col": 32,
+              "row": 4,
+              "cw": 4,
+              "ch": 1,
+              "mode": "toggle",
+              "style": {
+                "text": "지역설정",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": [],
+              "setup": "mode:area"
+            },
+            {
+              "id": "spk_areainfo",
+              "type": "button",
+              "col": 32,
+              "row": 5,
+              "cw": 4,
+              "ch": 1,
+              "mode": "toggle",
+              "style": {
+                "text": "지역정보",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": [],
+              "setup": "mode:info"
+            },
+            {
+              "id": "spk_autoarrange",
+              "type": "button",
+              "col": 32,
+              "row": 8,
+              "cw": 4,
+              "ch": 1,
+              "mode": "momentary",
+              "style": {
+                "text": "자동배열",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
+            },
+            {
+              "id": "spk_reset",
+              "type": "button",
+              "col": 32,
+              "row": 9,
+              "cw": 4,
+              "ch": 1,
+              "mode": "momentary",
+              "style": {
+                "text": "RESET",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 18,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
+            },
+            {
+              "id": "spk_setup_bg",
+              "type": "background",
+              "col": 32,
+              "row": 11,
+              "cw": 4,
+              "ch": 9,
+              "area": "cells",
+              "style": {
+                "image": "",
+                "fit": "cover",
+                "opacity": 100,
+                "background": "#2A2A2A"
+              }
+            },
+            {
+              "id": "spk_setup_title",
+              "type": "label",
+              "col": 32,
+              "row": 11,
+              "cw": 4,
+              "ch": 2,
+              "style": {
+                "text": "SETUP\nSAVE & CANCEL",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "textColor": "#CCCCCC"
+              },
+              "receive": []
+            },
+            {
+              "id": "spk_sync",
+              "type": "button",
+              "col": 32,
+              "row": 13,
+              "cw": 2,
+              "ch": 2,
+              "mode": "momentary",
+              "style": {
+                "text": "동기화",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 20,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
+            },
+            {
+              "id": "spk_cancel",
+              "type": "button",
+              "col": 34,
+              "row": 13,
+              "cw": 2,
+              "ch": 2,
+              "mode": "momentary",
+              "style": {
+                "text": "취소",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 20,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
+            },
+            {
+              "id": "spk_load",
+              "type": "button",
+              "col": 32,
+              "row": 15,
+              "cw": 4,
+              "ch": 2,
+              "mode": "momentary",
+              "style": {
+                "text": "불러오기\nDEV → PC",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 22,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
+            },
+            {
+              "id": "spk_save",
+              "type": "button",
+              "col": 32,
+              "row": 17,
+              "cw": 4,
+              "ch": 2,
+              "mode": "momentary",
+              "style": {
+                "text": "저장하기\nPC → DEV",
+                "look": "3D",
+                "fontWeight": "bold",
+                "fontSize": 22,
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "textColor": "#202020",
+                "radius": 6
+              },
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              },
+              "on": {},
+              "receive": []
             }
           ]
         }
@@ -15450,8 +16687,7 @@
                           "cw": 3,
                           "ch": 1,
                           "params": {
-                            "zone": 1,
-                            "zoneName": "1층 로비"
+                            "zone": 1
                           },
                           "children": [
                             {
@@ -15463,7 +16699,7 @@
                               "ch": 1,
                               "mode": "toggle",
                               "style": {
-                                "text": "$zoneName",
+                                "text": "ZONE $zone",
                                 "fontSize": 16
                               },
                               "value": {
@@ -15480,24 +16716,7 @@
                           ]
                         }
                       ],
-                      "names": [
-                        "1층 로비",
-                        "1층 사무실",
-                        "1층 회의실",
-                        "1층 화장실",
-                        "2층 로비",
-                        "2층 사무실",
-                        "2층 회의실",
-                        "2층 화장실",
-                        "3층 로비",
-                        "3층 사무실",
-                        "3층 회의실",
-                        "3층 화장실",
-                        "주차장",
-                        "옥외",
-                        "비상계단",
-                        "엘리베이터"
-                      ]
+                      "numbering": "continue"
                     }
                   ]
                 }
@@ -15507,5 +16726,89 @@
         }
       ]
     }
-  ]
+  ],
+  "outputs": [
+    {
+      "name": "OUT 1",
+      "color": "#B3201E"
+    },
+    {
+      "name": "OUT 2",
+      "color": "#D9731F"
+    },
+    {
+      "name": "OUT 3",
+      "color": "#C9A62A"
+    },
+    {
+      "name": "OUT 4",
+      "color": "#4E8A2C"
+    },
+    {
+      "name": "OUT 5",
+      "color": "#1F5BB3"
+    },
+    {
+      "name": "OUT 6",
+      "color": "#2B2F94"
+    },
+    {
+      "name": "OUT 7",
+      "color": "#7A23A6"
+    },
+    {
+      "name": "OUT 8",
+      "color": "#BDBDBD"
+    }
+  ],
+  "zones": {
+    "1": {
+      "out": 1
+    },
+    "2": {
+      "out": 1
+    },
+    "3": {
+      "out": 2
+    },
+    "4": {
+      "out": 2
+    },
+    "11": {
+      "out": 6
+    },
+    "12": {
+      "out": 6
+    },
+    "9": {
+      "out": 5
+    },
+    "10": {
+      "out": 5
+    },
+    "5": {
+      "out": 3
+    },
+    "6": {
+      "out": 3
+    },
+    "7": {
+      "out": 4
+    },
+    "8": {
+      "out": 4
+    },
+    "13": {
+      "out": 7
+    },
+    "14": {
+      "out": 7
+    },
+    "15": {
+      "out": 8
+    },
+    "16": {
+      "out": 8
+    }
+  }
 }

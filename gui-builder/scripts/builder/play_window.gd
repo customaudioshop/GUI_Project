@@ -9,6 +9,13 @@ extends Window
 ##
 ## Scripts run as in the Player. What they would
 ## send to a device is listed instead, since no device is connected here.
+##
+## Speaker setup (zone outputs) is the exception: it is work, not a try-out.
+## When the window closes, [signal zones_finished] hands the zone data back
+## so the Builder can keep it in the project.
+
+## The zone data ("zones") as Play leaves it, sent once when the window closes.
+signal zones_finished(zones: Dictionary)
 
 const LOG_LIMIT := 200
 
@@ -16,6 +23,7 @@ var _pkg: Dictionary
 var _layout: Dictionary
 var _values := {}           ## widget id (or "id.part") -> last value
 var _scroll := {}           ## scroll area id -> columns scrolled
+var _setup_state := {}       ## speaker setup mode and pick, kept across pages
 var _page_select := OptionButton.new()
 var _stage := Control.new() ## Holds the page, scaled to fit.
 var _page_view: GuiPageView
@@ -119,6 +127,7 @@ func _show_page(index: int) -> void:
 		_page_view.queue_free()
 	_page_view = GuiPageView.new()
 	_page_view.scroll_state = _scroll
+	_page_view.setup_state = _setup_state
 	_page_view.widget_event.connect(_on_widget_event)
 	_page_view.page_requested.connect(_go_to_page)
 	_page_view.quit_requested.connect(_on_quit_requested)
@@ -180,6 +189,8 @@ func _say(text: String) -> void:
 
 func _exit_tree() -> void:
 	_scripting.stop_all()
+	if not _pkg.is_empty():
+		zones_finished.emit(_pkg.get("zones", {}).duplicate(true))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

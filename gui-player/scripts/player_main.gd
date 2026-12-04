@@ -23,6 +23,7 @@ var layout: Dictionary
 var page_id := ""
 var _values := {}          ## widget id (or "id.part") -> last value, kept across layout switches
 var _scroll := {}          ## scroll area id -> columns scrolled, kept likewise
+var _setup_state := {}       ## speaker setup mode and pick, kept across pages
 var _page_view: GuiPageView
 var _open_dialog := FileDialog.new()
 var _scripting := GuiScripting.new()
@@ -83,6 +84,7 @@ func _open(path: String) -> bool:
 	GuiAssets.base_dir = path.get_base_dir()
 	_values.clear()
 	_scroll.clear()
+	_setup_state.clear()
 	_set_orientation_policy()
 	_use_layout(GuiPackage.pick_layout(pkg, Vector2(get_window().size)))
 	show_page(layout["pages"][0]["id"])
@@ -163,6 +165,7 @@ func show_page(id: String) -> void:
 		_page_view.queue_free()
 	_page_view = GuiPageView.new()
 	_page_view.scroll_state = _scroll
+	_page_view.setup_state = _setup_state
 	_page_view.widget_event.connect(_on_widget_event)
 	_page_view.page_requested.connect(func(id: String) -> void: show_page.call_deferred(id))
 	_page_view.quit_requested.connect(get_tree().quit)

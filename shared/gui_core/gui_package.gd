@@ -753,6 +753,11 @@ static func _ids_of(widget: Dictionary) -> Array[String]:
 ## a scroll area as wide as one bank each bank button shows the next blocks:
 ## across 2, down 2 puts devices 1-4 on the first screen, 5-8 on the next.
 ## "spaceCols", "spaceRows" leave empty cells between blocks.
+## "numbering" "continue" on a repeat inside another repeat's template
+## numbers on through the outer copies (zones 1-16, 17-32, 33-48 …) so each
+## number is used once; "restart" (the default) starts each copy at "start".
+## "bankCols" (optional) makes each bank at least that many columns wide, so a
+## bank of 4 x 2 zone buttons fills a 32-column scroll page on its own.
 ##
 ## "names" (optional) is a text per copy, read as $<param>Name ($zoneName):
 ## "1층 로비" on zone 1's button, and so on. A copy without a name reads its
@@ -816,6 +821,7 @@ static func _refresh_repeat(w: Dictionary) -> bool:
 	var across := maxi(1, int(w.get("across", count)))
 	var down := maxi(1, int(w.get("down", 1)))
 	var space := Vector2i(maxi(0, int(w.get("spaceCols", 0))), maxi(0, int(w.get("spaceRows", 0))))
+	var bank_cols := maxi(0, int(w.get("bankCols", 0)))
 	var names: Array = w.get("names", [])
 	var name_key := param + "Name"
 
@@ -833,13 +839,16 @@ static func _refresh_repeat(w: Dictionary) -> bool:
 	if not template.has("grid"):
 		_fit_to_children(template)
 
-	var source := JSON.stringify([template, count, param, start, across, down, space.x, space.y, names])
+	var source := JSON.stringify([template, count, param, start, across, down, space.x, space.y, names, bank_cols])
 	if not changed and w.get("_src") == source and kids.size() == count:
 		return false
 	w["_src"] = source
 
 	var block := cells_of_template(template)
 	var per := across * down
+	# A bank is "bankCols" wide when that is more than its blocks take, so each
+	# bank fills a scroll page and the next bank starts on the next page.
+	var stride := maxi(across * (block.x + space.x), bank_cols)
 	var out := [template]
 	var extent := block
 	for i in range(1, count):
@@ -851,22 +860,43 @@ static func _refresh_repeat(w: Dictionary) -> bool:
 				x["id"] = copy_tag + id.substr(tag.length()))
 		copy["params"][param] = start + i
 		copy["params"][name_key] = _copy_name(names, i, start + i)
+		_continue_numbers(copy, i)
 		@warning_ignore("integer_division")
 		var bank := i / per
 		var k := i % per
 		@warning_ignore("integer_division")
 		var line := k / across
-		var at := Vector2i((bank * across + k % across) * (block.x + space.x),
+		var at := Vector2i(bank * stride + (k % across) * (block.x + space.x),
 				line * (block.y + space.y))
 		copy["col"] = at.x
 		copy["row"] = at.y
 		extent = extent.max(at + block)
 		out.append(copy)
+	if bank_cols > 0:
+		@warning_ignore("integer_division")
+		extent.x = maxi(extent.x, ((count - 1) / per + 1) * stride)
 	w["children"] = out
 	w["cw"] = extent.x
 	w["ch"] = extent.y
 	w.erase("grid")  # inner cells line up with the outer ones
 	return true
+
+
+## Repeats inside outer copy [param i] whose "numbering" is "continue" go
+## on from the copies before: device 2's zones are 17-32, not 1-16 again.
+## Only the numbers ($zone) move on; ids keep the number within the copy.
+static func _continue_numbers(copy: Dictionary, i: int) -> void:
+	walk(copy["children"], func(x: Dictionary) -> void:
+		if x.get("type") != "repeat" or x.get("numbering", "restart") != "continue":
+			return
+		var p := str(x.get("_param", x.get("param", "n")))
+		var n_start := int(x.get("start", 1))
+		var shift: int = i * x["children"].size()
+		var inner_names: Array = x.get("names", [])
+		for k in x["children"].size():
+			var params: Dictionary = x["children"][k].get_or_add("params", {})
+			params[p] = n_start + shift + k
+			params[p + "Name"] = _copy_name(inner_names, shift + k, n_start + shift + k))
 
 
 ## Copy [param i]'s name: its entry in [param names], else its number.

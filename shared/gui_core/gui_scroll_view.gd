@@ -173,7 +173,7 @@ func _stop_glide() -> void:
 ## (1, 2, 3 …).
 func banks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not data.get("bankButtons", true) or _max <= 0.01:
+	if not (data.get("bankButtons", true) or _pages_bar()) or _max <= 0.01:
 		return out
 	var length := float(data.get("bank", 0))
 	if length <= 0.0:
@@ -237,9 +237,18 @@ func _current_bank(list: Array[Dictionary]) -> int:
 	return best
 
 
-## The bar's "left" and "right" arrows, the "banks" buttons (one Rect2 each)
-## and the "track". With too many banks to fit, the buttons are left out.
+## "barStyle" "pages": the bar is only "< 1 2 3 >" in the middle, small
+## arrows and the bank numbers, with no track.
+func _pages_bar() -> bool:
+	return data.get("barStyle", "track") == "pages"
+
+
+## The bar's "left" and "right" arrows, the "banks" buttons (one Rect2 each),
+## "bank_ids" (the bank each button is for) and the "track". With too many
+## banks to fit, the buttons are left out (pages bar: only the current one).
 func bar_parts() -> Dictionary:
+	if _pages_bar():
+		return _pages_parts()
 	var arrow := minf(_bar.size.y * 2.0, _bar.size.x / 6.0)
 	var gap := minf(8.0, arrow / 8.0)
 	var x := _bar.position.x + arrow + gap
@@ -260,8 +269,28 @@ func bar_parts() -> Dictionary:
 		"left": Rect2(_bar.position, Vector2(arrow, _bar.size.y)),
 		"right": Rect2(_bar.end.x - arrow, _bar.position.y, arrow, _bar.size.y),
 		"banks": buttons,
+		"bank_ids": range(buttons.size()),
 		"track": Rect2(x, _bar.position.y, maxf(1.0, end - x), _bar.size.y),
 	}
+
+
+func _pages_parts() -> Dictionary:
+	var h := _bar.size.y
+	var item := h * 1.1
+	var list := banks()
+	var ids := range(list.size())
+	if 2.0 * h + ids.size() * item > _bar.size.x * 0.9:
+		ids = [_current_bank(list)] if not list.is_empty() else []
+	var x := _bar.get_center().x - (2.0 * h + ids.size() * item) / 2.0
+	var y := _bar.position.y
+	var left := Rect2(x, y, h, h)
+	x += h
+	var buttons: Array[Rect2] = []
+	for i in ids.size():
+		buttons.append(Rect2(x, y, item, h))
+		x += item
+	return {"left": left, "right": Rect2(x, y, h, h), "banks": buttons,
+		"bank_ids": ids, "track": Rect2(x, y, 0, 0)}
 
 
 ## What a press at [param pos] (this view's coordinates) on an arrow or bank
@@ -277,7 +306,7 @@ func button_target(pos: Vector2) -> float:
 	var buttons: Array[Rect2] = parts["banks"]
 	for i in buttons.size():
 		if buttons[i].has_point(pos):
-			return banks()[i]["at"]
+			return banks()[parts["bank_ids"][i]]["at"]
 	return -1.0
 
 
@@ -295,6 +324,9 @@ func _draw() -> void:
 	if not _bar.has_area():
 		return
 	var parts := bar_parts()
+	if _pages_bar():
+		_draw_pages_bar(parts)
+		return
 	var buttons: Array[Rect2] = parts["banks"]
 	if not buttons.is_empty():
 		var list := banks()
@@ -313,6 +345,28 @@ func _draw() -> void:
 	var handle := groove.duplicate() as StyleBoxFlat
 	handle.bg_color = _color("color", "primary")
 	draw_style_box(handle, thumb)
+
+
+## "< 1 2 3 >": the bank on screen in bold text colour, the others dimmed.
+func _draw_pages_bar(parts: Dictionary) -> void:
+	var ink := _color("color", "text")
+	var dim := ink
+	dim.a = 0.45
+	var off := ink
+	off.a = 0.18
+	_draw_arrow(parts["left"], "left", ink if _offset > 0.01 else off)
+	_draw_arrow(parts["right"], "right", ink if _offset < _max - 0.01 else off)
+	var buttons: Array[Rect2] = parts["banks"]
+	if buttons.is_empty():
+		return
+	var list := banks()
+	var current := _current_bank(list)
+	var font_size := int(_bar.size.y * 0.55)
+	for i in buttons.size():
+		var bank: int = parts["bank_ids"][i]
+		var on := bank == current
+		_draw_text(buttons[i], list[bank]["name"], ink if on else dim, font_size,
+				HORIZONTAL_ALIGNMENT_CENTER, "bold" if on else "")
 
 
 ## A bank button, filled while its bank is on screen.
@@ -357,7 +411,7 @@ func _gui_input(event: InputEvent) -> void:
 		elif _bar.has_point(event.position):
 			_press_bar(event.position)
 		accept_event()
-	elif event is InputEventMouseMotion and _grab == Grab.THUMB:
+	elif event is InputEventMouseMotion and _grab == Grab.THUMB and bar_parts()["track"].has_area():
 		var track: Rect2 = bar_parts()["track"]
 		# The thumb jumps by arrow steps (a page of devices), not column by column.
 		scroll_to(step_stop(_grab_offset + (event.position.x - _grab_x) / track.size.x * (_view_cols + _max)))

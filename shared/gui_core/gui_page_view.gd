@@ -24,6 +24,9 @@ var _interactive := false
 ## shows several page views can give them all the same Dictionary so the
 ## position survives page and layout switches.
 var scroll_state := {}
+## Speaker setup mode and pick (GuiZoneSetup.state); shared like scroll_state.
+var setup_state := {}
+var zone_setup: GuiZoneSetup
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
@@ -39,6 +42,8 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	mouse_filter = Control.MOUSE_FILTER_PASS if interactive else Control.MOUSE_FILTER_IGNORE
 	_add_views(self, page.get("widgets", []), interactive, {})
 	relayout()
+	zone_setup = GuiZoneSetup.new(self, pkg, setup_state)
+	zone_setup.paint()
 
 
 ## Container children become child Controls of the container's view, so they
@@ -65,6 +70,8 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 
 
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:
+	if _interactive:
+		zone_setup.handle(widget_id, event)
 	widget_event.emit(widget_id, event, value)
 	if event != "press" or not _interactive:
 		return
@@ -97,6 +104,7 @@ func restore_values(values: Dictionary) -> void:
 		var view: GuiWidgetView = _views[id]
 		if view.data.get("type") == "button" and target_page(view.data) == page.get("id"):
 			view.set_value_silently(float(view.data.get("value", {}).get("max", 1)))
+	zone_setup.paint()
 
 
 ## The id of the page widget [param w] goes to when pressed, or "": its
@@ -205,6 +213,10 @@ func _update_params(widgets: Array, params: Dictionary) -> void:
 ## Every rectangle and grid on the page; see GuiGrid.layout_page.
 func rects() -> Dictionary:
 	return _rects
+
+
+func views() -> Array:
+	return _views.values()
 
 
 func get_view(widget_id: String) -> GuiWidgetView:

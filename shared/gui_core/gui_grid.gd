@@ -81,9 +81,9 @@ const MAX_SCROLL_COLS := 1024
 ## A scroll area's entry also has "viewport" and "bar" (page coordinates; the
 ## bar is empty without arrows), "scroll_cols" (how far it is scrolled),
 ## "max_cols" (how far it can go) and "view_cols". [param scroll] is widget
-## id -> columns scrolled; rects inside come out moved by that much. With
-## [param editing] (the Builder) a scroll area is as wide as its grid's
-## "cols"; without it (playing) it ends at its last block.
+## id -> columns scrolled; rects inside come out moved by that much. A scroll
+## area is as wide as its grid's "cols", or to its last block when that is
+## further. [param editing] is kept for callers; it no longer changes this.
 static func layout_page(theme: Dictionary, layout: Dictionary, page: Dictionary,
 		scroll := {}, editing := true) -> Dictionary:
 	var screen := Vector2(GuiPackage.screen_size(layout))
@@ -152,7 +152,7 @@ static func _inner_box(theme: Dictionary, w: Dictionary, r: Rect2, outer: Dictio
 ## it, more of them than it shows. With arrows ("bar": "top" or "bottom") one
 ## row of the block holds the bar and the rest line up with the outer rows.
 static func _scroll_box(w: Dictionary, r: Rect2, outer: Dictionary, scrolled: float,
-		editing: bool) -> Dictionary:
+		_editing: bool) -> Dictionary:
 	var g: Dictionary = w.get("grid", {})
 	var gap := float(g.get("gap", outer["gap"]))
 	var view_cols := maxi(1, int(w.get("cw", 1)))
@@ -174,9 +174,9 @@ static func _scroll_box(w: Dictionary, r: Rect2, outer: Dictionary, scrolled: fl
 	for child: Dictionary in w["children"]:
 		if not GuiWidgetTypes.is_back(child["type"]):
 			used = maxi(used, cells_of(child).end.x)
-	var cols := used
-	if editing:
-		cols = maxi(used, mini(int(g.get("cols", view_cols)), MAX_SCROLL_COLS))
+	# As wide as its grid's "cols" (Builder and Play alike, so Play scrolls as
+	# far as the Builder shows), or to its last block when that is further.
+	var cols := maxi(used, mini(int(g.get("cols", view_cols)), MAX_SCROLL_COLS))
 	var max_cols := cols - view_cols
 	scrolled = clampf(scrolled, 0.0, max_cols)
 	var px := scrolled * (cell.x + gap)
