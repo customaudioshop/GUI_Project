@@ -1,0 +1,1205 @@
+{
+  "format": "guipkg",
+  "formatVersion": 2,
+  "meta": {
+    "name": "Untitled",
+    "author": "",
+    "created": "2026-10-04T08:34:08Z"
+  },
+  "theme": {},
+  "styles": {},
+  "devices": {},
+  "layouts": [
+    {
+      "id": "layout1",
+      "name": "PC FHD",
+      "screen": {
+        "width": 1920,
+        "height": 1080,
+        "orientation": "landscape",
+        "fit": "keep",
+        "background": "#1E1E1E"
+      },
+      "grid": {
+        "cols": 24,
+        "rows": 13
+      },
+      "pages": [
+        {
+          "id": "main",
+          "name": "Main",
+          "widgets": [
+            {
+              "id": "group1",
+              "type": "group",
+              "col": 1,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder1",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader1",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button1",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder1",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "mute",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group2",
+              "type": "group",
+              "col": 2,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder2",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader2",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button2",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder2",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button3",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group3",
+              "type": "group",
+              "col": 3,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder3",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader3",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button4",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder3",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button5",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group4",
+              "type": "group",
+              "col": 4,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder4",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader4",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button6",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder4",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button7",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group5",
+              "type": "group",
+              "col": 5,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder5",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader5",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button8",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder5",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button9",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group6",
+              "type": "group",
+              "col": 6,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder6",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader6",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button10",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder6",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button11",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group7",
+              "type": "group",
+              "col": 7,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder7",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader7",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button12",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder7",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button13",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            },
+            {
+              "id": "group8",
+              "type": "group",
+              "col": 8,
+              "row": 5,
+              "params": {},
+              "children": [
+                {
+                  "id": "encoder8",
+                  "type": "encoder",
+                  "col": 0,
+                  "row": 3,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "endless": false,
+                    "angleRange": 270,
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "fader8",
+                  "type": "fader",
+                  "col": 0,
+                  "row": 4,
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 0,
+                    "default": 0
+                  },
+                  "motion": {
+                    "touchMode": "relative",
+                    "sensitivity": 1,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 3,
+                  "style": {
+                    "capImage": "images/fader_knob.png"
+                  }
+                },
+                {
+                  "id": "button14",
+                  "type": "button",
+                  "col": 0,
+                  "row": 1,
+                  "mode": "momentary",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "dual_encoder8",
+                  "type": "dual_encoder",
+                  "col": 0,
+                  "row": 2,
+                  "motion": {
+                    "drag": "vertical",
+                    "sensitivity": 1,
+                    "acceleration": true,
+                    "resetOnDoubleTap": true,
+                    "sendInterval": 20
+                  },
+                  "outer": {
+                    "label": "Freq",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "inner": {
+                    "label": "Gain",
+                    "value": {
+                      "min": 0,
+                      "max": 1,
+                      "step": 0,
+                      "default": 0
+                    },
+                    "motion": {
+                      "endless": false,
+                      "angleRange": 270
+                    },
+                    "on": {},
+                    "receive": []
+                  },
+                  "cw": 1,
+                  "ch": 1
+                },
+                {
+                  "id": "button15",
+                  "type": "button",
+                  "col": 0,
+                  "row": 0,
+                  "mode": "toggle",
+                  "style": {
+                    "text": "Button"
+                  },
+                  "value": {
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "default": 0
+                  },
+                  "on": {},
+                  "receive": [],
+                  "cw": 1,
+                  "ch": 1
+                }
+              ],
+              "cw": 1,
+              "ch": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
