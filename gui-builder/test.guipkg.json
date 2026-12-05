@@ -149,7 +149,7 @@
       "grid": {
         "cols": 38,
         "gap": 8,
-        "padding": 31,
+        "padding": 16,
         "rows": 21,
         "square": true
       },
@@ -306,7 +306,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button4",
               "mode": "momentary",
@@ -3132,6 +3132,30 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button73",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -10535,7 +10559,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button17",
               "mode": "momentary",
@@ -10593,6 +10617,30 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button74",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -15660,7 +15708,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button22",
               "mode": "momentary",
@@ -15718,6 +15766,30 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button75",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -17763,7 +17835,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_grpset",
               "mode": "toggle",
@@ -17791,7 +17863,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_outset",
               "mode": "toggle",
@@ -17819,7 +17891,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_areaset",
               "mode": "toggle",
@@ -17847,7 +17919,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_areainfo",
               "mode": "toggle",
@@ -17875,7 +17947,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_autoarrange",
               "mode": "momentary",
@@ -17903,7 +17975,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_reset",
               "mode": "momentary",
@@ -17932,7 +18004,7 @@
             {
               "area": "cells",
               "ch": 10,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_setup_bg",
               "row": 11,
@@ -17946,7 +18018,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_setup_title",
               "receive": [],
@@ -17961,7 +18033,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 2,
               "id": "spk_sync",
               "mode": "momentary",
@@ -17988,7 +18060,7 @@
             },
             {
               "ch": 2,
-              "col": 36,
+              "col": 35,
               "cw": 2,
               "id": "spk_cancel",
               "mode": "momentary",
@@ -18015,7 +18087,7 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_load",
               "mode": "momentary",
@@ -18042,7 +18114,7 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "spk_save",
               "mode": "momentary",
@@ -18213,7 +18285,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button27",
               "mode": "momentary",
@@ -18271,6 +18343,30 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button76",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -18424,7 +18520,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button47",
               "mode": "momentary",
@@ -20372,7 +20468,7 @@
             {
               "area": "cells",
               "ch": 9,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_state_bg",
               "row": 2,
@@ -20386,7 +20482,7 @@
             },
             {
               "ch": 1,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_state",
               "receive": [],
@@ -20401,7 +20497,7 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_stop",
               "mode": "toggle",
@@ -20429,7 +20525,7 @@
             {
               "area": "cells",
               "ch": 10,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_setup_bg",
               "row": 11,
@@ -20443,7 +20539,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_setup_title",
               "receive": [],
@@ -20458,7 +20554,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 2,
               "id": "tmr_sync",
               "mode": "momentary",
@@ -20485,7 +20581,7 @@
             },
             {
               "ch": 2,
-              "col": 36,
+              "col": 35,
               "cw": 2,
               "id": "tmr_cancel",
               "mode": "momentary",
@@ -20512,7 +20608,7 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_load",
               "mode": "momentary",
@@ -20539,7 +20635,7 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "tmr_save",
               "mode": "momentary",
@@ -20631,6 +20727,30 @@
               "value": {
                 "default": 0,
                 "max": 100,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button77",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
                 "min": 0,
                 "step": 1
               }
@@ -20787,7 +20907,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button55",
               "mode": "momentary",
@@ -20873,7 +20993,7 @@
               "row": 2,
               "style": {
                 "background": "#9A9A9A",
-                "color": "#9A1010",
+                "color": "#2E8B3E",
                 "fontSize": 22,
                 "fontWeight": "bold",
                 "look": "3D",
@@ -20931,7 +21051,7 @@
               "row": 2,
               "style": {
                 "background": "#9A9A9A",
-                "color": "#9A1010",
+                "color": "#1E5FB3",
                 "fontSize": 22,
                 "fontWeight": "bold",
                 "look": "3D",
@@ -20955,6 +21075,7 @@
               "id": "fire_type_lbl",
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
               "style": {
                 "fontSize": 18,
                 "fontWeight": "bold",
@@ -20973,6 +21094,8 @@
               "radio": "fire_type",
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#9A9A9A",
                 "color": "#F08070",
@@ -21002,6 +21125,8 @@
               "radio": "fire_type",
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#9A9A9A",
                 "color": "#F08070",
@@ -21028,6 +21153,7 @@
               "id": "fire_detail_lbl",
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
               "style": {
                 "fontSize": 18,
                 "fontWeight": "bold",
@@ -21041,11 +21167,17 @@
               "col": 15,
               "cw": 3,
               "id": "fire_detail0",
-              "mode": "toggle",
+              "mode": "momentary",
               "on": {},
-              "radio": "fire_detail",
+              "options": [
+                "직상발화",
+                "전체비상"
+              ],
+              "optionsPick": "step",
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#9A9A9A",
                 "color": "#F08070",
@@ -21069,12 +21201,22 @@
               "ch": 1,
               "col": 18,
               "cw": 3,
+              "hideWith": "fire_detail0",
               "id": "fire_detail1",
-              "mode": "toggle",
+              "mode": "momentary",
               "on": {},
-              "radio": "fire_detail",
+              "options": [
+                "+1 층",
+                "+2 층",
+                "+3 층",
+                "+4 층",
+                "+5 층"
+              ],
+              "optionsPick": "list",
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#9A9A9A",
                 "color": "#F08070",
@@ -21082,14 +21224,14 @@
                 "fontWeight": "bold",
                 "look": "3D",
                 "radius": 6,
-                "text": "+1 층",
+                "text": "+4 층",
                 "textColor": "#202020",
                 "textColorOn": "#C01010"
               },
               "type": "button",
               "value": {
-                "default": 0,
-                "max": 1,
+                "default": 3,
+                "max": 4,
                 "min": 0,
                 "step": 1
               }
@@ -21099,11 +21241,17 @@
               "col": 21,
               "cw": 3,
               "id": "fire_detail2",
-              "mode": "toggle",
+              "mode": "momentary",
               "on": {},
-              "radio": "fire_detail",
+              "options": [
+                "금성방재",
+                "하이맥스"
+              ],
+              "optionsPick": "step",
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1,fire_type1",
+              "store": "fire_macro",
               "style": {
                 "background": "#9A9A9A",
                 "color": "#F08070",
@@ -21132,6 +21280,8 @@
               "on": {},
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21159,6 +21309,8 @@
               "on": {},
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21186,6 +21338,8 @@
               "on": {},
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21213,6 +21367,8 @@
               "on": {},
               "receive": [],
               "row": 2,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21240,6 +21396,8 @@
               "on": {},
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21267,6 +21425,8 @@
               "on": {},
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21294,6 +21454,8 @@
               "on": {},
               "receive": [],
               "row": 3,
+              "showWith": "fire_mode1",
+              "store": "fire_macro",
               "style": {
                 "background": "#202020",
                 "color": "#2E8B3E",
@@ -21315,8 +21477,8 @@
             {
               "area": "cells",
               "ch": 4,
-              "col": 1,
-              "cw": 32,
+              "col": 0,
+              "cw": 33,
               "id": "fire_gpi_bg",
               "row": 5,
               "style": {
@@ -21329,1406 +21491,58 @@
             },
             {
               "ch": 1,
-              "col": 33,
-              "cw": 2,
+              "col": 0,
+              "cw": 1,
+              "hideWith": "fire_mode1,fire_type1",
               "id": "fire_row0_lbl",
               "receive": [],
               "row": 5,
               "style": {
-                "fontSize": 18,
+                "fontSize": 16,
                 "fontWeight": "bold",
-                "text": "GPI ",
+                "text": "GPI",
                 "textColor": "#E0E0E0"
               },
               "type": "label"
             },
             {
               "ch": 1,
-              "col": 33,
-              "cw": 2,
+              "col": 0,
+              "cw": 1,
+              "hideWith": "fire_mode1,fire_type1",
               "id": "fire_row1_lbl",
               "receive": [],
               "row": 6,
               "style": {
-                "fontSize": 18,
+                "fontSize": 16,
                 "fontWeight": "bold",
-                "text": "건물번호",
+                "text": "건물",
                 "textColor": "#E0E0E0"
               },
+              "textWhen": [
+                "fire_mode0: 입력",
+                "fire_mode2: ON"
+              ],
               "type": "label"
             },
             {
               "ch": 1,
-              "col": 33,
-              "cw": 2,
+              "col": 0,
+              "cw": 1,
+              "hideWith": "fire_mode1,fire_type1",
               "id": "fire_row2_lbl",
               "receive": [],
               "row": 7,
               "style": {
-                "fontSize": 18,
+                "fontSize": 16,
                 "fontWeight": "bold",
-                "text": "층번호",
+                "text": "층",
                 "textColor": "#E0E0E0"
               },
-              "type": "label"
-            },
-            {
-              "ch": 1,
-              "col": 1,
-              "cw": 2,
-              "id": "fire_gpi1",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 1,
-              "cw": 2,
-              "id": "fire_bld1",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 1,
-              "cw": 2,
-              "id": "fire_flr1",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 3,
-              "cw": 2,
-              "id": "fire_gpi2",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "2",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 3,
-              "cw": 2,
-              "id": "fire_bld2",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 3,
-              "cw": 2,
-              "id": "fire_flr2",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "2",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 2,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 5,
-              "cw": 2,
-              "id": "fire_gpi3",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "3",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 5,
-              "cw": 2,
-              "id": "fire_bld3",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 5,
-              "cw": 2,
-              "id": "fire_flr3",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "3",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 3,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 7,
-              "cw": 2,
-              "id": "fire_gpi4",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "4",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 7,
-              "cw": 2,
-              "id": "fire_bld4",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 7,
-              "cw": 2,
-              "id": "fire_flr4",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "4",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 4,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 9,
-              "cw": 2,
-              "id": "fire_gpi5",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "5",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 9,
-              "cw": 2,
-              "id": "fire_bld5",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 9,
-              "cw": 2,
-              "id": "fire_flr5",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "5",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 5,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 11,
-              "cw": 2,
-              "id": "fire_gpi6",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "6",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 11,
-              "cw": 2,
-              "id": "fire_bld6",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 11,
-              "cw": 2,
-              "id": "fire_flr6",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "6",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 6,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 13,
-              "cw": 2,
-              "id": "fire_gpi7",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "7",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 13,
-              "cw": 2,
-              "id": "fire_bld7",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 13,
-              "cw": 2,
-              "id": "fire_flr7",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "7",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 7,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 15,
-              "cw": 2,
-              "id": "fire_gpi8",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "8",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 15,
-              "cw": 2,
-              "id": "fire_bld8",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 15,
-              "cw": 2,
-              "id": "fire_flr8",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "8",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 8,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 17,
-              "cw": 2,
-              "id": "fire_gpi9",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "9",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 17,
-              "cw": 2,
-              "id": "fire_bld9",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 17,
-              "cw": 2,
-              "id": "fire_flr9",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "9",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 9,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 19,
-              "cw": 2,
-              "id": "fire_gpi10",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "10",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 19,
-              "cw": 2,
-              "id": "fire_bld10",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 19,
-              "cw": 2,
-              "id": "fire_flr10",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "10",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 10,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 21,
-              "cw": 2,
-              "id": "fire_gpi11",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "11",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 21,
-              "cw": 2,
-              "id": "fire_bld11",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 21,
-              "cw": 2,
-              "id": "fire_flr11",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "11",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 11,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 23,
-              "cw": 2,
-              "id": "fire_gpi12",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "12",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 23,
-              "cw": 2,
-              "id": "fire_bld12",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 23,
-              "cw": 2,
-              "id": "fire_flr12",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "12",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 12,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 25,
-              "cw": 2,
-              "id": "fire_gpi13",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "13",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 25,
-              "cw": 2,
-              "id": "fire_bld13",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 25,
-              "cw": 2,
-              "id": "fire_flr13",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "13",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 13,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 27,
-              "cw": 2,
-              "id": "fire_gpi14",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "14",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 27,
-              "cw": 2,
-              "id": "fire_bld14",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 27,
-              "cw": 2,
-              "id": "fire_flr14",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "14",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 14,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 29,
-              "cw": 2,
-              "id": "fire_gpi15",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "15",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 29,
-              "cw": 2,
-              "id": "fire_bld15",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 29,
-              "cw": 2,
-              "id": "fire_flr15",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "15",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 15,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 31,
-              "cw": 2,
-              "id": "fire_gpi16",
-              "mode": "toggle",
-              "on": {},
-              "receive": [],
-              "row": 5,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#A01010",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "16",
-                "textColor": "#202020",
-                "textColorOn": "#FFFFFF"
-              },
-              "type": "button",
-              "value": {
-                "default": 0,
-                "max": 1,
-                "min": 0,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 31,
-              "cw": 2,
-              "id": "fire_bld16",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 6,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "1",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 1,
-                "max": 99,
-                "min": 1,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 31,
-              "cw": 2,
-              "id": "fire_flr16",
-              "input": "number",
-              "mode": "momentary",
-              "on": {},
-              "receive": [],
-              "row": 7,
-              "style": {
-                "background": "#C4C4C4",
-                "color": "#2E8B3E",
-                "fontSize": 16,
-                "fontWeight": "bold",
-                "look": "3D",
-                "radius": 20,
-                "text": "16",
-                "textColor": "#202020"
-              },
-              "type": "button",
-              "value": {
-                "default": 16,
-                "max": 99,
-                "min": -9,
-                "step": 1
-              }
-            },
-            {
-              "ch": 1,
-              "col": 16,
-              "cw": 4,
-              "id": "fire_state",
-              "receive": [],
-              "row": 8,
-              "style": {
-                "fontSize": 22,
-                "fontWeight": "bold",
-                "text": "A   1",
-                "textColor": "#FFFFFF"
-              },
+              "textWhen": [
+                "fire_mode0: 그룹",
+                "fire_mode2: Off"
+              ],
               "type": "label"
             },
             {
@@ -22738,6 +21552,7 @@
               "cw": 5,
               "id": "fire_panel0",
               "row": 9,
+              "showWith": "fire_mode2",
               "style": {
                 "background": "#2A2A2A",
                 "fit": "cover",
@@ -22753,6 +21568,7 @@
               "cw": 8,
               "id": "fire_panel1",
               "row": 9,
+              "showWith": "fire_mode2",
               "style": {
                 "background": "#2A2A2A",
                 "fit": "cover",
@@ -22768,6 +21584,7 @@
               "cw": 19,
               "id": "fire_panel2",
               "row": 9,
+              "showWith": "fire_mode2",
               "style": {
                 "background": "#2A2A2A",
                 "fit": "cover",
@@ -22783,6 +21600,7 @@
               "cw": 19,
               "id": "fire_panel3",
               "row": 19,
+              "showWith": "fire_mode2",
               "style": {
                 "background": "#232323",
                 "fit": "cover",
@@ -22794,7 +21612,7 @@
             {
               "area": "cells",
               "ch": 10,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "fire_setup_bg",
               "row": 11,
@@ -22808,7 +21626,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "fire_setup_title",
               "receive": [],
@@ -22823,7 +21641,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 2,
               "id": "fire_sync",
               "mode": "momentary",
@@ -22850,7 +21668,7 @@
             },
             {
               "ch": 2,
-              "col": 36,
+              "col": 35,
               "cw": 2,
               "id": "fire_cancel",
               "mode": "momentary",
@@ -22877,13 +21695,15 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "fire_load",
               "mode": "momentary",
               "on": {},
               "receive": [],
               "row": 15,
+              "store": "fire_macro",
+              "storeAction": "load",
               "style": {
                 "background": "#C4C4C4",
                 "color": "#2E8B3E",
@@ -22904,13 +21724,16 @@
             },
             {
               "ch": 3,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "fire_save",
               "mode": "momentary",
               "on": {},
               "receive": [],
               "row": 18,
+              "store": "fire_macro",
+              "storeAction": "save",
+              "storeAuto": true,
               "style": {
                 "background": "#C4C4C4",
                 "color": "#2E8B3E",
@@ -22920,6 +21743,987 @@
                 "radius": 6,
                 "text": "저장하기\nPC → DEV",
                 "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 12,
+              "col": 1,
+              "columns": [
+                "MACRO FUNC:1"
+              ],
+              "cw": 5,
+              "id": "fire_m_funcs",
+              "macro": "funcs",
+              "maxItems": 100,
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "fire_mode2",
+              "source": "macro_funcs",
+              "style": {
+                "background": "#3A3A3A",
+                "cellAlign": "left",
+                "colGap": 0,
+                "color": "#2E5BD8",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "headerColor": "#E0E0E0",
+                "radius": 4,
+                "rowGap": 3,
+                "textColor": "#E0E0E0"
+              },
+              "type": "table",
+              "value": {
+                "default": 0,
+                "max": 100,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_title_lbl",
+              "receive": [],
+              "row": 10,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "TITLE",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "id": "fire_m_title",
+              "input": "text",
+              "macro": "title",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 10,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "Macro",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_func_lbl",
+              "receive": [],
+              "row": 11,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "FUNCTION",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "displayOnly": true,
+              "id": "fire_m_func",
+              "macro": "func",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 11,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#9A9A9A",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "FUNCTION",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_slot_lbl",
+              "macro": "slot_cap",
+              "receive": [],
+              "row": 12,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "SLOT NO",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "id": "fire_m_slot",
+              "input": "number",
+              "macro": "slot",
+              "mode": "momentary",
+              "on": {},
+              "optionsPick": "list",
+              "receive": [],
+              "row": 12,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "SLOT",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_port_lbl",
+              "macro": "port_cap",
+              "receive": [],
+              "row": 13,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "PORT NO",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "id": "fire_m_port",
+              "input": "number",
+              "macro": "port",
+              "mode": "momentary",
+              "on": {},
+              "optionsPick": "list",
+              "receive": [],
+              "row": 13,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "PORT",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_set_lbl",
+              "macro": "set_cap",
+              "receive": [],
+              "row": 14,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "SET",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "id": "fire_m_set",
+              "input": "number",
+              "macro": "set",
+              "mode": "momentary",
+              "on": {},
+              "optionsPick": "list",
+              "receive": [],
+              "row": 14,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "SET",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 2,
+              "id": "fire_m_velocity_lbl",
+              "macro": "velocity_cap",
+              "receive": [],
+              "row": 15,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "VELOCITY",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 4,
+              "id": "fire_m_velocity",
+              "input": "number",
+              "macro": "velocity",
+              "mode": "momentary",
+              "on": {},
+              "optionsPick": "list",
+              "receive": [],
+              "row": 15,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 6,
+                "text": "VEL",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 3,
+              "id": "fire_m_add",
+              "macro": "add",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 18,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "추가하기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 10,
+              "cw": 3,
+              "id": "fire_m_insert",
+              "macro": "insert",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 18,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "끼워넣기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 7,
+              "cw": 3,
+              "id": "fire_m_edit",
+              "macro": "edit",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 19,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "수정하기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 10,
+              "cw": 3,
+              "id": "fire_m_delete",
+              "macro": "delete",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 19,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "삭제하기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 9,
+              "col": 14,
+              "columns": [
+                "순번:1",
+                "ACTION:10"
+              ],
+              "cw": 19,
+              "id": "fire_m_list",
+              "macro": "list",
+              "maxItems": 20,
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "fire_mode2",
+              "source": "macro_events",
+              "style": {
+                "background": "#9A9A9A",
+                "barColor": "#E0E0E08C",
+                "colGap": 5,
+                "color": "#E8E8E8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "headerColor": "#CCCCCC",
+                "radius": 5,
+                "rowGap": 5,
+                "textColor": "#202020"
+              },
+              "type": "table",
+              "value": {
+                "default": 0,
+                "max": 20,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 14,
+              "cw": 3,
+              "id": "fire_m_pick_lbl",
+              "receive": [],
+              "row": 18,
+              "showWith": "fire_mode2",
+              "style": {
+                "align": "left",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "MACRO NO",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "bank": 10,
+              "bankButtons": true,
+              "bankLabel": "number",
+              "bankNames": "1,2,3,4,5",
+              "bar": "bottom",
+              "barStyle": "pages",
+              "ch": 2,
+              "children": [
+                {
+                  "across": 5,
+                  "bankCols": 10,
+                  "ch": 1,
+                  "children": [
+                    {
+                      "ch": 1,
+                      "children": [
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "fire_m_pick_1_btn",
+                          "macro": "pick",
+                          "mode": "toggle",
+                          "on": {},
+                          "radio": "macro_no",
+                          "receive": [],
+                          "row": 0,
+                          "style": {
+                            "background": "#9A9A9A",
+                            "color": "#2E5BD8",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "$m",
+                            "textColor": "#202020",
+                            "textColorOn": "#FFFFFF"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "fire_m_pick_1",
+                      "params": {
+                        "m": 1,
+                        "mName": "1"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 0,
+                  "count": 20,
+                  "cw": 40,
+                  "down": 1,
+                  "id": "fire_m_pick",
+                  "param": "m",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                }
+              ],
+              "col": 18,
+              "cw": 10,
+              "grid": {
+                "cols": 10
+              },
+              "id": "fire_m_picks",
+              "row": 18,
+              "showWith": "fire_mode2",
+              "step": 10,
+              "style": {
+                "background": "#00000000",
+                "color": "#6A6A6A"
+              },
+              "type": "scroll"
+            },
+            {
+              "ch": 1,
+              "col": 16,
+              "cw": 4,
+              "id": "fire_m_clear",
+              "macro": "clear",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 20,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "전체삭제",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 21,
+              "cw": 4,
+              "id": "fire_m_load",
+              "macro": "load",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 20,
+              "showWith": "fire_mode2",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "불러오기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 26,
+              "cw": 4,
+              "id": "fire_m_save",
+              "macro": "save",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 20,
+              "showWith": "fire_mode2",
+              "storeAuto": true,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E5BD8",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "저장하기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "bank": 32,
+              "bankButtons": true,
+              "bankLabel": "number",
+              "bankNames": "A,1,2,3,4",
+              "bar": "bottom",
+              "barStyle": "pages",
+              "ch": 4,
+              "children": [
+                {
+                  "across": 16,
+                  "bankCols": 32,
+                  "ch": 3,
+                  "children": [
+                    {
+                      "ch": 3,
+                      "children": [
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "colorFrom": "fire_mode",
+                          "cw": 2,
+                          "id": "fire_gpia_1_gpi",
+                          "mode": "toggle",
+                          "on": {},
+                          "receive": [],
+                          "row": 0,
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#A01010",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "$gpiName",
+                            "textColor": "#202020",
+                            "textColorOn": "#FFFFFF"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        },
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "fire_gpia_1_bld",
+                          "input": "number",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "row": 1,
+                          "showEngaged": "@gpi",
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#2E8B3E",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "1",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 1,
+                            "max": 99,
+                            "min": 1,
+                            "step": 1
+                          }
+                        },
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "fire_gpia_1_flr",
+                          "input": "number",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "row": 2,
+                          "showEngaged": "@gpi",
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#2E8B3E",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "1",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 1,
+                            "max": 99,
+                            "min": -9,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "fire_gpia_1",
+                      "params": {
+                        "gpi": 1,
+                        "gpiName": "A"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 0,
+                  "count": 4,
+                  "cw": 32,
+                  "down": 1,
+                  "id": "fire_gpia",
+                  "names": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O",
+                    "P"
+                  ],
+                  "param": "gpi",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                },
+                {
+                  "across": 16,
+                  "bankCols": 32,
+                  "ch": 3,
+                  "children": [
+                    {
+                      "ch": 3,
+                      "children": [
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "colorFrom": "fire_mode",
+                          "cw": 2,
+                          "id": "fire_gpis_1_gpi",
+                          "mode": "toggle",
+                          "on": {},
+                          "receive": [],
+                          "row": 0,
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#A01010",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "$gpiName",
+                            "textColor": "#202020",
+                            "textColorOn": "#FFFFFF"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        },
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "fire_gpis_1_bld",
+                          "input": "number",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "row": 1,
+                          "showEngaged": "@gpi",
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#2E8B3E",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "1",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 1,
+                            "max": 99,
+                            "min": 1,
+                            "step": 1
+                          }
+                        },
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "fire_gpis_1_flr",
+                          "input": "number",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "row": 2,
+                          "showEngaged": "@gpi",
+                          "store": "fire_macro",
+                          "style": {
+                            "background": "#C4C4C4",
+                            "color": "#2E8B3E",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 20,
+                            "text": "1",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 1,
+                            "max": 99,
+                            "min": -9,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "fire_gpis_1",
+                      "params": {
+                        "gpi": 1,
+                        "gpiName": "1"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 32,
+                  "count": 16,
+                  "countInBanks": true,
+                  "cw": 32,
+                  "down": 1,
+                  "id": "fire_gpis",
+                  "param": "gpi",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                }
+              ],
+              "col": 1,
+              "cw": 32,
+              "grid": {
+                "cols": 32
+              },
+              "hideWith": "fire_mode1,fire_type1",
+              "id": "fire_gpi_area",
+              "row": 5,
+              "step": 32,
+              "style": {
+                "background": "#1A1A1A",
+                "color": "#6A6A6A"
+              },
+              "type": "scroll"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button78",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
               },
               "type": "button",
               "value": {
@@ -23081,7 +22885,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button63",
               "mode": "momentary",
@@ -23139,6 +22943,1385 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button80",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "area": "cells",
+              "ch": 7,
+              "col": 1,
+              "cw": 10,
+              "id": "rm_grp_bg",
+              "row": 3,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "area": "cells",
+              "ch": 7,
+              "col": 12,
+              "cw": 10,
+              "id": "rm_zone_bg",
+              "row": 3,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "area": "cells",
+              "ch": 7,
+              "col": 23,
+              "cw": 10,
+              "id": "rm_func_bg",
+              "row": 3,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 1,
+              "col": 1,
+              "cw": 10,
+              "id": "rm_grp_title",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "GROUP",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 12,
+              "cw": 10,
+              "id": "rm_zone_title",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "ZONE",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 23,
+              "cw": 10,
+              "id": "rm_func_title",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "FUNCTION",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "bank": 8,
+              "bankButtons": true,
+              "bankLabel": "number",
+              "bankNames": "1,2,3,4",
+              "bar": "bottom",
+              "barStyle": "pages",
+              "ch": 5,
+              "children": [
+                {
+                  "across": 4,
+                  "bankCols": 8,
+                  "ch": 4,
+                  "children": [
+                    {
+                      "ch": 2,
+                      "children": [
+                        {
+                          "ch": 2,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "rm_grp_1_btn",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "remote": "item",
+                          "remoteItem": "group:$grp",
+                          "row": 0,
+                          "style": {
+                            "background": "#E8E8E8",
+                            "color": "#E8E8E8",
+                            "fontSize": 16,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 8,
+                            "text": "GRP $grp",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "rm_grp_1",
+                      "params": {
+                        "grp": 1,
+                        "grpName": "1"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 0,
+                  "count": 32,
+                  "cw": 32,
+                  "down": 2,
+                  "id": "rm_grp",
+                  "param": "grp",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                }
+              ],
+              "col": 2,
+              "cw": 8,
+              "grid": {
+                "cols": 32
+              },
+              "id": "rm_grp_area",
+              "row": 4,
+              "step": 8,
+              "style": {
+                "background": "#00000000",
+                "color": "#6A6A6A"
+              },
+              "type": "scroll"
+            },
+            {
+              "bank": 8,
+              "bankButtons": true,
+              "bankLabel": "number",
+              "bankNames": "1,2,3,4",
+              "bar": "bottom",
+              "barStyle": "pages",
+              "ch": 5,
+              "children": [
+                {
+                  "across": 4,
+                  "bankCols": 8,
+                  "ch": 4,
+                  "children": [
+                    {
+                      "ch": 1,
+                      "children": [
+                        {
+                          "ch": 1,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "rm_zone_1_btn",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "remote": "item",
+                          "remoteItem": "zone:$zone",
+                          "row": 0,
+                          "style": {
+                            "background": "#5CC8F0",
+                            "color": "#5CC8F0",
+                            "fontSize": 14,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 8,
+                            "text": "ZONE $zone",
+                            "textColor": "#0E2A3A"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "rm_zone_1",
+                      "params": {
+                        "zone": 1,
+                        "zoneName": "1"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 0,
+                  "count": 64,
+                  "cw": 32,
+                  "down": 4,
+                  "id": "rm_zone",
+                  "param": "zone",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                }
+              ],
+              "col": 13,
+              "cw": 8,
+              "grid": {
+                "cols": 32
+              },
+              "id": "rm_zone_area",
+              "row": 4,
+              "step": 8,
+              "style": {
+                "background": "#00000000",
+                "color": "#6A6A6A"
+              },
+              "type": "scroll"
+            },
+            {
+              "bank": 8,
+              "bankButtons": true,
+              "bankLabel": "number",
+              "bankNames": "1,2,3,4",
+              "bar": "bottom",
+              "barStyle": "pages",
+              "ch": 5,
+              "children": [
+                {
+                  "ch": 2,
+                  "col": 0,
+                  "cw": 2,
+                  "id": "rm_func1",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:1",
+                  "row": 0,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "connect",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 2,
+                  "cw": 2,
+                  "id": "rm_func2",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:2",
+                  "row": 0,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "vol_up",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 4,
+                  "cw": 2,
+                  "id": "rm_func3",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:3",
+                  "row": 0,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "vol_down",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 6,
+                  "cw": 2,
+                  "id": "rm_func4",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:4",
+                  "row": 0,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "mp3",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 0,
+                  "cw": 2,
+                  "id": "rm_func5",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:5",
+                  "row": 2,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "input",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 2,
+                  "cw": 2,
+                  "id": "rm_func6",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:6",
+                  "row": 2,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "file_prev",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 4,
+                  "cw": 2,
+                  "id": "rm_func7",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:7",
+                  "row": 2,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "file_next",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "ch": 2,
+                  "col": 6,
+                  "cw": 2,
+                  "id": "rm_func8",
+                  "mode": "momentary",
+                  "on": {},
+                  "receive": [],
+                  "remote": "item",
+                  "remoteItem": "func:8",
+                  "row": 2,
+                  "style": {
+                    "background": "#FFC8EC",
+                    "color": "#FFC8EC",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "icon": "vu",
+                    "iconColor": "#3A1030",
+                    "look": "3D",
+                    "radius": 8,
+                    "text": "",
+                    "textColor": "#3A1030"
+                  },
+                  "type": "button",
+                  "value": {
+                    "default": 0,
+                    "max": 1,
+                    "min": 0,
+                    "step": 1
+                  }
+                },
+                {
+                  "across": 4,
+                  "bankCols": 8,
+                  "ch": 4,
+                  "children": [
+                    {
+                      "ch": 2,
+                      "children": [
+                        {
+                          "ch": 2,
+                          "col": 0,
+                          "cw": 2,
+                          "id": "rm_mac_1_btn",
+                          "mode": "momentary",
+                          "on": {},
+                          "receive": [],
+                          "remote": "item",
+                          "remoteItem": "macro:$m",
+                          "row": 0,
+                          "style": {
+                            "background": "#9A9A9A",
+                            "color": "#9A9A9A",
+                            "fontSize": 14,
+                            "fontWeight": "bold",
+                            "look": "3D",
+                            "radius": 8,
+                            "text": "Macro $m",
+                            "textColor": "#202020"
+                          },
+                          "type": "button",
+                          "value": {
+                            "default": 0,
+                            "max": 1,
+                            "min": 0,
+                            "step": 1
+                          }
+                        }
+                      ],
+                      "col": 0,
+                      "cw": 2,
+                      "id": "rm_mac_1",
+                      "params": {
+                        "m": 1,
+                        "mName": "1"
+                      },
+                      "row": 0,
+                      "type": "group"
+                    }
+                  ],
+                  "col": 8,
+                  "count": 20,
+                  "cw": 24,
+                  "down": 2,
+                  "id": "rm_mac",
+                  "param": "m",
+                  "row": 0,
+                  "spaceCols": 0,
+                  "spaceRows": 0,
+                  "start": 1,
+                  "type": "repeat"
+                }
+              ],
+              "col": 24,
+              "cw": 8,
+              "grid": {
+                "cols": 32
+              },
+              "id": "rm_func_area",
+              "row": 4,
+              "step": 8,
+              "style": {
+                "background": "#00000000",
+                "color": "#6A6A6A"
+              },
+              "type": "scroll"
+            },
+            {
+              "area": "cells",
+              "ch": 10,
+              "col": 1,
+              "cw": 32,
+              "id": "rm_remote_bg",
+              "row": 11,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 2,
+              "col": 12,
+              "cw": 2,
+              "id": "rm_slot1",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 12,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 14,
+              "cw": 2,
+              "id": "rm_slot2",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 12,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 2,
+              "id": "rm_slot3",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 12,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 18,
+              "cw": 2,
+              "id": "rm_slot4",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 12,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 20,
+              "cw": 2,
+              "id": "rm_slot5",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 12,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 12,
+              "cw": 2,
+              "id": "rm_slot6",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 14,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 14,
+              "cw": 2,
+              "id": "rm_slot7",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 14,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 2,
+              "id": "rm_slot8",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 14,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 18,
+              "cw": 2,
+              "id": "rm_slot9",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 14,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 20,
+              "cw": 2,
+              "id": "rm_slot10",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 14,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 12,
+              "cw": 2,
+              "id": "rm_slot11",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 16,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 14,
+              "cw": 2,
+              "id": "rm_slot12",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 16,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 16,
+              "cw": 2,
+              "id": "rm_slot13",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 16,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 18,
+              "cw": 2,
+              "id": "rm_slot14",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 16,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 20,
+              "cw": 2,
+              "id": "rm_slot15",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "slot",
+              "row": 16,
+              "style": {
+                "background": "#242424",
+                "color": "#8A8A8A",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 6,
+              "cw": 3,
+              "id": "rm_id_lbl",
+              "receive": [],
+              "row": 14,
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "REMOTE ID",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 1,
+              "id": "rm_id_up",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "id_next",
+              "row": 13,
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "icon": "up",
+                "iconColor": "#DDDDDD",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#DDDDDD"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 1,
+              "id": "rm_id_name",
+              "receive": [],
+              "remote": "id_name",
+              "row": 14,
+              "style": {
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "A",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 9,
+              "cw": 1,
+              "id": "rm_id_down",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "id_prev",
+              "row": 15,
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "icon": "down",
+                "iconColor": "#DDDDDD",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#DDDDDD"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 14,
+              "cw": 3,
+              "id": "rm_page_lbl",
+              "receive": [],
+              "row": 19,
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "REMOTE PAGE",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 1,
+              "id": "rm_page_prev",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "page_prev",
+              "row": 19,
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "icon": "left",
+                "iconColor": "#DDDDDD",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#DDDDDD"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 18,
+              "cw": 1,
+              "id": "rm_page_name",
+              "receive": [],
+              "remote": "page_name",
+              "row": 19,
+              "style": {
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "1",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 19,
+              "cw": 1,
+              "id": "rm_page_next",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "page_next",
+              "row": 19,
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "icon": "right",
+                "iconColor": "#DDDDDD",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#DDDDDD"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 24,
+              "cw": 3,
+              "id": "rm_sleep_lbl",
+              "receive": [],
+              "row": 13,
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "text": "Sleep Time",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 24,
+              "cw": 3,
+              "id": "rm_sleep",
+              "mode": "momentary",
+              "on": {},
+              "options": [
+                "없음",
+                "1분",
+                "2분",
+                "3분",
+                "5분",
+                "10분",
+                "15분",
+                "20분",
+                "25분",
+                "30분",
+                "45분",
+                "60분"
+              ],
+              "optionsPick": "list",
+              "receive": [],
+              "remote": "sleep",
+              "row": 14,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "없음",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "area": "cells",
+              "ch": 10,
+              "col": 33,
+              "cw": 4,
+              "id": "rm_setup_bg",
+              "row": 11,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 2,
+              "col": 33,
+              "cw": 4,
+              "id": "rm_setup_title",
+              "receive": [],
+              "row": 11,
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "REMOTE\nSAVE & LOAD",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 3,
+              "col": 33,
+              "cw": 4,
+              "id": "rm_load",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "load",
+              "row": 15,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "불러오기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 3,
+              "col": 33,
+              "cw": 4,
+              "id": "rm_save",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "remote": "save",
+              "row": 18,
+              "storeAuto": true,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "저장하기",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -23292,7 +24475,7 @@
             },
             {
               "ch": 2,
-              "col": 34,
+              "col": 33,
               "cw": 4,
               "id": "button71",
               "mode": "momentary",
@@ -23350,6 +24533,30 @@
                 "image": "images/logo.png"
               },
               "type": "image"
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "id": "button79",
+              "mode": "momentary",
+              "on": {
+                "press": "quit"
+              },
+              "receive": [],
+              "row": 0,
+              "style": {
+                "background": "#ff2e2e",
+                "color": "#d53a3a",
+                "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         }

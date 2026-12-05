@@ -7,6 +7,9 @@ extends RefCounted
 ##        One mode is on at a time; pressing the lit one turns it off.
 ##   "pick:out"  an output colour button. Its number is the group param $ch.
 ##        Works in mode "out"; one is picked at a time.
+##        In 출력설정 a right click on it opens a text field over it for
+##        the output's name (GuiSiteData outputs.json, saved at once); a
+##        named output's buttons show the name instead of their own text.
 ##   "zone"      a zone button. Its number is the group param $zone. In mode
 ##        "out" a press gives the zone the picked output; on a zone that
 ##        already has that output it clears it. In mode "group" a press puts
@@ -17,6 +20,10 @@ extends RefCounted
 ##        zones not in it are shown dimmed. On a page with no "mode:"
 ##        buttons (the main page) a group button is a plain toggle: turned on
 ##        it selects the zones in its group, turned off it deselects them.
+##
+##        On a setup page a right click on a zone button (any mode, also a
+##        zone on the map) opens a text field over it for the zone's name
+##        (GuiSiteData zones.json); a named zone shows the name on every page.
 ##
 ##        In 그룹설정 a right click on a group button opens a text field over
 ##        it for the group's name (GuiSiteData, saved in the data folder at
@@ -105,6 +112,12 @@ func paint() -> void:
 		elif role == "pick:out":
 			var on := mode == "out" and int(state.get("out", 0)) == _number(view, "ch")
 			view.set_value_silently(1.0 if on else 0.0)
+			# A named output shows its name (outputs.json) instead of its own text.
+			var out_name := GuiSiteData.output_name(_number(view, "ch"))
+			if out_name.is_empty():
+				view.overrides.erase("text")
+			else:
+				view.overrides["text"] = out_name
 		elif role == "pick:group":
 			if _editing:
 				var on := mode == "group" and int(state.get("group", 0)) == _group_of(view)
@@ -118,6 +131,10 @@ func paint() -> void:
 			var out := int(zone(_pkg, _number(view, "zone")).get("out", 0))
 			var colors: Dictionary = picks.get(out, output(_pkg, out))
 			view.overrides.clear()
+			# A named zone shows its name (zones.json) instead of its own text.
+			var zone_name := GuiSiteData.zone_name(_number(view, "zone"))
+			if not zone_name.is_empty():
+				view.overrides["text"] = zone_name
 			if colors.has("color"):
 				view.overrides["background"] = colors["color"]
 			if colors.has("color"):
@@ -262,8 +279,16 @@ func handle(widget_id: String, event: String) -> bool:
 ## elsewhere saves it (GuiSiteData), Esc leaves it as it was.
 func handle_secondary(widget_id: String) -> void:
 	var view := _view.get_view(widget_id)
-	if view == null or role_of(view) != "pick:group" or not _editing \
-			or str(state.get("mode", "")) != "group":
+	if view == null or not _editing:
+		return
+	if role_of(view) == "zone":
+		_rename_zone(view)
+		return
+	if role_of(view) == "pick:out":
+		if str(state.get("mode", "")) == "out":
+			_rename_output(view)
+		return
+	if role_of(view) != "pick:group" or str(state.get("mode", "")) != "group":
 		return
 	var group := _group_of(view)
 	if group <= 0:
@@ -272,6 +297,30 @@ func handle_secondary(widget_id: String) -> void:
 		var err := GuiSiteData.set_group_name(group, text)
 		if err != OK:
 			push_warning("Group name not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
+		paint())
+
+
+## Opens a text field over zone button [param view] for the zone's name.
+func _rename_zone(view: GuiWidgetView) -> void:
+	var number := _number(view, "zone")
+	if number <= 0:
+		return
+	view.open_inline_edit(GuiSiteData.zone_name(number), "ZONE %d" % number, func(text: String) -> void:
+		var err := GuiSiteData.set_zone_name(number, text)
+		if err != OK:
+			push_warning("Zone name not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
+		paint())
+
+
+## Opens a text field over output button [param view] for the output's name.
+func _rename_output(view: GuiWidgetView) -> void:
+	var number := _number(view, "ch")
+	if number <= 0:
+		return
+	view.open_inline_edit(GuiSiteData.output_name(number), "OUT %d" % number, func(text: String) -> void:
+		var err := GuiSiteData.set_output_name(number, text)
+		if err != OK:
+			push_warning("Output name not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
 		paint())
 
 
@@ -351,7 +400,7 @@ func _make_items() -> void:
 			# $zone is the zone number, $dev its device (16 zones each).
 			var n := int(key)
 			var item := GuiWidgetView.new()
-			item.setup(w, _view.pkg_theme, _view.is_interactive(), {"zone": n, "dev": (n - 1) / 16 + 1})
+			item.setup(w, _view.pkg_theme, _view.is_interactive(), {"zone": n, "dev": floori((n - 1) / 16.0) + 1})
 			item.set_meta("map_place", [key, k])
 			_map.content.add_child(item)
 			_view.register_view(w["id"], item)
@@ -405,7 +454,7 @@ func _preview(view: GuiWidgetView, grab: Vector2) -> Control:
 	box.position = -grab * scale
 	box.modulate.a = 0.75
 	var label := Label.new()
-	label.text = "ZONE %d" % _number(view, "zone")
+	label.text = view._button_text()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.size = box.size
@@ -428,7 +477,7 @@ func _target(at: Vector2, data: Variant, control: Control) -> Variant:
 	var cell := GuiGrid.cell_at(box, point - data["grab"] + half)
 	# Columns snap to the zone width, like the buttons in spk_zone (every 4 cells).
 	var w := maxi(1, _item_size.x)
-	var last := maxi(0, (int(box["cols"]) - w) / w * w)
+	var last := maxi(0, floori(float(int(box["cols"]) - w) / w) * w)
 	cell.x = clampi(roundi(float(cell.x) / w) * w, 0, last)
 	cell.y = clampi(cell.y, 0, maxi(0, int(box["rows"]) - _item_size.y))
 	var want := Rect2i(cell, _item_size)
@@ -494,10 +543,10 @@ func arrange() -> void:
 		return
 	var w := maxi(1, _item_size.x)
 	var h := maxi(1, _item_size.y)
-	var rows := maxi(1, int(box["rows"]) / h)
+	var rows := maxi(1, floori(int(box["rows"]) / float(h)))
 	var page_cols := maxi(w, int(box.get("view_cols", box["cols"])))
-	var per_row := maxi(1, page_cols / w)        # zones in one row of a page
-	var pages := maxi(1, int(box["cols"]) / page_cols)
+	var per_row := maxi(1, floori(page_cols / float(w)))        # zones in one row of a page
+	var pages := maxi(1, floori(int(box["cols"]) / float(page_cols)))
 	var zones: Dictionary = _pkg.get_or_add("zones", {})
 	var numbers: Array[int] = []
 	for key: String in zones:
@@ -514,7 +563,7 @@ func arrange() -> void:
 			line += 1
 			slot = 0
 		last_out = out
-		var page := line / rows
+		var page := floori(line / float(rows))
 		if page >= pages:
 			break                                 # the map is full
 		zones[str(n)]["map"] = [{"col": page * page_cols + slot * w, "row": line % rows * h}]

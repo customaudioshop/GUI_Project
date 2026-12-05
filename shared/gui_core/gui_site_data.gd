@@ -8,12 +8,15 @@ extends RefCounted
 ## (GuiAssets.base_dir/data), one file per kind:
 ##
 ##   groups.json  {"version": 1, "groups": {"<number>": {"name": "로비"}}}
+##   zones.json   {"version": 1, "zones": {"<number>": {"name": "로비 천장"}}}
+##   outputs.json {"version": 1, "outputs": {"<number>": {"name": "1층 앰프"}}}
 ##
 ## Entries are keyed by number as text, so a missing number is simply not
 ## there and new parameters can be added to an entry without breaking old
 ## files. Every read and write of these files goes through this class.
 ##
 ##   timers.json  the timer lists, one per weekday (see "timers" below)
+##   <store>.json the stored settings of a page (see "stored page settings")
 ##
 ## Rough frame: groups and timers, for now. Zones and outputs follow.
 
@@ -72,6 +75,46 @@ static func save(kind: String) -> Error:
 ## Forgets what was read, so the next read comes from the files again.
 static func reload() -> void:
 	_loaded.clear()
+
+
+## --- stored page settings -----------------------------------------------------
+##
+##   <name>.json  {"version": 1, "<name>": {"values": {id: value},
+##                 "texts": {id: text}, "engaged": {id: one-of button id}}}
+##
+## Widgets with the same "store" name are saved together (e.g. every setting
+## of the 화재/매크로 page as data/fire_macro.json). Keyed by widget id.
+
+## A store name made safe as a file name ("" when nothing is left).
+static func store_kind(store_name: String) -> String:
+	var out := ""
+	for c in store_name.strip_edges():
+		out += c if c.is_valid_identifier() or c.is_valid_int() or c in "-" else "_"
+	return out
+
+
+## Whether store [param store_name] has been saved.
+static func store_exists(store_name: String) -> bool:
+	var kind := store_kind(store_name)
+	return not kind.is_empty() and not folder().is_empty() and FileAccess.file_exists(_file(kind))
+
+
+## What was saved as [param store_name], read from the file again.
+static func store_read(store_name: String) -> Dictionary:
+	var kind := store_kind(store_name)
+	if kind.is_empty():
+		return {}
+	_loaded.erase(kind)
+	return _data(kind)[kind]
+
+
+## Saves [param content] as [param store_name].
+static func store_write(store_name: String, content: Dictionary) -> Error:
+	var kind := store_kind(store_name)
+	if kind.is_empty():
+		return ERR_INVALID_PARAMETER
+	_data(kind)[kind] = content
+	return save(kind)
 
 
 ## --- timers -------------------------------------------------------------------
@@ -355,21 +398,410 @@ static func groups_text(mask: int) -> String:
 
 ## Group [param number]'s name, "" when it has none.
 static func group_name(number: int) -> String:
-	return str(_data("groups")["groups"].get(str(number), {}).get("name", ""))
+	return _name("groups", number)
 
 
 ## Names group [param number] and saves; an empty name removes it.
 static func set_group_name(number: int, group_name_text: String) -> Error:
-	var groups: Dictionary = _data("groups")["groups"]
+	return _set_name("groups", number, group_name_text)
+
+
+## The name of entry [param number] in [param kind] (groups, zones, outputs).
+static func _name(kind: String, number: int) -> String:
+	return str(_data(kind)[kind].get(str(number), {}).get("name", ""))
+
+
+## Names entry [param number] of [param kind] and saves the file at once;
+## an empty name removes it.
+static func _set_name(kind: String, number: int, text_in: String) -> Error:
+	var all: Dictionary = _data(kind)[kind]
 	var key := str(number)
-	var entry: Dictionary = groups.get(key, {})
-	var text := group_name_text.strip_edges()
+	var entry: Dictionary = all.get(key, {})
+	var text := text_in.strip_edges()
 	if text.is_empty():
 		entry.erase("name")
 	else:
 		entry["name"] = text
 	if entry.is_empty():
-		groups.erase(key)
+		all.erase(key)
 	else:
-		groups[key] = entry
-	return save("groups")
+		all[key] = entry
+	return save(kind)
+
+
+## --- zone names ---------------------------------------------------------------
+##
+##   zones.json  {"version": 1, "zones": {"<number>": {"name": "로비 천장"}}}
+##
+## Only the names for now; the rest of a zone (output, groups, map place)
+## is still in the package's "zones".
+
+## Zone [param number]'s name, "" when it has none.
+static func zone_name(number: int) -> String:
+	return _name("zones", number)
+
+
+## Zone [param number] as shown: its name, else "ZONE <number>".
+static func zone_label(number: int) -> String:
+	var n := zone_name(number)
+	return n if not n.is_empty() else "ZONE %d" % number
+
+
+## Names zone [param number] and saves; an empty name removes it.
+static func set_zone_name(number: int, zone_name_text: String) -> Error:
+	return _set_name("zones", number, zone_name_text)
+
+
+## --- output names -------------------------------------------------------------
+##
+##   outputs.json  {"version": 1, "outputs": {"<number>": {"name": "1층 앰프"}}}
+##
+## The output (CH) names; the outputs' colours are still in the package.
+
+## Output [param number]'s name, "" when it has none.
+static func output_name(number: int) -> String:
+	return _name("outputs", number)
+
+
+## Names output [param number] and saves; an empty name removes it.
+static func set_output_name(number: int, output_name_text: String) -> Error:
+	return _set_name("outputs", number, output_name_text)
+
+
+## --- macros -------------------------------------------------------------------
+##
+##   macros.json  {"version": 1, "macros": {"<number>": {"title": "M1",
+##                 "events": [event, …]}}}
+##   event        {"func": 19, "slot": 8, "port": 1, "set": 2, "velocity": 0,
+##                 "data": "", "action": "SET BAUD, SLOT 8, PORT 1, 19200 BPS"}
+##
+## Macro 1 … MAX_MACROS, each a list of at most MAX_EVENTS events run in
+## order (as the device runs them). "func" is the device's function code
+## and "action" the event as the list shows it, both from the function
+## catalog (macro_funcs()).
+##
+## Like timers, macros are edited in memory: save_macros() writes the file
+## (저장하기), load_macros() reads it back (불러오기).
+
+const MAX_MACROS := 20
+const MAX_EVENTS := 20
+
+
+## Macro [param number] (1-based): {"title", "events"}; made when missing.
+static func macro(number: int) -> Dictionary:
+	var all: Dictionary = _data("macros")["macros"]
+	var m: Variant = all.get(str(number))
+	if not m is Dictionary:
+		m = {}
+		all[str(number)] = m
+	if not m.get("events") is Array:
+		m["events"] = []
+	if not m.get("title") is String:
+		m["title"] = ""
+	return m
+
+
+## The events of macro [param number], at most MAX_EVENTS.
+static func macro_events(number: int) -> Array:
+	return (macro(number)["events"] as Array).slice(0, MAX_EVENTS)
+
+
+static func set_macro_title(number: int, title: String) -> void:
+	macro(number)["title"] = title.strip_edges()
+
+
+## Puts [param event] in macro [param number] at [param at] (1-based; past
+## the end = added last). Refused (ERR_OUT_OF_MEMORY) when it is full.
+static func insert_macro_event(number: int, at: int, event: Dictionary) -> Error:
+	var list: Array = macro(number)["events"]
+	if list.size() >= MAX_EVENTS:
+		return ERR_OUT_OF_MEMORY
+	list.insert(clampi(at - 1, 0, list.size()), event.duplicate(true))
+	return OK
+
+
+## Replaces event [param at] (1-based) of macro [param number].
+static func set_macro_event(number: int, at: int, event: Dictionary) -> Error:
+	var list: Array = macro(number)["events"]
+	if at < 1 or at > list.size():
+		return ERR_INVALID_PARAMETER
+	list[at - 1] = event.duplicate(true)
+	return OK
+
+
+static func remove_macro_event(number: int, at: int) -> Error:
+	var list: Array = macro(number)["events"]
+	if at < 1 or at > list.size():
+		return ERR_INVALID_PARAMETER
+	list.remove_at(at - 1)
+	return OK
+
+
+## 전체삭제: macro [param number] loses its events and title.
+static func clear_macro(number: int) -> void:
+	_data("macros")["macros"].erase(str(number))
+
+
+## 저장하기: writes the current macros to data/macros.json.
+static func save_macros() -> Error:
+	return save("macros")
+
+
+## 불러오기: reads data/macros.json again; what was not saved is gone.
+static func load_macros() -> void:
+	_data("macros")
+	_loaded.erase("macros")
+
+
+## The list table's cells for event [param number] (1-based): 순번, action.
+static func macro_event_cells(event: Dictionary, number: int) -> PackedStringArray:
+	return PackedStringArray([str(number), str(event.get("action", ""))])
+
+
+## --- macro function catalog -----------------------------------------------------
+##
+##   macro_funcs.json  {"version": 1, "macro_funcs": {"list": [function, …]}}
+##
+## What the macro editor offers, one entry per function:
+##   "code"    the device's function code (the event's "func")
+##   "name"    its name (FUNCTION shows it); "menu" the list's text for it
+##   "slot", "port", "set", "velocity"
+##             its fields; a field left out is not used (hidden). Each has a
+##             "label" (SLOT NO …) and is one of:
+##               a number: "min", "max", "default"
+##               a pick:   "options": ["OFF", "ON"] (value = index), or
+##                         "options": "@groups" (the speaker groups' names)
+##               a text:   "text": true (kept as the event's "data")
+##   "action"  the list's text: {slot} {port} {set} {velocity} {data} are
+##             the field values, a pick's as its option text.
+##
+## Without the file the built-in list below (the SAMA PA functions) is used.
+## The file replaces it whole, so functions can be added, changed or taken
+## out per installation.
+
+const _ON_OFF := ["OFF", "ON"]
+const _PLAY_STOP := ["STOP", "PLAY"]
+const _SLOT := {"label": "SLOT NO", "min": 0, "max": 99, "default": 1}
+const _PORT := {"label": "PORT NO", "min": 0, "max": 99, "default": 1}
+
+const DEFAULT_MACRO_FUNCS := [
+	{"code": 16, "name": "GPO BUILT-IN", "menu": "RELAY › GPO BUILT IN",
+		"port": _PORT, "set": {"label": "설정값", "options": _ON_OFF},
+		"action": "GPO BUILT-IN, PORT {port}, SET {set}"},
+	{"code": 1, "name": "GPO16", "menu": "RELAY › GPO16",
+		"slot": {"label": "SLOT NO", "min": 0, "max": 99, "default": 4}, "port": _PORT,
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "GPO16, SLOT {slot}, PORT {port}, SET {set}"},
+	{"code": 2, "name": "RB02", "menu": "RELAY › RB02",
+		"slot": {"label": "SLOT NO", "min": 0, "max": 99, "default": 4}, "port": _PORT,
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "RB02, SLOT {slot}, PORT {port}, SET {set}"},
+	{"code": 3, "name": "SOMFY", "menu": "RELAY › SMF02",
+		"slot": _SLOT, "port": _PORT, "set": {"label": "설정값", "options": ["STOP", "DOWN", "UP"]},
+		"action": "SOMFY, SLOT {slot}, PORT {port}, SET {set}"},
+	{"code": 4, "name": "MIX IN VOL", "menu": "MIXER › INPUT › Volume",
+		"slot": {"label": "CH NO", "min": 1, "max": 64, "default": 1},
+		"port": {"label": "VOL VALUE", "min": 0, "max": 100, "default": 0},
+		"action": "MIX IN VOL, CH {slot}, VOL {port}"},
+	{"code": 5, "name": "MIX IN MUTE", "menu": "MIXER › INPUT › Mute",
+		"slot": {"label": "CH NO", "min": 1, "max": 64, "default": 1},
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "MIX IN MUTE, CH {slot}, SET {set}"},
+	{"code": 6, "name": "MIX ROUTE", "menu": "MIXER › INPUT › Route",
+		"slot": {"label": "CH IN NO", "min": 1, "max": 64, "default": 1},
+		"port": {"label": "CH OUT NO", "min": 1, "max": 64, "default": 1},
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "MIX ROUTE, IN {slot}, OUT {port}, SET {set}"},
+	{"code": 14, "name": "MIX OUT VOL", "menu": "MIXER › OUTPUT › Volume",
+		"slot": {"label": "CH NO", "min": 1, "max": 64, "default": 1},
+		"port": {"label": "VOL VALUE", "min": 0, "max": 100, "default": 0},
+		"action": "MIX OUT VOL, CH {slot}, VOL {port}"},
+	{"code": 15, "name": "MIX OUT MUTE", "menu": "MIXER › OUTPUT › Mute",
+		"slot": {"label": "CH NO", "min": 1, "max": 64, "default": 1},
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "MIX OUT MUTE, CH {slot}, SET {set}"},
+	{"code": 7, "name": "CHIME", "menu": "CHIME",
+		"slot": {"label": "CHIME", "min": 1, "max": 99, "default": 1},
+		"set": {"label": "설정값", "options": _PLAY_STOP},
+		"action": "CHIME {slot}, {set}"},
+	{"code": 8, "name": "PLAYER", "menu": "PLAYER › File",
+		"slot": {"label": "MP3 FILE", "min": 1, "max": 999, "default": 1},
+		"set": {"label": "설정값", "options": _PLAY_STOP},
+		"action": "PLAYER {slot}, {set}"},
+	{"code": 9, "name": "FOLDER PLAY", "menu": "PLAYER › Music Folder",
+		"slot": {"label": "FOLDER", "options": ["MP3", "MUSIC", "USER"]},
+		"set": {"label": "설정값", "options": _PLAY_STOP},
+		"action": "FOLDER PLAY {slot}, {set}"},
+	{"code": 19, "name": "SET BAUD", "menu": "TC04 › SET BAUD",
+		"slot": _SLOT, "port": _PORT,
+		"set": {"label": "BAUD RATE", "options": ["4800 BPS", "9600 BPS", "19200 BPS", "38400 BPS", "57600 BPS", "115200 BPS"]},
+		"action": "SET BAUD, SLOT {slot}, PORT {port}, {set}"},
+	{"code": 20, "name": "SET TYPE", "menu": "TC04 › SET TYPE",
+		"slot": _SLOT, "port": _PORT, "set": {"label": "TYPE", "options": ["RS232", "RS422", "RS485"]},
+		"action": "SET TYPE, SLOT {slot}, PORT {port}, SET {set}"},
+	{"code": 21, "name": "SEND DATA", "menu": "TC04 › SEND DATA",
+		"slot": _SLOT, "port": _PORT, "set": {"label": "DATA", "text": true},
+		"action": "SEND DATA, SLOT {slot}, PORT {port}, SEND {data}"},
+	{"code": 10, "name": "DMX", "menu": "DMX11",
+		"slot": _SLOT, "port": {"label": "DMX CH", "min": 0, "max": 512, "default": 0},
+		"set": {"label": "DMX DATA", "min": 0, "max": 255, "default": 0},
+		"action": "DMX, SLOT {slot}, CH {port}, VALUE {set}"},
+	{"code": 11, "name": "MIDI", "menu": "MIDI11",
+		"slot": _SLOT, "port": {"label": "MIDI CH", "min": 0, "max": 15, "default": 0},
+		"set": {"label": "NOTE", "min": 0, "max": 127, "default": 0},
+		"velocity": {"label": "VELOCITY", "min": 0, "max": 127, "default": 0},
+		"action": "MIDI, SLOT {slot}, CH {port}, NOTE {set}, VEL {velocity}"},
+	{"code": 12, "name": "IR", "menu": "IR08",
+		"slot": _SLOT, "port": _PORT, "set": {"label": "IR 값", "text": true},
+		"action": "IR, SLOT {slot}, PORT {port}, COMMAND {data}"},
+	{"code": 13, "name": "DELAY", "menu": "DELAY",
+		"slot": {"label": "시간(ms)", "min": 0, "max": 60000, "default": 0},
+		"action": "DELAY, {slot}ms"},
+	{"code": 17, "name": "SPK GROUP", "menu": "SPEAKER › GROUP",
+		"slot": {"label": "GROUP", "options": "@groups"},
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "SPK GROUP, {slot}, SET {set}"},
+	{"code": 18, "name": "SPK ZONE", "menu": "SPEAKER › ZONE",
+		"slot": {"label": "ZONE", "min": 1, "max": 999, "default": 1},
+		"set": {"label": "설정값", "options": _ON_OFF},
+		"action": "SPK ZONE, {slot}, SET {set}"},
+]
+
+
+## The macro functions: data/macro_funcs.json's list, else the built-in one.
+static func macro_funcs() -> Array:
+	var list: Variant = _data("macro_funcs")["macro_funcs"].get("list")
+	return list if list is Array and not (list as Array).is_empty() else DEFAULT_MACRO_FUNCS
+
+
+## The function with code [param code], {} when there is none.
+static func macro_func(code: int) -> Dictionary:
+	for f: Variant in macro_funcs():
+		if f is Dictionary and int(f.get("code", -1)) == code:
+			return f
+	return {}
+
+
+## A field's options: its "options" list, or "@groups" -> the speaker
+## groups' names (GRP 1 … GROUP_BITS).
+static func macro_field_options(field: Dictionary) -> Array:
+	var o: Variant = field.get("options", [])
+	if str(o) == "@groups":
+		var out: Array = []
+		for n in range(1, GROUP_BITS + 1):
+			out.append(group_label(n))
+		return out
+	return o if o is Array else []
+
+
+## The list text of [param event]: its function's "action" with the
+## field values put in.
+static func macro_action(event: Dictionary) -> String:
+	var f := macro_func(int(event.get("func", -1)))
+	var text := str(f.get("action", f.get("name", "")))
+	for key in ["slot", "port", "set", "velocity"]:
+		var shown := str(int(event.get(key, 0)))
+		var field: Variant = f.get(key)
+		if field is Dictionary:
+			var opts := macro_field_options(field)
+			var i := int(event.get(key, 0))
+			if not opts.is_empty() and i >= 0 and i < opts.size():
+				shown = str(opts[i])
+		text = text.replace("{%s}" % key, shown)
+	return text.replace("{data}", str(event.get("data", "")))
+
+
+## --- remotes ------------------------------------------------------------------
+##
+##   remotes.json  {"version": 1, "remotes": {"A": {"slots": [1003, 0, …],
+##                  "sleep": 10}, "B": {…}, "1": {…}}}
+##
+## Each remote (REMOTE_IDS: A, B, 1 … 4) has REMOTE_PAGES pages of
+## REMOTE_SLOTS buttons; "slots" lists them all, page by page (page 1's 15,
+## then page 2's …). A slot holds what its button does, as the device codes
+## it: 0 = empty, 1000 + n = group n, 2000 + n = zone n, 3000 + n = fixed
+## function n (1 … 8), 4000 + n = macro n. "sleep" is the remote's sleep
+## time in minutes (0 = none).
+##
+## Edited in memory; save_remotes() writes the file, load_remotes() reads
+## it back.
+
+const REMOTE_IDS := ["A", "B", "1", "2", "3", "4"]
+const REMOTE_PAGES := 4
+const REMOTE_SLOTS := 15
+## Item kinds as written on the palette buttons ("group:3") and their codes.
+const REMOTE_KINDS := {"group": 1000, "zone": 2000, "func": 3000, "macro": 4000}
+
+
+static func _remote(id: String) -> Dictionary:
+	var all: Dictionary = _data("remotes")["remotes"]
+	var r: Variant = all.get(id)
+	if not r is Dictionary:
+		r = {}
+		all[id] = r
+	var slots: Variant = r.get("slots")
+	if not slots is Array:
+		slots = []
+	(slots as Array).resize(REMOTE_PAGES * REMOTE_SLOTS)
+	for i in (slots as Array).size():
+		(slots as Array)[i] = int((slots as Array)[i]) if (slots as Array)[i] != null else 0
+	r["slots"] = slots
+	return r
+
+
+## Slot [param slot] (0-based) of page [param page] (0-based) of remote
+## [param id]: its code, 0 when empty.
+static func remote_slot(id: String, page: int, slot: int) -> int:
+	if page < 0 or page >= REMOTE_PAGES or slot < 0 or slot >= REMOTE_SLOTS:
+		return 0
+	return int(_remote(id)["slots"][page * REMOTE_SLOTS + slot])
+
+
+static func set_remote_slot(id: String, page: int, slot: int, code: int) -> void:
+	if page < 0 or page >= REMOTE_PAGES or slot < 0 or slot >= REMOTE_SLOTS:
+		return
+	_remote(id)["slots"][page * REMOTE_SLOTS + slot] = code
+
+
+static func remote_sleep(id: String) -> int:
+	return int(_remote(id).get("sleep", 0))
+
+
+static func set_remote_sleep(id: String, minutes: int) -> void:
+	_remote(id)["sleep"] = minutes
+
+
+static func save_remotes() -> Error:
+	return save("remotes")
+
+
+static func load_remotes() -> void:
+	_data("remotes")
+	_loaded.erase("remotes")
+
+
+## A palette button's item ("group:3", "macro:12") as its code, 0 when it
+## is not one.
+static func remote_code(item: String) -> int:
+	var parts := item.strip_edges().split(":")
+	if parts.size() != 2 or not REMOTE_KINDS.has(parts[0].strip_edges()) or not parts[1].strip_edges().is_valid_int():
+		return 0
+	var n := parts[1].strip_edges().to_int()
+	return int(REMOTE_KINDS[parts[0].strip_edges()]) + n if n >= 1 and n < 1000 else 0
+
+
+## The kind of [param code] ("group" …), "" for none.
+static func remote_kind(code: int) -> String:
+	for kind: String in REMOTE_KINDS:
+		var base: int = REMOTE_KINDS[kind]
+		if code > base and code < base + 1000:
+			return kind
+	return ""
+
+
+## Macro [param number]'s title, else "Macro <number>".
+static func macro_label(number: int) -> String:
+	# Read only: showing a title must not add an empty macro to the file.
+	var m: Variant = _data("macros")["macros"].get(str(number))
+	var title := str(m.get("title", "")) if m is Dictionary else ""
+	return title if not title.is_empty() else "Macro %d" % number

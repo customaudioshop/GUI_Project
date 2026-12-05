@@ -786,6 +786,12 @@ static func _ids_of(widget: Dictionary) -> Array[String]:
 const MAX_REPEAT := 1024
 
 
+## True for a repeat area set to 0 copies: it keeps its template (so it can
+## be set back) but shows nothing and takes no room, e.g. no onboard GPIs.
+static func is_empty_repeat(w: Dictionary) -> bool:
+	return w.get("type") == "repeat" and int(w.get("count", 1)) <= 0
+
+
 ## Makes the copies of every repeat area in [param pkg] again where its
 ## template or settings changed since the last time. Returns true when any
 ## copies were made, i.e. views of those pages need rebuilding.
@@ -851,7 +857,10 @@ static func _refresh_repeat(w: Dictionary) -> bool:
 	if not template.has("grid"):
 		_fit_to_children(template)
 
-	var source := JSON.stringify([template, count, param, start, across, down, space.x, space.y, names, bank_cols])
+	# The count as set (0 = none) too: going from 1 to 0 makes the same one
+	# copy but must still redraw, now showing nothing.
+	var source := JSON.stringify([template, count, int(w.get("count", 1)), param, start, across, down,
+			space.x, space.y, names, bank_cols])
 	if not changed and w.get("_src") == source and kids.size() == count:
 		return false
 	w["_src"] = source

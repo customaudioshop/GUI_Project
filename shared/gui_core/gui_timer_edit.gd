@@ -77,7 +77,7 @@ func changed(widget_id: String) -> void:
 	var end := mini(h * 60 + m + END_AFTER, 24 * 60) % (24 * 60)
 	for v: GuiWidgetView in _view.views():
 		match role_of(v):
-			"end_h": v.set_value(float(end / 60))
+			"end_h": v.set_value(float(floori(end / 60.0)))
 			"end_m": v.set_value(float(end % 60))
 
 

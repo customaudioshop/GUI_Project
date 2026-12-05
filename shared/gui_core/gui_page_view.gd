@@ -28,6 +28,8 @@ var scroll_state := {}
 var setup_state := {}
 var zone_setup: GuiZoneSetup
 var timer_edit: GuiTimerEdit
+var macro_edit: GuiMacroEdit
+var remote_edit: GuiRemoteEdit
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
@@ -44,11 +46,17 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	_add_views(self, page.get("widgets", []), interactive, {})
 	zone_setup = GuiZoneSetup.new(self, pkg, setup_state)
 	timer_edit = GuiTimerEdit.new(self)
+	macro_edit = GuiMacroEdit.new(self, setup_state)
+	remote_edit = GuiRemoteEdit.new(self, setup_state)
 	relayout()
 	zone_setup.build_map()
 	zone_setup.layout_map()
 	zone_setup.paint()
 	refresh_tables(false)
+	if interactive:
+		macro_edit.start()
+		remote_edit.start()
+	refresh_engaged()
 
 
 ## Container children become child Controls of the container's view, so they
@@ -64,17 +72,22 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 		view.setup(w, pkg_theme, interactive, params)
 		view.widget_event.connect(_on_widget_event)
 		view.secondary_pressed.connect(_on_secondary_pressed)
-		if view.is_text_input():
-			# Typed texts outlive the page, like values do in the host.
+		if w.get("type") == "button":
+			# Typed texts outlive the page, like values do in the host. Any
+			# button: an editor may make one a text field while running.
 			var texts: Dictionary = setup_state.get_or_add("texts", {})
 			view.text_value = str(texts.get(w.get("id", ""), ""))
 			view.text_changed.connect(func(id: String, text: String) -> void:
-				setup_state.get_or_add("texts", {})[id] = text)
+				setup_state.get_or_add("texts", {})[id] = text
+				if _interactive and macro_edit != null:
+					macro_edit.text_changed(id, text)
+				if _interactive:
+					_store_changed(id))
 		parent.add_child(view)
 		if view is GuiScrollView:
 			view.scrolled.connect(_on_scrolled)
 		_views[w.get("id", "")] = view
-		if w.has("children"):
+		if w.has("children") and not GuiPackage.is_empty_repeat(w):
 			var inner := params.duplicate()
 			inner.merge(w.get("params", {}), true)
 			var holder: Control = view.content if view is GuiScrollView else view
@@ -92,8 +105,17 @@ func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 		if event == "press":
 			_radio_pressed(widget_id)
 			timer_edit.handle(widget_id, event, value)
+			macro_edit.handle(widget_id, value)
+			remote_edit.handle(widget_id)
+			_store_pressed(widget_id)
 		elif event == "change":
 			timer_edit.changed(widget_id)
+			macro_edit.changed(widget_id)
+			remote_edit.changed(widget_id)
+	if event == "change":
+		_engage(widget_id, value)
+		if _interactive:
+			_store_changed(widget_id)
 	widget_event.emit(widget_id, event, value)
 	if event != "press" or not _interactive:
 		return
@@ -129,8 +151,130 @@ func restore_values(values: Dictionary) -> void:
 			view.set_value_silently(float(view.data.get("value", {}).get("max", 1)))
 	if _interactive:
 		_start_weekdays(values)
+		_store_start()
 	refresh_tables(false)
 	zone_setup.paint()
+	if _interactive:
+		macro_edit.start()
+		remote_edit.refresh()
+	refresh_engaged()
+
+
+## --- stored settings ("store") ------------------------------------------------
+##
+## Widgets with a "store" name keep their settings in the site data
+## (GuiSiteData, data/<store>.json): values, typed texts and, for "colorFrom"
+## buttons, which one-of button they belong to. A button with "storeAction"
+## "save" or "load" and the same "store" name writes or reads them; it is not
+## stored itself. The first showing after the program starts reads them too.
+## With "storeAuto" on any widget of a store, every change saves it at once.
+
+var _store_loading := false  ## store_load() is putting values back
+
+
+## The page's widgets stored as [param store_name] (not the action buttons).
+func _stored(store_name: String) -> Array[GuiWidgetView]:
+	var out: Array[GuiWidgetView] = []
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if str(view.data.get("store", "")).strip_edges() == store_name \
+				and str(view.data.get("storeAction", "none")) in ["", "none"]:
+			out.append(view)
+	return out
+
+
+func _store_pressed(widget_id: String) -> void:
+	var view := get_view(widget_id)
+	if view == null:
+		return
+	var store_name := str(view.data.get("store", "")).strip_edges()
+	if store_name.is_empty():
+		return
+	match str(view.data.get("storeAction", "none")):
+		"save":
+			var err := store_save(store_name)
+			if err != OK:
+				push_warning("%s not saved (%s): %s" % [store_name, error_string(err), GuiSiteData.folder()])
+		"load":
+			store_load(store_name)
+
+
+## A stored widget changed: its store saves itself when it is "storeAuto".
+func _store_changed(widget_id: String) -> void:
+	var view := get_view(widget_id)
+	if view == null or _store_loading:
+		return
+	var store_name := str(view.data.get("store", "")).strip_edges()
+	if store_name.is_empty() or not str(view.data.get("storeAction", "none")) in ["", "none"]:
+		return
+	if not _stored_all().any(func(v: GuiWidgetView) -> bool:
+			return str(v.data.get("store", "")).strip_edges() == store_name and bool(v.data.get("storeAuto", false))):
+		return
+	var err := store_save(store_name)
+	if err != OK:
+		push_warning("%s not saved (%s): %s" % [store_name, error_string(err), GuiSiteData.folder()])
+
+
+## Saves the page's widgets stored as [param store_name].
+func store_save(store_name: String) -> Error:
+	var values := {}
+	var texts := {}
+	var engaged := {}
+	for view in _stored(store_name):
+		var id := str(view.data.get("id", ""))
+		values[id] = view.get_value()
+		if view.is_text_input():
+			texts[id] = view.text_value
+		if not engaged_to(id).is_empty():
+			engaged[id] = engaged_to(id)
+	return GuiSiteData.store_write(store_name, {"values": values, "texts": texts, "engaged": engaged})
+
+
+## Puts back what was saved as [param store_name]. Hosts are told of each
+## value (a "change" event), so they keep it across page switches.
+func store_load(store_name: String) -> void:
+	var saved := GuiSiteData.store_read(store_name)
+	var values: Dictionary = saved.get("values", {})
+	var texts: Dictionary = saved.get("texts", {})
+	var saved_engaged: Dictionary = saved.get("engaged", {})
+	var engaged: Dictionary = setup_state.get_or_add("engaged", {})
+	_store_loading = true
+	for view in _stored(store_name):
+		var id := str(view.data.get("id", ""))
+		if values.has(id) and (values[id] is float or values[id] is int):
+			view.set_value_silently(float(values[id]))
+			widget_event.emit(id, "change", view.get_value())
+		if view.is_text_input() and texts.has(id):
+			view.set_text_value(str(texts[id]))
+		engaged.erase(id)
+		if saved_engaged.has(id) and get_view(str(saved_engaged[id])) != null:
+			engaged[id] = str(saved_engaged[id])
+		view.queue_redraw()
+	_store_loading = false
+	refresh_engaged()
+
+
+## On the first showing since the program started, each store of the page
+## that has been saved is read.
+func _store_start() -> void:
+	var started: Dictionary = setup_state.get_or_add("stores_read", {})
+	var names := {}
+	for view in _stored_all():
+		names[str(view.data.get("store", "")).strip_edges()] = true
+	for store_name: String in names:
+		if not started.has(store_name):
+			started[store_name] = true
+			if GuiSiteData.store_exists(store_name):
+				store_load(store_name)
+
+
+func _stored_all() -> Array[GuiWidgetView]:
+	var out: Array[GuiWidgetView] = []
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		if not str(view.data.get("store", "")).strip_edges().is_empty():
+			out.append(view)
+	return out
 
 
 const WEEKDAYS := ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
@@ -169,6 +313,134 @@ func _radio_pressed(widget_id: String) -> void:
 			view.set_value(0.0)
 	# After the pressed button's own toggle, which follows the press event.
 	refresh_tables.call_deferred(true)
+
+
+## A "colorFrom" button turned on is engaged to the button then lit in its
+## one-of group (e.g. GPI 1 pressed while 재난설정 is on belongs to 재난) and
+## keeps that button's colour when the group changes later. Pressed again
+## while another button of the group is lit, it does not go off but is
+## engaged to that one instead; pressed while its own is lit, it goes off
+## and is free again. Kept in setup_state, so it outlives page switches.
+func _engage(widget_id: String, value: float) -> void:
+	var view := get_view(widget_id)
+	if view == null:
+		return
+	var group := str(view.data.get("colorFrom", "")).strip_edges()
+	if group.is_empty():
+		refresh_engaged()
+		return
+	var engaged: Dictionary = setup_state.get_or_add("engaged", {})
+	var lit := lit_in_group(group)
+	if value < 0.5 and engaged.has(widget_id) and not lit.is_empty() and engaged[widget_id] != lit:
+		# Turned off by a press, but it belonged to another button: it moves
+		# to the lit one instead (after hosts have seen this change).
+		view.set_value.call_deferred(1.0)
+		return
+	engaged.erase(widget_id)
+	if value > 0.5 and not lit.is_empty():
+		engaged[widget_id] = lit
+	view.queue_redraw()
+	refresh_engaged()
+
+
+func _apply_text_when(view: GuiWidgetView) -> void:
+	var lines: Variant = view.data.get("textWhen", [])
+	if not lines is Array or (lines as Array).is_empty():
+		return
+	var text: Variant = null
+	for line: Variant in lines:
+		var parts := str(line).split(":", true, 1)
+		if parts.size() == 2 and _all_lit(parts[0], view):
+			text = parts[1].strip_edges()
+			break
+	var had: Variant = view.overrides.get("text")
+	if text == null:
+		view.overrides.erase("text")
+	else:
+		view.overrides["text"] = text
+	if had != view.overrides.get("text"):
+		view.queue_redraw()
+
+
+## Whether every button of [param ids] ("a, b") is lit. Ids are read as in
+## ref_id(), seen from [param from].
+func _all_lit(ids: String, from: GuiWidgetView = null) -> bool:
+	for w in ids.split(",", false):
+		var v := get_view(ref_id(from, w))
+		if v == null or v.get_value() <= 0.5:
+			return false
+	return true
+
+
+## The widget id meant by [param ref] in a property of [param from]. "@name"
+## is a widget of the same group: in a repeat copy, the copy's own one, so
+## each GPI's 건물번호 can point at "@gpi", its own GPI button (fire_gpis_7_gpi
+## from fire_gpis_7_bld). Anything else is the id itself.
+func ref_id(from: GuiWidgetView, ref: String) -> String:
+	ref = ref.strip_edges()
+	if not ref.begins_with("@") or from == null:
+		return ref
+	var n := from.get_parent()
+	while n != null and not (n is GuiWidgetView and (n as GuiWidgetView).data.get("type") == "group"):
+		n = n.get_parent()
+	if n == null:
+		return ref.substr(1)
+	return str((n as GuiWidgetView).data.get("id", "")) + "_" + ref.substr(1)
+
+
+## The id of the lit button of one-of group [param group], or "".
+func lit_in_group(group: String) -> String:
+	for id: String in _views:
+		var v: GuiWidgetView = _views[id]
+		if v.is_radio() and str(v.data["radio"]).strip_edges() == group and v.get_value() > 0.5:
+			return id
+	return ""
+
+
+## The id of the one-of button [param widget_id] is engaged to, or "".
+func engaged_to(widget_id: String) -> String:
+	return str(setup_state.get("engaged", {}).get(widget_id, ""))
+
+
+## Shows and hides the widgets that depend on other buttons:
+##   "showWith": button ids, comma separated: shown only while all are lit,
+##       e.g. 유형선택 and the 언어 boxes only while 화재설정 is on.
+##   "hideWith": button ids, comma separated: hidden while all are lit,
+##       e.g. the GPI buttons while 화재설정 and R형 are both on.
+##   "showEngaged": the id of a "colorFrom" button: shown only while that
+##       button is engaged to the button lit now in its group, e.g. a GPI's
+##       건물번호 only while that GPI belongs to the lit 화재설정.
+##   "textWhen": lines "button id: text": while that button is lit the
+##       widget shows that text instead of its own (the first lit line wins),
+##       e.g. the 건물 label reads 입력 while 재난설정 is on and ON while
+##       MACRO 설정 is.
+## Ids may be "@name" (see ref_id).
+func refresh_engaged() -> void:
+	for id: String in _views:
+		var view: GuiWidgetView = _views[id]
+		_apply_text_when(view)
+		if not _interactive:
+			# Editing (Builder canvas): every widget shows, whatever it waits
+			# for, so it can be selected and changed. Blocks never overlap,
+			# so they all fit. Play and the Player show and hide them.
+			view.visible = true
+			continue
+		var with := str(view.data.get("showWith", "")).strip_edges()
+		var without := str(view.data.get("hideWith", "")).strip_edges()
+		var target_id := str(view.data.get("showEngaged", "")).strip_edges()
+		if with.is_empty() and without.is_empty() and target_id.is_empty():
+			view.visible = not view.role_hidden
+			continue
+		var shown := (with.is_empty() or _all_lit(with, view)) \
+				and (without.is_empty() or not _all_lit(without, view)) and not view.role_hidden
+		if target_id.is_empty():
+			view.visible = shown
+			continue
+		target_id = ref_id(view, target_id)
+		var target := get_view(target_id)
+		var group := str(target.data.get("colorFrom", "")).strip_edges() if target != null else ""
+		view.visible = shown and not group.is_empty() and target.get_value() > 0.5 \
+				and engaged_to(target_id) == lit_in_group(group) and not engaged_to(target_id).is_empty()
 
 
 ## The weekday ("sun" …) of the lit weekday button, else today's.
@@ -336,6 +608,8 @@ func unregister_view(widget_id: String) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_DRAG_END and zone_setup:
 		zone_setup.drag_ended()
+	if what == NOTIFICATION_DRAG_END and remote_edit:
+		remote_edit.drag_ended()
 
 
 func get_view(widget_id: String) -> GuiWidgetView:

@@ -40,6 +40,8 @@ var _record_pending := false
 
 
 func _ready() -> void:
+	# A click outside the focused text field ends its editing.
+	GuiFocusRelease.install(self)
 	_grey_unchecked_boxes()
 	_build_toolbar()
 	_build_work_area()
@@ -63,7 +65,7 @@ func _grey_unchecked_boxes() -> void:
 	img.fill(Color(0, 0, 0, 0))
 	var border := Color(0.62, 0.62, 0.66)
 	var inside := Color(0.33, 0.33, 0.36)
-	var edge := maxi(1, side / 8)
+	var edge := maxi(1, floori(side / 8.0))
 	for y in side:
 		for x in side:
 			# Corners left out, so it reads as a box with rounded corners.
@@ -220,8 +222,9 @@ func _build_work_area() -> void:
 	row.add_child(_canvas)
 
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = 440
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Its width is set by dragging the divider, never by what it shows:
+	# with SHOW_NEVER a wide field does not widen it (and shrink the canvas).
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_inspector.add_theme_constant_override("separation", 6)
 	_inspector.edited.connect(func(id: String) -> void:
@@ -239,7 +242,11 @@ func _build_work_area() -> void:
 		_canvas.show_page(pkg, _layout(), _canvas.page_index)
 		_record())
 	scroll.add_child(_inspector)
-	row.add_child(_padded(scroll))
+	var right := _padded(scroll)
+	var divider := preload("res://scripts/builder/side_divider.gd").new()
+	divider.panel = right
+	row.add_child(divider)
+	row.add_child(right)
 
 
 func _padded(content: Control) -> Control:
@@ -383,8 +390,8 @@ func _ask_save_asset() -> void:
 	if ids.is_empty():
 		OS.alert("Select the block to keep first (e.g. the zone area).", "Save as asset")
 		return
-	_ask_name("Save as asset", ids[0], func(name: String) -> void:
-		if GuiPackage.save_asset(pkg, _canvas.page(), ids, name) < 0:
+	_ask_name("Save as asset", ids[0], func(asset_name: String) -> void:
+		if GuiPackage.save_asset(pkg, _canvas.page(), ids, asset_name) < 0:
 			return
 		_show_assets()
 		_record(), "Save")

@@ -43,6 +43,21 @@ var _scripting := GuiScripting.new()
 var _scripting_on := false   ## True once scripting is set up for the package.
 
 
+func _init() -> void:
+	child_entered_tree.connect(_keep_narrow)
+
+
+## Nothing in the inspector may widen it (its width is the user's, set by
+## dragging the divider): a pick list cuts its text instead of growing to
+## its longest option. Row labels wrap (see _row).
+func _keep_narrow(node: Node) -> void:
+	if node is OptionButton:
+		(node as OptionButton).fit_to_longest_item = false
+		(node as OptionButton).clip_text = true
+	for child in node.get_children():
+		_keep_narrow(child)
+
+
 ## [param strict]: the widget's container keeps blocks to their types' sizes.
 func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: Dictionary,
 		strict := true, others: Array = []) -> void:
@@ -107,6 +122,21 @@ func show_widget(pkg: Dictionary, layout: Dictionary, page: Dictionary, widget: 
 			g["cols"] = int(v)
 			_changed())
 		_row("Columns", total)
+		# The repeat areas inside, one number each, so they are set here
+		# without going in: a repeat with "countInBanks" is counted in banks
+		# of across x down (GPI slots of 16), any other in copies (onboard
+		# GPIs). 0 = none; the scroll then shows only banks with blocks.
+		for child: Dictionary in widget.get("children", []):
+			if child.get("type") != "repeat":
+				continue
+			var in_banks := bool(child.get("countInBanks", false))
+			var per := maxi(1, int(child.get("across", 1)) * int(child.get("down", 1))) if in_banks else 1
+			var field := _spin(0, floori(GuiPackage.MAX_REPEAT / float(per)), 1)
+			field.value = floori(int(child.get("count", 1)) / float(per))
+			field.value_changed.connect(func(v: float) -> void:
+				child["count"] = int(v) * (per if in_banks else 1)
+				_changed())
+			_row(("%s: banks of %d" % [child["id"], per]) if in_banks else ("%s: copies" % child["id"]), field)
 	elif widget.has("children"):
 		_heading("Inner grid")
 		_note("Cells inside this %s. Leave as is to line up with the cells around it." % type)
@@ -296,7 +326,8 @@ func _prop_field(prop: Dictionary) -> void:
 			_row(prop["label"], s)
 		"bool":
 			var b := CheckBox.new()
-			b.button_pressed = bool(current)
+			# Not set yet (null) reads as off.
+			b.button_pressed = current != null and bool(current)
 			b.toggled.connect(func(on: bool) -> void: apply.call(on))
 			_row(prop["label"], b)
 		"choice":
@@ -426,6 +457,8 @@ func _row(label: String, field: Control) -> void:
 	var l := Label.new()
 	l.text = label
 	l.custom_minimum_size.x = 120
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long names wrap, never widen
 	field.custom_minimum_size.x = FIELD_WIDTH
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(l)
@@ -444,6 +477,8 @@ func _linked_rows(fields: Array, link: Control) -> void:
 		var l := Label.new()
 		l.text = f[0]
 		l.custom_minimum_size.x = 120
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var field: Control = f[1]
 		field.custom_minimum_size.x = FIELD_WIDTH - 44
 		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL

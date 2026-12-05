@@ -40,8 +40,13 @@ var params := {}
 ## part -> value in that part's own range (value.min..value.max). A widget
 ## with one value uses the part "".
 ## Style keys set while the app runs, over the widget's own style (a zone
-## button painted in its output's colour). Never saved.
+## button painted in its output's colour). Never saved. An editor may also
+## set "options", "input" and "value" here (the macro editor's fields take
+## each function's kind and range).
 var overrides := {}
+## Hidden while the app runs by an editor (a macro field the function does
+## not use), whatever its showWith / hideWith say.
+var role_hidden := false
 var _values := {}
 var _part := ""             ## The part being touched.
 var _dragging := false
@@ -71,8 +76,9 @@ func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
 	mouse_filter = Control.MOUSE_FILTER_STOP if interactive else Control.MOUSE_FILTER_IGNORE
 	if data.has("children") or GuiWidgetTypes.is_back(data.get("type", "")):
 		mouse_filter = Control.MOUSE_FILTER_IGNORE  # children / widgets in front take the touches
-	elif data.get("type", "") in ["label", "led", "meter"]:
+	elif data.get("type", "") in ["label", "led", "meter"] or bool(data.get("displayOnly", false)):
 		# They only show things, so a swipe on them scrolls the area behind.
+		# A "displayOnly" button too (e.g. the macro editor's FUNCTION).
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for part in _parts():
 		_values[part] = float(_range(part).get("default", 0))
@@ -96,7 +102,7 @@ func get_value(part := "") -> float:
 ## A button that steps through "options" (e.g. 타이머 → 매크로 → 타이머 …):
 ## each press shows the next one; its value is the option's index (0 = first).
 func options() -> Array:
-	var o: Variant = data.get("options", []) if data.get("type") == "button" else []
+	var o: Variant = overrides.get("options", data.get("options", [])) if data.get("type") == "button" else []
 	return o if o is Array else []
 
 
@@ -108,7 +114,7 @@ func is_cycle() -> bool:
 ## a press opens a text field over it, the mouse wheel steps it. Its value
 ## is the number, kept within value.min … value.max, and its text shows it.
 func is_number_input() -> bool:
-	return data.get("type") == "button" and str(data.get("input", "")) == "number"
+	return data.get("type") == "button" and str(overrides.get("input", data.get("input", ""))) == "number"
 
 
 ## Buttons whose value is data, not a pressed/lit state: they are never
@@ -121,7 +127,7 @@ func keeps_value() -> bool:
 ## opens a text field over it; the text typed shows on it. Cleared, it shows
 ## its own text again.
 func is_text_input() -> bool:
-	return data.get("type") == "button" and str(data.get("input", "")) == "text"
+	return data.get("type") == "button" and str(overrides.get("input", data.get("input", ""))) == "text"
 
 
 ## Sets a text button's typed text and tells the page ("text_changed").
@@ -367,6 +373,8 @@ func _part_data(part: String) -> Dictionary:
 
 
 func _range(part := "") -> Dictionary:
+	if part.is_empty() and overrides.get("value") is Dictionary:
+		return overrides["value"]
 	return _part_data(part).get("value", {"min": 0, "max": 1, "step": 0, "default": 0})
 
 
@@ -652,12 +660,13 @@ func _draw() -> void:
 ## Label text aligned by style.align (center by default). Left and right
 ## keep a small inset from the block's edge.
 func _draw_label() -> void:
-	const INSET := 8.0
+	# A side margin, smaller on a narrow label so a one-cell "GPI" still fits.
+	var inset := clampf(size.x * 0.06, 1.0, 8.0)
 	var align := HORIZONTAL_ALIGNMENT_CENTER
 	match str(_style("align", "")):
 		"left": align = HORIZONTAL_ALIGNMENT_LEFT
 		"right": align = HORIZONTAL_ALIGNMENT_RIGHT
-	_draw_text(Rect2(INSET, 0, maxf(1.0, size.x - INSET * 2.0), size.y),
+	_draw_text(Rect2(inset, 0, maxf(1.0, size.x - inset * 2.0), size.y),
 			expand(str(_style("text", ""))), _color("textColor", "text"), 0, align)
 
 
@@ -721,6 +730,21 @@ func _table_items() -> Array:
 		var days := GuiSiteData.holidays()
 		for i in mini(days.size(), _table_max()):
 			out.append(GuiSiteData.holiday_cells(days[i], i + 1))
+		return out
+	if str(data.get("source", "")) == "macro_events":
+		var page := _page_view()
+		var number := page.macro_edit.current() if page != null and page.macro_edit != null else 1
+		var events := GuiSiteData.macro_events(number)
+		for i in mini(events.size(), _table_max()):
+			out.append(GuiSiteData.macro_event_cells(events[i], i + 1))
+		return out
+	if str(data.get("source", "")) == "macro_funcs":
+		# The functions as a tree of their "menu" texts (GuiMacroEdit).
+		var page := _page_view()
+		var rows: Array = page.macro_edit.func_rows() if page != null and page.macro_edit != null \
+				else GuiMacroEdit.tree_rows({})
+		for row: Dictionary in rows.slice(0, _table_max()):
+			out.append(PackedStringArray([row["text"]]))
 		return out
 	if str(data.get("source", "")) == "timers":
 		# Rows come from the site data (data/timers.json), not the package.
@@ -808,6 +832,13 @@ func _draw_table() -> void:
 		_draw_text(Rect2(c[1], 0, c[2], h), c[0], head_ink)
 	var picked := roundi(get_value())
 	var ink := _color("textColor", "text")
+	# Row text: centred, or to one side ("cellAlign"); to the left, leading
+	# spaces stay, so a list can show a tree by indenting.
+	var align := HORIZONTAL_ALIGNMENT_CENTER
+	match str(_style_or("cellAlign", "center")):
+		"left": align = HORIZONTAL_ALIGNMENT_LEFT
+		"right": align = HORIZONTAL_ALIGNMENT_RIGHT
+	var inset := 0.0 if align == HORIZONTAL_ALIGNMENT_CENTER else clampf(h * 0.3, 4.0, 12.0)
 	var radius := minf(float(_style_or("radius", 4)), h / 3.0)
 	_table_top = clampi(_table_top, 0, maxi(0, items.size() - _table_rows()))
 	for r in clampi(items.size() - _table_top, 0, _table_rows()):
@@ -822,22 +853,41 @@ func _draw_table() -> void:
 					maxf(1.0, cols[i][2] - col_gap), maxf(1.0, h - row_gap))
 			draw_style_box(box, cell)
 			if i < cells.size():
-				_draw_text(cell, cells[i].strip_edges(), ink)
+				var text := cells[i].strip_edges(align != HORIZONTAL_ALIGNMENT_LEFT, true)
+				_draw_text(cell.grow_individual(-inset, 0, -inset, 0), text, ink, 0, align)
 	# More items than rows: a thin bar on the right shows where the view is.
 	var bar := _table_bar()
 	if not bar.is_empty():
 		draw_rect(bar["track"], Color(1, 1, 1, 0.1))
 		var thumb: Rect2 = bar["thumb"]
 		var look := StyleBoxFlat.new()
-		look.bg_color = _color("background", "surface")
+		# "barColor", else the row text colour, half seen: it stands out
+		# from the rows whatever their colour. Brighter while dragged.
+		var bar_style: Variant = _style("barColor", "")
+		var bar_color := GuiTheme.to_color(bar_style) if bar_style != null and not str(bar_style).is_empty() \
+				else Color(_color("textColor", "text"), 0.55)
+		look.bg_color = bar_color
 		if _table_bar_grab >= 0.0:
-			look.bg_color = look.bg_color.lightened(0.25)  # being dragged
+			look.bg_color = Color(bar_color.lightened(0.3), minf(1.0, bar_color.a + 0.3))
 		look.set_corner_radius_all(int(TABLE_BAR / 2.0))
 		draw_style_box(look, thumb)
 
 
+## A button's lit colour: its "color", or with "colorFrom" (a one-of group
+## name) that of the group's button it was engaged to when turned on, e.g.
+## GPI 1 lit while 재난설정 was on stays green after 화재설정 goes on.
+func accent_color() -> Color:
+	if not str(data.get("colorFrom", "")).strip_edges().is_empty():
+		var page_view := _page_view()
+		var to := page_view.engaged_to(str(data.get("id", ""))) if page_view != null else ""
+		var owner_view := page_view.get_view(to) if not to.is_empty() else null
+		if owner_view != null:
+			return owner_view.accent_color()
+	return _color("color", "primary")
+
+
 func _draw_button() -> void:
-	var accent := _color("color", "primary")
+	var accent := accent_color()
 	# An options button is never "on": its value picks the text, not the colour.
 	var on := _norm() > 0.5 and not keeps_value()
 	var face := accent if on else _color("background", "surface")
@@ -928,7 +978,8 @@ static func _rounded_rect(rect: Rect2, r: float) -> PackedVector2Array:
 ## A button's text colour: style.textColorOn while it is on, when set, else textColor.
 func _button_ink() -> Color:
 	var on_ink: Variant = _style("textColorOn", "")
-	if _norm() > 0.5 and on_ink != null and not str(on_ink).is_empty():
+	# Like its face, an options or input button is never "on".
+	if _norm() > 0.5 and not keeps_value() and on_ink != null and not str(on_ink).is_empty():
 		return GuiTheme.to_color(on_ink)
 	return _color("textColor", "text")
 
@@ -947,7 +998,8 @@ func _button_text() -> String:
 		if index >= 0 and index < opts.size():
 			return expand(str(opts[index]))
 		# No option picked (value -1): the button's own text, e.g. 차임파일.
-	var group := int(data.get("group", 0))
+	# "group" may be a $param in a repeat ("$grp").
+	var group := expand(str(data.get("group", 0))).to_int()
 	if group > 0 and not overrides.has("text"):
 		var group_name := GuiSiteData.group_name(group)
 		if not group_name.is_empty():
@@ -955,11 +1007,16 @@ func _button_text() -> String:
 	return expand(str(_style("text", "")))
 
 
+## The icons a button can draw (style.icon).
+const ICONS := ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd",
+		"prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu"]
+
+
 ## Text and icon of a button, centred in its block.
 func _draw_button_content() -> void:
 	var text := _button_text()
 	var icon := str(_style("icon", "none"))
-	if icon in ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next"]:
+	if icon in ICONS:
 		# Record is red unless the widget sets its own icon colour.
 		var icon_color := _color("iconColor", "danger" if icon == "record" else "text")
 		# With text, the icon takes the upper part and the text the lower.
@@ -977,6 +1034,14 @@ func _draw_button_content() -> void:
 			"ffwd": _draw_double_arrow(icon_rect, "right", icon_color)
 			"prev": _draw_track_arrow(icon_rect, "left", icon_color)
 			"next": _draw_track_arrow(icon_rect, "right", icon_color)
+			"connect": _draw_plug(icon_rect, icon_color)
+			"vol_up": _draw_speaker(icon_rect, true, icon_color)
+			"vol_down": _draw_speaker(icon_rect, false, icon_color)
+			"mp3": _draw_file(icon_rect, "mp3", icon_color)
+			"input": _draw_input(icon_rect, icon_color)
+			"file_prev": _draw_file(icon_rect, "left", icon_color)
+			"file_next": _draw_file(icon_rect, "right", icon_color)
+			"vu": _draw_vu_icon(icon_rect)
 			_: _draw_arrow(icon_rect, icon, icon_color)
 	else:
 		_draw_text(Rect2(Vector2.ZERO, size), text, _button_ink())
@@ -1030,6 +1095,84 @@ func _draw_track_arrow(rect: Rect2, direction: String, color: Color) -> void:
 	var near_x := c.x + dir * r * 0.8
 	var far_x := c.x + dir * r * 1.15
 	draw_rect(Rect2(minf(near_x, far_x), c.y - r, absf(far_x - near_x), r * 2.0), color)
+
+
+## --- line icons -----------------------------------------------------------------
+## Drawn on a square of half size r around the rect's centre: points are
+## given in units of r, (-1, -1) top left … (1, 1) bottom right.
+
+func _icon_frame(rect: Rect2) -> Array:
+	return [rect.get_center(), minf(rect.size.x, rect.size.y) * 0.3]
+
+
+func _icon_points(frame: Array, units: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for u: Vector2 in units:
+		out.append(frame[0] + u * frame[1])
+	return out
+
+
+func _icon_line(frame: Array, units: Array, color: Color) -> void:
+	draw_polyline(_icon_points(frame, units), color, maxf(1.5, frame[1] * 0.14), true)
+
+
+## A power plug: body, two prongs, cable.
+func _draw_plug(rect: Rect2, color: Color) -> void:
+	var f := _icon_frame(rect)
+	draw_colored_polygon(_icon_points(f, [Vector2(-0.5, -0.3), Vector2(0.5, -0.3),
+			Vector2(0.5, 0.1), Vector2(0.2, 0.45), Vector2(-0.2, 0.45), Vector2(-0.5, 0.1)]), color)
+	for x in [-0.28, 0.28]:
+		_icon_line(f, [Vector2(x, -0.3), Vector2(x, -0.85)], color)
+	_icon_line(f, [Vector2(0, 0.45), Vector2(0, 0.95)], color)
+
+
+## A loudspeaker with + (volume up) or − (volume down).
+func _draw_speaker(rect: Rect2, up: bool, color: Color) -> void:
+	var f := _icon_frame(rect)
+	draw_colored_polygon(_icon_points(f, [Vector2(-0.95, -0.3), Vector2(-0.55, -0.3),
+			Vector2(-0.05, -0.8), Vector2(-0.05, 0.8), Vector2(-0.55, 0.3), Vector2(-0.95, 0.3)]), color)
+	_icon_line(f, [Vector2(0.3, 0), Vector2(0.95, 0)], color)
+	if up:
+		_icon_line(f, [Vector2(0.625, -0.33), Vector2(0.625, 0.33)], color)
+
+
+## A page with a folded corner and, inside, "MP3" or an arrow ("left", "right").
+func _draw_file(rect: Rect2, inside: String, color: Color) -> void:
+	var f := _icon_frame(rect)
+	_icon_line(f, [Vector2(0.25, -0.95), Vector2(-0.7, -0.95), Vector2(-0.7, 0.95),
+			Vector2(0.7, 0.95), Vector2(0.7, -0.5), Vector2(0.25, -0.95), Vector2(0.25, -0.5),
+			Vector2(0.7, -0.5)], color)
+	var r: float = f[1]
+	match inside:
+		"mp3":
+			var box := Rect2(f[0] + Vector2(-1.0, 0.0) * r, Vector2(2.0, 0.7) * r)
+			draw_rect(box.grow_individual(-r * 0.05, 0, -r * 0.05, 0), color)
+			_draw_text(box, "MP3", _color("background", "surface"), maxi(8, int(r * 0.55)))
+		"left", "right":
+			var d := -1.0 if inside == "left" else 1.0
+			_icon_line(f, [Vector2(-0.45 * d, 0.2), Vector2(0.4 * d, 0.2)], color)
+			_icon_line(f, [Vector2(0.1 * d, -0.1), Vector2(0.45 * d, 0.2), Vector2(0.1 * d, 0.5)], color)
+
+
+## An input: an arrow going into a jack socket.
+func _draw_input(rect: Rect2, color: Color) -> void:
+	var f := _icon_frame(rect)
+	var r: float = f[1]
+	draw_arc(f[0] + Vector2(0.45, 0) * r, r * 0.45, 0, TAU, 32, color, maxf(1.5, r * 0.14), true)
+	draw_circle(f[0] + Vector2(0.45, 0) * r, r * 0.14, color)
+	_icon_line(f, [Vector2(-0.95, 0), Vector2(-0.15, 0)], color)
+	_icon_line(f, [Vector2(-0.45, -0.3), Vector2(-0.15, 0), Vector2(-0.45, 0.3)], color)
+
+
+## A level meter: three columns of five bars, green, yellow, red at the top.
+func _draw_vu_icon(rect: Rect2) -> void:
+	var f := _icon_frame(rect)
+	var r: float = f[1]
+	var colors := [Color("#E53935"), Color("#FDD835"), Color("#43A047"), Color("#43A047"), Color("#43A047")]
+	for col in 3:
+		for row in 5:
+			var at: Vector2 = f[0] + Vector2(-0.85 + col * 0.6, -0.9 + row * 0.38) * r
+			draw_rect(Rect2(at, Vector2(0.5, 0.26) * r), colors[row])
 
 
 ## A solid triangle pointing [param direction], centred in [param rect].

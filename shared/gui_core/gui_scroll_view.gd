@@ -23,10 +23,17 @@ const WHEEL_COLS := 2.0
 const PAN_PER_STEP := 6.0
 
 var content := Control.new()  ## Holds the area's blocks.
-var _window := Control.new()  ## Clips them; takes swipes on empty spots.
+var _window := Control.new()  ## Takes swipes on empty spots.
+## Clips the blocks, a little outside the window so a 3D button's shadow
+## fades out instead of being cut into a dark band: SHADOW_ROOM above and
+## below, and less than half a gap at the sides (no next bank shows).
+var _clip := Control.new()
+const SHADOW_ROOM := 10.0
+var _room := Vector2.ZERO
 
 var _offset := 0.0            ## Columns scrolled.
 var _max := 0.0
+var _min := 0.0               ## Columns scrolled at the left end: empty banks before it.
 var _view_cols := 1.0
 var _pitch := 1.0             ## px from one column to the next.
 var _view := Rect2()          ## The window, in this view's coordinates.
@@ -42,9 +49,11 @@ var _tween: Tween
 
 
 func _init() -> void:
-	_window.clip_contents = true
+	_clip.clip_contents = true
+	_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_window.add_child(content)
+	_clip.add_child(content)
+	_window.add_child(_clip)
 	add_child(_window)
 	_window.gui_input.connect(_on_window_input)
 
@@ -69,17 +78,35 @@ func set_metrics(entry: Dictionary) -> void:
 	_pitch = GuiGrid.pitch(entry).x
 	_window.position = _view.position
 	_window.size = _view.size
+	var gap := maxf(0.0, _pitch - GuiGrid.cell_size(entry).x)
+	_room = Vector2(maxf(0.0, floorf(gap / 2.0) - 1.0), SHADOW_ROOM)
+	_clip.position = -_room
+	_clip.size = _view.size + _room * 2.0
+	# Banks before the first block are left out, e.g. bank A of the GPI area
+	# when there are no onboard GPIs (its repeat set to 0 copies). The banks
+	# end with the last block when the grid is no wider ("cols").
+	_min = 0.0
+	var blocks := _blocks()
+	if not blocks.is_empty():
+		var first: float = blocks.map(func(b: Dictionary) -> float: return b["col"]).min()
+		_min = minf(floorf(first / _bank_length()) * _bank_length(), _max)
+	_offset = clampf(_offset, _min, _max)
 	_move_content()
+
+
+func _bank_length() -> float:
+	var length := float(data.get("bank", 0))
+	return length if length > 0.0 else _view_cols
 
 
 func _move_content() -> void:
 	# The blocks' positions are relative to the whole area.
-	content.position = Vector2(-_offset * _pitch, 0) - _view.position
+	content.position = Vector2(-_offset * _pitch, 0) - _view.position + _room
 	queue_redraw()
 
 
 func scroll_to(cols: float) -> void:
-	cols = clampf(cols, 0.0, _max)
+	cols = clampf(cols, _min, _max)
 	if is_equal_approx(cols, _offset):
 		return
 	_offset = cols
@@ -95,14 +122,14 @@ func step_cols() -> float:
 
 ## The places the area rests at: the left edge of each block, and both ends.
 func _stops() -> Array[float]:
-	var out: Array[float] = [0.0, _max]
+	var out: Array[float] = [_min, _max]
 	var blocks := _blocks()
 	for b: Dictionary in blocks:
-		if b["col"] < _max:
+		if b["col"] < _max and b["col"] > _min:
 			out.append(b["col"])
 	if blocks.is_empty():
 		# Nothing to line up with (an empty 선번장): every arrow step is a stop.
-		var at := step_cols()
+		var at := _min + step_cols()
 		while at < _max:
 			out.append(at)
 			at += step_cols()
@@ -125,6 +152,8 @@ func _blocks() -> Array[Dictionary]:
 		if w["type"] != "repeat":
 			out.append({"col": float(w.get("col", 0)), "params": w.get("params", {})})
 			continue
+		if GuiPackage.is_empty_repeat(w):
+			continue
 		var param := str(w.get("param", "n"))
 		for copy: Dictionary in w.get("children", []):
 			var number: Variant = copy.get("params", {}).get(param)
@@ -144,7 +173,7 @@ func _nearest_stop(cols: float) -> float:
 ## Where one press of an arrow ([param direction] -1 or 1) goes: a step on,
 ## lined up with a block, and always at least to the next stop that way.
 func arrow_target(direction: int) -> float:
-	var target := _nearest_stop(clampf(_offset + direction * step_cols(), 0.0, _max))
+	var target := _nearest_stop(clampf(_offset + direction * step_cols(), _min, _max))
 	if (target - _offset) * direction > 0.01:
 		return target
 	return _next_stop(direction)
@@ -152,7 +181,7 @@ func arrow_target(direction: int) -> float:
 
 ## The first stop beyond the current place, going [param direction].
 func _next_stop(direction: float) -> float:
-	var next := _max if direction > 0 else 0.0
+	var next := _max if direction > 0 else _min
 	for stop in _stops():
 		if (stop - _offset) * direction > 0.01 and absf(stop - _offset) < absf(next - _offset):
 			next = stop
@@ -185,20 +214,18 @@ func _stop_glide() -> void:
 ## (1, 2, 3 …).
 func banks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not (data.get("bankButtons", true) or _pages_bar()) or _max <= 0.01:
+	if not (data.get("bankButtons", true) or _pages_bar()) or _max - _min <= 0.01:
 		return out
-	var length := float(data.get("bank", 0))
-	if length <= 0.0:
-		length = _view_cols
+	var length := _bank_length()
 	var names := str(data.get("bankNames", "")).split(",", false)
 	var numbered: bool = data.get("bankLabel", "range") == "number"
-	for i in ceili(_max / length - 0.001) + 1:
+	for i in range(roundi(_min / length), ceili(_max / length - 0.001) + 1):
 		var bank_name := ""
 		if i < names.size():
 			bank_name = names[i].strip_edges()
 		elif not numbered:
 			bank_name = _bank_range(i * length, (i + 1) * length)
-		out.append({"at": minf(i * length, _max),
+		out.append({"at": clampf(i * length, _min, _max),
 				"name": bank_name if not bank_name.is_empty() else str(i + 1)})
 	return out
 
@@ -345,7 +372,7 @@ func _draw() -> void:
 		var current := _current_bank(list)
 		for i in buttons.size():
 			_draw_bank_button(buttons[i], list[i]["name"], i == current)
-	_draw_bar_arrow(parts["left"], "left", _offset > 0.01)
+	_draw_bar_arrow(parts["left"], "left", _offset > _min + 0.01)
 	_draw_bar_arrow(parts["right"], "right", _offset < _max - 0.01)
 	var track: Rect2 = parts["track"]
 	var thumb := _thumb()
@@ -366,7 +393,7 @@ func _draw_pages_bar(parts: Dictionary) -> void:
 	dim.a = 0.45
 	var off := ink
 	off.a = 0.18
-	_draw_arrow(parts["left"], "left", ink if _offset > 0.01 else off)
+	_draw_arrow(parts["left"], "left", ink if _offset > _min + 0.01 else off)
 	_draw_arrow(parts["right"], "right", ink if _offset < _max - 0.01 else off)
 	var buttons: Array[Rect2] = parts["banks"]
 	if buttons.is_empty():
@@ -509,7 +536,7 @@ func wheel_step(event: InputEvent, direction: float) -> int:
 ## of the step, moved onto a block edge.
 func step_stop(cols: float) -> float:
 	var step := step_cols()
-	return _nearest_stop(clampf(roundf(cols / step) * step, 0.0, _max))
+	return _nearest_stop(clampf(roundf(cols / step) * step, _min, _max))
 
 
 ## Which way [param event] scrolls sideways: negative is left, positive right,

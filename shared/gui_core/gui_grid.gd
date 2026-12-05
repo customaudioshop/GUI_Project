@@ -172,7 +172,7 @@ static func _scroll_box(w: Dictionary, r: Rect2, outer: Dictionary, scrolled: fl
 			view.position.y = r.position.y + cell.y + gap
 	var used := view_cols
 	for child: Dictionary in w["children"]:
-		if not GuiWidgetTypes.is_back(child["type"]):
+		if not GuiWidgetTypes.is_back(child["type"]) and not GuiPackage.is_empty_repeat(child):
 			used = maxi(used, cells_of(child).end.x)
 	# As wide as its grid's "cols" (Builder and Play alike, so Play scrolls as
 	# far as the Builder shows), or to its last block when that is further.
@@ -212,6 +212,8 @@ static func unreachable(theme: Dictionary, layout: Dictionary, page: Dictionary)
 ## [param list] can be seen in.
 static func _find_unreachable(list: Array, rects: Dictionary, region: Rect2, out: Dictionary) -> void:
 	for w: Dictionary in list:
+		if GuiPackage.is_empty_repeat(w):
+			continue  # shows nothing, so nothing can be out of reach
 		var entry: Dictionary = rects[w["id"]]
 		var r: Rect2 = entry["rect"]
 		# A full-area background follows its container, wherever its cells are.

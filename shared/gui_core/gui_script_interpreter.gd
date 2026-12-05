@@ -219,18 +219,18 @@ func _binary(b: Dictionary) -> Variant:
 	var op: int = b["op"]
 	# and / or stop early: the right side is not worked out when it can't matter.
 	if op == GuiScript.T_AND or op == GuiScript.T_OR:
-		var l: Variant = _eval(b["left"])
+		var lv: Variant = _eval(b["left"])
 		if _done():
 			return null
-		var l_true: bool = l is bool and l
+		var l_true: bool = lv is bool and lv
 		if op == GuiScript.T_AND and not l_true:
 			return false
 		if op == GuiScript.T_OR and l_true:
 			return true
-		var r: Variant = _eval(b["right"])
+		var rv: Variant = _eval(b["right"])
 		if _done():
 			return null
-		return r is bool and r
+		return rv is bool and rv
 
 	var left: Variant = _eval(b["left"])
 	if _done():
@@ -268,24 +268,24 @@ static func _same(a: Variant, b: Variant) -> bool:
 	return typeof(a) == typeof(b) and a == b
 
 
-func _call(call: Dictionary) -> Variant:
+func _call(call_node: Dictionary) -> Variant:
 	var a := []
-	for arg: Dictionary in call["args"]:
+	for arg: Dictionary in call_node["args"]:
 		var v: Variant = _eval(arg)
 		if _done():
 			return null
 		a.append(v)
-	var name: String = call["name"]
+	var name: String = call_node["name"]
 	match name:
 		"str":
 			return GuiScript.text_of(a[0])
 		"num":
 			if a[0] is String and (a[0] as String).strip_edges().is_valid_float():
 				return (a[0] as String).strip_edges().to_float()
-			return _fail(call["args"][0]["span"], "\"%s\" is not a number" % GuiScript.text_of(a[0]))
+			return _fail(call_node["args"][0]["span"], "\"%s\" is not a number" % GuiScript.text_of(a[0]))
 	for i in a.size():
 		if not a[i] is float:
-			return _fail(call["args"][i]["span"], "%s() needs a number" % name)
+			return _fail(call_node["args"][i]["span"], "%s() needs a number" % name)
 	match name:
 		"clamp": return clampf(a[0], minf(a[1], a[2]), maxf(a[1], a[2]))
 		"min": return minf(a[0], a[1])
@@ -296,6 +296,6 @@ func _call(call: Dictionary) -> Variant:
 		"abs": return absf(a[0])
 		"scale":
 			if a[1] == a[2]:
-				return _fail(call["span"], "scale() needs inMin and inMax to differ")
+				return _fail(call_node["span"], "scale() needs inMin and inMax to differ")
 			return a[3] + (a[0] - a[1]) * (a[4] - a[3]) / (a[2] - a[1])
-	return _fail(call["span"], "Unknown function '%s'" % name)
+	return _fail(call_node["span"], "Unknown function '%s'" % name)

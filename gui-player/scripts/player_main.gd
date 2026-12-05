@@ -30,6 +30,8 @@ var _scripting := GuiScripting.new()
 
 
 func _ready() -> void:
+	# A click outside the focused text field ends its editing.
+	GuiFocusRelease.install(self)
 	_open_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	_open_dialog.use_native_dialog = true
 	_open_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -167,7 +169,7 @@ func show_page(id: String) -> void:
 	_page_view.scroll_state = _scroll
 	_page_view.setup_state = _setup_state
 	_page_view.widget_event.connect(_on_widget_event)
-	_page_view.page_requested.connect(func(id: String) -> void: show_page.call_deferred(id))
+	_page_view.page_requested.connect(func(target: String) -> void: show_page.call_deferred(target))
 	_page_view.quit_requested.connect(get_tree().quit)
 	add_child(_page_view)
 	_page_view.build(pkg, layout, page, true)

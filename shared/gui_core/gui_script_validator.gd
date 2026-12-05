@@ -257,26 +257,26 @@ func _infer_binary(b: Dictionary) -> int:
 	return GuiScript.BOOL
 
 
-func _infer_call(call: Dictionary) -> int:
+func _infer_call(call_node: Dictionary) -> int:
 	var types := []
-	for a: Dictionary in call["args"]:
+	for a: Dictionary in call_node["args"]:
 		types.append(_infer(a))
 	var functions: Dictionary = _ctx["functions"]
-	var name: String = call["name"]
+	var name: String = call_node["name"]
 	if not functions.has(name):
-		GuiScript.error(_diagnostics, GuiScript.UNKNOWN_FUNCTION, call["span"],
+		GuiScript.error(_diagnostics, GuiScript.UNKNOWN_FUNCTION, call_node["span"],
 			"Unknown function '%s'%s" % [name, GuiScript.suggest(name, functions.keys())])
 		return GuiScript.ANY
 	var spec: Dictionary = functions[name]
 	var params: Array = spec["params"]
 	if types.size() != params.size():
-		GuiScript.error(_diagnostics, GuiScript.ARGUMENT_COUNT, call["span"],
+		GuiScript.error(_diagnostics, GuiScript.ARGUMENT_COUNT, call_node["span"],
 			"%s() takes %d argument(s) but got %d" % [name, params.size(), types.size()])
 		return spec["returns"]
 	for i in types.size():
 		var want: int = params[i]
 		if want != GuiScript.ANY and types[i] != GuiScript.ANY and types[i] != want:
-			GuiScript.error(_diagnostics, GuiScript.TYPE_MISMATCH, call["args"][i]["span"],
+			GuiScript.error(_diagnostics, GuiScript.TYPE_MISMATCH, call_node["args"][i]["span"],
 				"Argument %d of %s() must be %s, got %s" % [i + 1, name, GuiScript.type_name(want), GuiScript.type_name(types[i])])
 	return spec["returns"]
 
