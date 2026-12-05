@@ -11,7 +11,12 @@ GUI Builder가 만들고 GUI Player가 실행하는 파일 형식입니다. 화�
 
 ## 1. 파일 구성
 
-확장자는 `.guipkg`이고 내용은 zip입니다.
+파일은 두 종류입니다.
+
+- **`.guiproj`**: 프로젝트 파일. 2장부터 설명하는 내용 전부를 담은 JSON이고, Builder가 열고 저장하며 Player가 실행합니다. 이미지(`images/`)와 현장 데이터(`data/`)는 이 파일 옆 폴더에 둡니다. 예전 이름 `.guipkg.json` 파일도 열리며, 저장하면 `.guiproj`로 저장됩니다.
+- **`.guipkg`**: 배포용 패키지(예정). 프로젝트와 폴더를 하나로 묶은 zip입니다.
+
+`.guipkg`의 구성은 다음과 같습니다.
 
 ```
 my_mixer.guipkg

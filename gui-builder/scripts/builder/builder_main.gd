@@ -10,7 +10,10 @@ extends Control
 ## each kind of change and cannot miss one.
 
 const HISTORY_LIMIT := 200
-const FILE_FILTER := "*.guipkg.json ; GUI package"
+## A project is a .guiproj file (JSON). Files of the older name
+## (.guipkg.json) still open; saving one writes it as .guiproj.
+const PROJECT_EXT := ".guiproj"
+const FILE_FILTER := "*.guiproj, *.guipkg.json ; GUI project"
 
 var pkg: Dictionary
 var file_path := ""
@@ -829,8 +832,8 @@ func _save() -> void:
 
 
 func _save_to(path: String) -> void:
-	if not path.ends_with(".guipkg.json"):
-		path = path.trim_suffix(".json") + ".guipkg.json"
+	if not path.ends_with(PROJECT_EXT):
+		path = path.trim_suffix(".json").trim_suffix(".guipkg") + PROJECT_EXT
 	if path.get_base_dir() != GuiAssets.base_dir:
 		GuiAssets.move_package(pkg, path.get_base_dir())
 	var err := GuiPackage.save_file(pkg, path)

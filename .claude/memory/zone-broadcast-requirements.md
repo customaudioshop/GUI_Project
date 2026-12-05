@@ -16,4 +16,4 @@ Target screen (user's reference image, a PA/broadcast control panel): bottom are
 Built for it on 2026-12-04: `repeat` widget (template stored once, copies generated; see docs/Package-format.md "반복 영역").
 
 **Why:** Shapes how zone/broadcast widgets and scripts are designed.
-**How to apply:** Next pieces are the broadcast-program selector (one-of-8) and START TRANSMISSION; the main device's network command format is still unknown, so the `ZONE $dev $zone $value` text in test.guipkg.json is a placeholder. See [[gui-builder-design-decisions]].
+**How to apply:** Next pieces are the broadcast-program selector (one-of-8) and START TRANSMISSION; the main device's network command format is still unknown, so the `ZONE $dev $zone $value` text in test.guiproj is a placeholder. See [[gui-builder-design-decisions]].

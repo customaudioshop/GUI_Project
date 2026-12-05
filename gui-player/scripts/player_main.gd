@@ -14,7 +14,7 @@ extends Control
 ## that reach a device are only printed so far: device connections and receive
 ## rules come next.
 ##
-## A package can be given on the command line:  godot --path gui-player -- my.guipkg.json
+## A package can be given on the command line:  godot --path gui-player -- my.guiproj
 
 const LAST_PATH_FILE := "user://last_package.txt"
 
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_open_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	_open_dialog.use_native_dialog = true
 	_open_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	_open_dialog.filters = PackedStringArray(["*.guipkg.json ; GUI package"])
+	_open_dialog.filters = PackedStringArray(["*.guiproj, *.guipkg.json ; GUI project"])
 	_open_dialog.file_selected.connect(_open)
 	add_child(_open_dialog)
 	get_window().size_changed.connect(_on_window_resized)
