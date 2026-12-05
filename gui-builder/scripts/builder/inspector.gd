@@ -18,6 +18,7 @@ signal id_changed(new_id: String)
 signal layout_edited
 
 const FIELD_WIDTH := 220.0
+const LABEL_WIDTH := 120.0  ## every label, so the fields share one left edge
 const MAX_CELLS := 64
 
 ## Theme entries offered with nothing selected: [path, label].
@@ -459,8 +460,9 @@ func _row(label: String, field: Control) -> void:
 	var row := HBoxContainer.new()
 	var l := Label.new()
 	l.text = label
-	l.custom_minimum_size.x = 120
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Labels keep one fixed width, so every field starts on the same line
+	# however wide the panel is; the field takes the rest.
+	l.custom_minimum_size.x = LABEL_WIDTH
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long names wrap, never widen
 	field.custom_minimum_size.x = FIELD_WIDTH
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -479,11 +481,10 @@ func _linked_rows(fields: Array, link: Control) -> void:
 		var row := HBoxContainer.new()
 		var l := Label.new()
 		l.text = f[0]
-		l.custom_minimum_size.x = 120
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.custom_minimum_size.x = LABEL_WIDTH
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var field: Control = f[1]
-		field.custom_minimum_size.x = FIELD_WIDTH - 44
+		field.custom_minimum_size.x = FIELD_WIDTH - 32
 		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
 		row.add_child(field)
@@ -500,20 +501,23 @@ func _link_button(on: bool) -> Button:
 	b.button_pressed = on
 	b.flat = true
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(40, 0)
+	b.custom_minimum_size = Vector2(28, 0)
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	b.tooltip_text = "Link columns and rows: keep cells square (1:1)"
 	b.toggled.connect(func(_on: bool) -> void: b.queue_redraw())
 	b.draw.connect(func() -> void:
 		var color := Color(1.0, 0.75, 0.2) if b.button_pressed else Color(0.55, 0.57, 0.62)
-		var c := b.size / 2.0
+		# The chain stands under the up/down arrows of the number fields below,
+		# which sit this far in from their right edge.
+		var x := b.size.x - 8.0
+		var cy := b.size.y / 2.0
 		var w := 12.0
 		var h := 14.0
 		# Brackets from the two fields to the chain.
-		b.draw_line(Vector2(4, 10), Vector2(c.x - 4, 10), color, 2.0)
-		b.draw_line(Vector2(4, b.size.y - 10), Vector2(c.x - 4, b.size.y - 10), color, 2.0)
-		b.draw_line(Vector2(c.x - 4, 10), Vector2(c.x - 4, c.y - h - 2), color, 2.0)
-		b.draw_line(Vector2(c.x - 4, b.size.y - 10), Vector2(c.x - 4, c.y + h + 2), color, 2.0)
+		b.draw_line(Vector2(2, 10), Vector2(x, 10), color, 2.0)
+		b.draw_line(Vector2(2, b.size.y - 10), Vector2(x, b.size.y - 10), color, 2.0)
+		b.draw_line(Vector2(x, 10), Vector2(x, cy - h - 2), color, 2.0)
+		b.draw_line(Vector2(x, b.size.y - 10), Vector2(x, cy + h + 2), color, 2.0)
 		# Two links; apart when off.
 		var apart := 0.0 if b.button_pressed else 5.0
 		var box := StyleBoxFlat.new()
@@ -521,8 +525,8 @@ func _link_button(on: bool) -> Button:
 		box.border_color = color
 		box.set_border_width_all(2)
 		box.set_corner_radius_all(6)
-		b.draw_style_box(box, Rect2(c.x - 4 - w / 2.0, c.y - h - apart, w, h + 4))
-		b.draw_style_box(box, Rect2(c.x - 4 - w / 2.0, c.y - 4 + apart, w, h + 4)))
+		b.draw_style_box(box, Rect2(x - w / 2.0, cy - h - apart, w, h + 4))
+		b.draw_style_box(box, Rect2(x - w / 2.0, cy - 4 + apart, w, h + 4)))
 	return b
 
 

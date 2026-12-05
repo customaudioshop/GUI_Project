@@ -5,3 +5,4 @@
 - [Conversation logs](conversations/) — per-day Markdown transcripts (2026-10-03.md, 2026-10-04.md), converted from session .jsonl
 - [Zone/broadcast requirements](zone-broadcast-requirements.md) — 64 devices x 16 zones on RS-422 chain, 8 multi-source broadcasts, send-only first
 - [Git sync includes images/](git-sync-include-images.md) — always add gui-builder/images/ when syncing; image paths stay relative
+- [Push to main](feedback-git-push-main.md) — commit/push straight to main, no branch; include gui-builder/test.guipkg.json

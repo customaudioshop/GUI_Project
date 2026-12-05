@@ -24277,23 +24277,49 @@
               "type": "label"
             },
             {
-              "ch": 3,
+              "ch": 2,
               "col": 33,
-              "cw": 4,
-              "id": "rm_load",
+              "cw": 2,
+              "id": "fire_sync1",
               "mode": "momentary",
               "on": {},
               "receive": [],
-              "remote": "load",
-              "row": 15,
+              "row": 13,
               "style": {
                 "background": "#C4C4C4",
                 "color": "#2E8B3E",
-                "fontSize": 22,
+                "fontSize": 20,
                 "fontWeight": "bold",
                 "look": "3D",
                 "radius": 6,
-                "text": "불러오기",
+                "text": "동기화",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 35,
+              "cw": 2,
+              "id": "fire_cancel1",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 13,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "취소",
                 "textColor": "#202020"
               },
               "type": "button",
@@ -24308,12 +24334,42 @@
               "ch": 3,
               "col": 33,
               "cw": 4,
-              "id": "rm_save",
+              "id": "fire_load1",
               "mode": "momentary",
               "on": {},
               "receive": [],
-              "remote": "save",
+              "row": 15,
+              "store": "fire_macro",
+              "storeAction": "load",
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "불러오기\nDEV → PC",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 3,
+              "col": 33,
+              "cw": 4,
+              "id": "fire_save1",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
               "row": 18,
+              "store": "fire_macro",
+              "storeAction": "save",
               "storeAuto": true,
               "style": {
                 "background": "#C4C4C4",
@@ -24322,7 +24378,7 @@
                 "fontWeight": "bold",
                 "look": "3D",
                 "radius": 6,
-                "text": "저장하기",
+                "text": "저장하기\nPC → DEV",
                 "textColor": "#202020"
               },
               "type": "button",
@@ -25830,15 +25886,69 @@
               "type": "label"
             },
             {
+              "ch": 2,
+              "col": 33,
+              "cw": 2,
+              "id": "fire_sync2",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 13,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "동기화",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 35,
+              "cw": 2,
+              "id": "fire_cancel2",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 13,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "취소",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
               "ch": 3,
               "col": 33,
               "cw": 4,
-              "id": "gen_load",
+              "id": "fire_load2",
               "mode": "momentary",
               "on": {},
               "receive": [],
               "row": 15,
-              "store": "general",
+              "store": "fire_macro",
               "storeAction": "load",
               "style": {
                 "background": "#C4C4C4",
@@ -25862,12 +25972,12 @@
               "ch": 3,
               "col": 33,
               "cw": 4,
-              "id": "gen_save",
+              "id": "fire_save2",
               "mode": "momentary",
               "on": {},
               "receive": [],
               "row": 18,
-              "store": "general",
+              "store": "fire_macro",
               "storeAction": "save",
               "storeAuto": true,
               "style": {

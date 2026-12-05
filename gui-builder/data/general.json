@@ -2,7 +2,7 @@
   "general": {
     "values": {
       "gen_prio": 1.0,
-      "gen_login_use": 1.0,
+      "gen_login_use": 0.0,
       "gen_smx": 3.0,
       "gen_gpi": 1.0,
       "gen_tts0": 0.0,
