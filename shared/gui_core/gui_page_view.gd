@@ -31,6 +31,7 @@ var timer_edit: GuiTimerEdit
 var macro_edit: GuiMacroEdit
 var remote_edit: GuiRemoteEdit
 var account_edit: GuiAccountEdit
+var login_form: GuiLoginForm
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
@@ -52,6 +53,7 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	macro_edit = GuiMacroEdit.new(self, setup_state)
 	remote_edit = GuiRemoteEdit.new(self, setup_state)
 	account_edit = GuiAccountEdit.new(self)
+	login_form = GuiLoginForm.new(self, pkg)
 	relayout()
 	zone_setup.build_map()
 	zone_setup.layout_map()
@@ -60,6 +62,7 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	if interactive:
 		macro_edit.start()
 		remote_edit.start()
+		login_form.start()
 	refresh_engaged()
 
 
@@ -88,6 +91,8 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 				setup_state.get_or_add("texts", {})[id] = text
 				if _interactive and macro_edit != null:
 					macro_edit.text_changed(id, text)
+				if _interactive and login_form != null:
+					login_form.text_changed(id, text)
 				if _interactive:
 					_store_changed(id))
 		if interactive and view.has_editable_rows():
@@ -122,6 +127,7 @@ func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 			timer_edit.handle(widget_id, event, value)
 			macro_edit.handle(widget_id, value)
 			remote_edit.handle(widget_id)
+			login_form.handle(widget_id)
 			_store_pressed(widget_id)
 		elif event == "change":
 			timer_edit.changed(widget_id)

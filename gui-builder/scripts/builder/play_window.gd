@@ -97,7 +97,7 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 	_layout = _pkg["layouts"][layout_index]
 	GuiLogin.log_out()  # Play starts the app: log in again
 	var s := GuiPackage.screen_size(_layout)
-	title = "Play - %s (%d x %d)" % [_layout["name"], s.x, s.y]
+	title = "Play - %s - %s (%d x %d)" % [GuiPackage.project_label(_pkg), _layout["name"], s.x, s.y]
 	_size_to(s)
 	_page_select.clear()
 	for page: Dictionary in _layout["pages"]:
@@ -124,6 +124,15 @@ func _size_to(screen_size: Vector2i) -> void:
 
 
 func _show_page(index: int) -> void:
+	# While a login is needed, the layout's login page stands in for any page.
+	var pages: Array = _layout["pages"]
+	var wanted := str(pages[index]["id"])
+	var shown := GuiLogin.page_to_show(_pkg, _layout, wanted)
+	if shown != wanted:
+		for i in pages.size():
+			if pages[i]["id"] == shown:
+				index = i
+		_page_select.selected = index
 	if _page_view:
 		_page_view.queue_free()
 	_page_view = GuiPageView.new()

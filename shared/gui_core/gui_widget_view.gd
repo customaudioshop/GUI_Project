@@ -570,7 +570,9 @@ func _press(type: String, pos: Vector2) -> void:
 			if is_number_input():
 				open_inline_edit(str(roundi(get_value())), "", _enter_number)
 			elif is_text_input():
-				open_inline_edit(text_value, expand(str(_style("text", ""))), _enter_text)
+				# A login page's password field: typed letters show as dots.
+				var secret := str(data.get("login", "")) == "pw"
+				open_inline_edit(text_value, expand(str(_style("text", ""))), _enter_text, Rect2(), secret)
 			elif is_option_list():
 				open_option_list()
 			elif is_cycle():
@@ -1237,6 +1239,8 @@ func _button_text() -> String:
 	if is_number_input() and not overrides.has("text"):
 		return str(roundi(get_value()))
 	if is_text_input() and not text_value.is_empty() and not overrides.has("text"):
+		if str(data.get("login", "")) == "pw":
+			return "•".repeat(text_value.length())
 		return text_value
 	if is_cycle() and not overrides.has("text"):
 		var opts := options()

@@ -100,7 +100,8 @@ func _build_toolbar() -> void:
 			["Paste", _paste.bind(false), "Paste with new ids: separate buttons with their own scripts (Ctrl+V)"],
 			["Paste linked", _paste.bind(true), "Paste on another page with the same ids: one control on several pages, sharing value, scripts and look; only position and size stay apart (Ctrl+Shift+V)"],
 			["Save as asset", _ask_save_asset, "Keep the selection (e.g. the device zone area) in this package's Assets, to put on any page later"], [],
-			["Resolution", _ask_resolution], [],
+			["Resolution", _ask_resolution],
+			["Project", _ask_project, "The project's name and version: shown on the title bar and the login window"], [],
 			["Play", _play, "Try this layout as the Player runs it, without saving (F5)"], []]:
 		if item.is_empty():
 			bar.add_child(VSeparator.new())
@@ -326,6 +327,52 @@ func _refresh_all(page_index: int) -> void:
 	_show_assets()
 	_on_selection(_canvas.selected_id)
 	_update_status()
+	_update_title()
+
+
+## The title bar shows the project's name and version ("meta").
+func _update_title() -> void:
+	var app := get_node_or_null("/root/App")
+	if app != null and app.has_method("set_project"):
+		app.set_project(GuiPackage.project_label(pkg))
+
+
+## Asks for the project's name and version (meta.name, meta.version).
+func _ask_project() -> void:
+	var meta: Dictionary = pkg.get_or_add("meta", {})
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Project"
+	dialog.ok_button_text = "Apply"
+	var grid := GridContainer.new()
+	grid.columns = 2
+	var edits := {}
+	for key: String in ["name", "version"]:
+		var l := Label.new()
+		l.text = "Name" if key == "name" else "Version"
+		grid.add_child(l)
+		var edit := LineEdit.new()
+		edit.text = str(meta.get(key, ""))
+		edit.placeholder_text = "e.g. 1.0.0" if key == "version" else ""
+		edit.custom_minimum_size.x = 280
+		dialog.register_text_enter(edit)
+		grid.add_child(edit)
+		edits[key] = edit
+	dialog.add_child(grid)
+	dialog.confirmed.connect(func() -> void:
+		var changed := false
+		for key: String in edits:
+			var text: String = edits[key].text.strip_edges()
+			if text != str(meta.get(key, "")):
+				meta[key] = text
+				changed = true
+		if changed:
+			_record()
+			_update_title())
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
+	edits["name"].grab_focus()
 
 
 ## --- assets --------------------------------------------------------------------

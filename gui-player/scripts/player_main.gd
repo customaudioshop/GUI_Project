@@ -82,6 +82,9 @@ func _open(path: String) -> bool:
 		if child != _open_dialog:
 			child.queue_free()
 	pkg = loaded
+	# The title bar names the project and its version (meta).
+	var label := GuiPackage.project_label(pkg)
+	get_window().title = "GUI Player" + ("  -  " + label if not label.is_empty() else "")
 	_set_up_scripting()
 	GuiAssets.base_dir = path.get_base_dir()
 	_values.clear()
@@ -154,6 +157,8 @@ func _use_layout(new_layout: Dictionary) -> void:
 ## Switches to page [param id] in the current layout. GuiScript's `page` command will
 ## call this.
 func show_page(id: String) -> void:
+	# While a login is needed, a layout's login page stands in for any page.
+	id = GuiLogin.page_to_show(pkg, layout, id)
 	if id != page_id:
 		_scripting.stop_all()
 	var pages: Array = layout["pages"]

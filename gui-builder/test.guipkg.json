@@ -25889,6 +25889,225 @@
               }
             }
           ]
+        },
+        {
+          "id": "page8",
+          "name": "LOGIN",
+          "widgets": [
+            {
+              "area": "cells",
+              "ch": 13,
+              "col": 11,
+              "cw": 16,
+              "id": "login_bg",
+              "row": 4,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 16,
+              "id": "login_title",
+              "receive": [],
+              "row": 5,
+              "style": {
+                "align": "center",
+                "fontSize": 36,
+                "fontWeight": "bold",
+                "text": "로그인",
+                "textColor": "#FFFFFF"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 16,
+              "id": "login_project",
+              "login": "project",
+              "receive": [],
+              "row": 7,
+              "style": {
+                "align": "center",
+                "fontSize": 18,
+                "fontWeight": "normal",
+                "text": "Version",
+                "textColor": "#9A9A9A"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 12,
+              "cw": 4,
+              "id": "login_id_cap",
+              "receive": [],
+              "row": 9,
+              "style": {
+                "align": "right",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "아이디",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 16,
+              "cw": 9,
+              "id": "login_id",
+              "input": "text",
+              "login": "id",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "아이디 입력",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 12,
+              "cw": 4,
+              "id": "login_pw_cap",
+              "receive": [],
+              "row": 11,
+              "style": {
+                "align": "right",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "비밀번호",
+                "textColor": "#E0E0E0"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 16,
+              "cw": 9,
+              "id": "login_pw",
+              "input": "text",
+              "login": "pw",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 11,
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "비밀번호 입력",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 16,
+              "id": "login_msg",
+              "login": "message",
+              "receive": [],
+              "row": 12,
+              "style": {
+                "align": "center",
+                "fontSize": 17,
+                "fontWeight": "normal",
+                "text": "",
+                "textColor": "#FF5A5A"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 2,
+              "col": 14,
+              "cw": 5,
+              "id": "login_ok",
+              "login": "submit",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "style": {
+                "background": "#3A7BD5",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "로그인",
+                "textColor": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "action": {
+                "type": "quit"
+              },
+              "ch": 2,
+              "col": 20,
+              "cw": 5,
+              "id": "login_quit",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "종료",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            }
+          ]
         }
       ],
       "screen": {
@@ -25903,7 +26122,8 @@
   "meta": {
     "author": "",
     "created": "2026-11-30T13:04:50Z",
-    "name": "Untitled"
+    "name": "P-96",
+    "version": "1.0.0"
   },
   "outputs": [
     {

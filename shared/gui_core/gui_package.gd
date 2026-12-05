@@ -35,6 +35,7 @@ static func create(width: int, height: int, orientation := "landscape",
 		"formatVersion": FORMAT_VERSION,
 		"meta": {
 			"name": "Untitled",
+			"version": "1.0.0",
 			"author": "",
 			"created": Time.get_datetime_string_from_system(true) + "Z",
 		},
@@ -857,6 +858,21 @@ static func _apply_counts(pkg: Dictionary, list: Array) -> bool:
 			grid["cols"] = mini(int(grid.get("cols", used)), ceili(float(used) / page) * page)
 		cut = cut or inner_cut
 	return cut
+
+
+## The project's version ("meta.version", e.g. "1.0.3"), "" when it has none.
+static func project_version(pkg: Dictionary) -> String:
+	return str(pkg.get("meta", {}).get("version", "")).strip_edges()
+
+
+## The project's name and version for title bars: "P-96 (V 1.0.3)", or
+## the name alone without a version.
+static func project_label(pkg: Dictionary) -> String:
+	var project_name := str(pkg.get("meta", {}).get("name", "")).strip_edges()
+	var version := project_version(pkg)
+	if version.is_empty():
+		return project_name
+	return ("%s (V %s)" % [project_name, version]).strip_edges()
 
 
 ## The value of widget [param id] as the project has it now: its stored

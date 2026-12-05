@@ -130,12 +130,25 @@ func _process(_delta: float) -> void:
 
 ## --- title -----------------------------------------------------------------
 
+## The project open in the Builder ("P-96 (V 1.0.3)"), shown after the
+## app's own name and version.
+func set_project(label: String) -> void:
+	_project = label
+	_apply_title()
+
+
+var _project := ""
+
+
 func _apply_title() -> void:
 	var app_name := str(ProjectSettings.get_setting("application/config/name", ""))
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	if app_name.is_empty():
 		return
-	get_window().title = TITLE_FORMAT % [app_name, version] if not version.is_empty() else app_name
+	var title := TITLE_FORMAT % [app_name, version] if not version.is_empty() else app_name
+	if not _project.is_empty():
+		title += "  -  " + _project
+	get_window().title = title
 
 
 ## --- window state ----------------------------------------------------------
