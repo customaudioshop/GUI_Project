@@ -297,7 +297,10 @@ func _prop_field(prop: Dictionary) -> void:
 			_changed_for(o)
 	match prop["kind"]:
 		"text":
-			_text_field(prop["label"], str(current if current != null else ""), apply)
+			if path == "style.text":
+				_multiline_field(prop["label"], str(current if current != null else ""), apply)
+			else:
+				_text_field(prop["label"], str(current if current != null else ""), apply)
 		"lines":
 			# One entry per line; applied when the field is left, not per key.
 			var lines: Array = current if current is Array else []
@@ -533,6 +536,28 @@ func _text_field(label: String, value: String, apply: Callable) -> void:
 	e.text_submitted.connect(commit)
 	e.focus_exited.connect(commit)
 	_row(label, e)
+
+
+## A widget's text: Enter starts a new line, so a label or button can show
+## several lines. The box grows with the lines (up to 8 shown, then it
+## scrolls). The text is applied when the field is left.
+func _multiline_field(label: String, value: String, apply: Callable) -> void:
+	var t := TextEdit.new()
+	t.text = value
+	t.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	t.scroll_fit_content_height = false
+	var fit := func() -> void:
+		var lines := clampi(t.get_line_count(), 2, 8)
+		t.custom_minimum_size.y = lines * t.get_line_height() + 12
+	fit.call()
+	t.text_changed.connect(fit)
+	var last := [value]
+	t.focus_exited.connect(func() -> void:
+		# In a one-item array: a lambda cannot reassign a captured local.
+		if t.text != last[0]:
+			last[0] = t.text
+			apply.call(t.text))
+	_row(label, t)
 
 
 ## A path field with a Browse button. Paths inside the package's folder are

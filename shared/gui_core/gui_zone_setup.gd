@@ -381,6 +381,54 @@ func _forward(control: Control) -> void:
 	control.set_drag_forwarding(_drag_data.bind(control), _can_drop.bind(control), _drop.bind(control))
 
 
+## The zones the map shows, by a setting: on the map scroll area
+## "countFrom" (a widget id), "countScale", "countAdd" as on a repeat area,
+## e.g. countFrom "gen_smx", countScale 16 = 16 zones per 스피커매트릭스.
+## Zones past it are not drawn, not arranged and take no room; their places
+## stay saved, so raising the setting brings them back. -1: no limit.
+func _zone_limit() -> int:
+	if _map == null or not _view.is_interactive():
+		return -1
+	var source := str(_map.data.get("countFrom", "")).strip_edges()
+	if source.is_empty():
+		return -1
+	return maxi(0, int(_map.data.get("countAdd", 0))
+			+ int(_map.data.get("countScale", 1)) * roundi(GuiPackage.setting_value(_pkg, source)))
+
+
+## A 선번장 [param map] (a page copy's scroll area) with "countFrom" gets
+## only the pages its zones need: room for every zone the setting allows,
+## laid out as 자동배열 does, and every page a shown zone is placed on.
+## Never more than the design's "grid.cols".
+static func fit_map_pages(pkg: Dictionary, map: Dictionary) -> void:
+	var limit := maxi(0, int(map.get("countAdd", 0))
+			+ int(map.get("countScale", 1)) * roundi(GuiPackage.setting_value(pkg, str(map["countFrom"]))))
+	var item := Vector2i(4, 1)
+	for layout: Dictionary in pkg.get("layouts", []):
+		for p: Dictionary in layout.get("pages", []):
+			var w := _find_zone(p.get("widgets", []))
+			if not w.is_empty():
+				item = Vector2i(maxi(1, int(w.get("cw", 4))), maxi(1, int(w.get("ch", 1))))
+				break
+	var page_cols := maxi(1, int(map.get("cw", 1)))
+	var rows := maxi(1, int(map.get("ch", 1)) - (0 if str(map.get("bar", "top")) == "none" else 1))
+	var per_page := maxi(1, floori(page_cols / float(item.x)) * floori(rows / float(item.y)))
+	var pages := maxi(1, ceili(limit / float(per_page)))
+	var zones: Dictionary = pkg.get("zones", {})
+	for key: String in zones:
+		if int(key) > limit:
+			continue
+		for place: Dictionary in zones[key].get("map", []):
+			pages = maxi(pages, floori(int(place.get("col", 0)) / float(page_cols)) + 1)
+	var grid: Dictionary = map.get_or_add("grid", {})
+	grid["cols"] = mini(int(grid.get("cols", pages * page_cols)), pages * page_cols)
+
+
+func _zone_shown(number: int) -> bool:
+	var limit := _zone_limit()
+	return limit < 0 or number <= limit
+
+
 func _make_items() -> void:
 	for item in _items:
 		_view.unregister_view(item.data["id"])
@@ -390,6 +438,8 @@ func _make_items() -> void:
 		return
 	var zones: Dictionary = _pkg.get("zones", {})
 	for key: String in zones:
+		if not _zone_shown(int(key)):
+			continue
 		var list: Array = zones[key].get("map", [])
 		for k in list.size():
 			var w := {"type": "button", "mode": "toggle",
@@ -483,6 +533,8 @@ func _target(at: Vector2, data: Variant, control: Control) -> Variant:
 	var want := Rect2i(cell, _item_size)
 	var zones: Dictionary = _pkg.get("zones", {})
 	for key: String in zones:
+		if not _zone_shown(int(key)):
+			continue  # a zone past the setting's count is not there
 		var list: Array = zones[key].get("map", [])
 		for k in list.size():
 			if data["from"] == [key, k]:
@@ -551,7 +603,7 @@ func arrange() -> void:
 	var numbers: Array[int] = []
 	for key: String in zones:
 		zones[key].erase("map")
-		if int(zones[key].get("out", 0)) > 0:
+		if int(zones[key].get("out", 0)) > 0 and _zone_shown(int(key)):
 			numbers.append(int(key))
 	numbers.sort()
 	var line := 0                                 # rows from the first page's top

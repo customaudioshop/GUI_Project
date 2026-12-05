@@ -26,6 +26,14 @@ signal secondary_pressed(widget_id: String)
 ## A text button's typed text changed ("input": "text").
 signal text_changed(widget_id: String, text: String)
 
+## A table's own rows changed: dragged to a new place ("order") or a
+## switch cell turned on or off. The rows are in [member table_rows].
+signal rows_changed(widget_id: String)
+## A table cell double-clicked (running): [param item] is the row (0-based
+## in the whole list), [param kind] its column's kind ("account_id" …) and
+## [param cell] the cell's rect in the widget. An editor may edit it.
+signal cell_activated(widget_id: String, item: int, kind: String, cell: Rect2)
+
 ## Share of a dual encoder's radius that belongs to the inner knob. A touch
 ## inside it turns the inner knob, on the ring around it the outer one.
 const INNER_RATIO := 0.58
@@ -65,6 +73,13 @@ var table_day := ""
 ## A text button's typed text ("input": "text"); "" shows its own text.
 ## Kept by the page view across page switches (setup_state "texts").
 var text_value := ""
+## A table with editable rows (has_editable_rows()): its rows as they are
+## now, each an Array of its cells' texts (number columns have no cell).
+## Empty: the package's "items". Set and kept by the page view.
+var table_rows: Array = []
+## The row being dragged to a new place (0-based), -1 when none.
+var _table_moving := -1
+var _table_moved := false
 
 
 func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
@@ -149,11 +164,14 @@ func set_text_value(text: String) -> void:
 ## cannot be narrower than about four letters, so it sits centred in a box of
 ## the face's size that clips it: short text (hours, minutes) shows in the
 ## middle as on the button.
-func open_inline_edit(text: String, placeholder: String, done: Callable) -> void:
+func open_inline_edit(text: String, placeholder: String, done: Callable,
+		area := Rect2(), secret := false) -> void:
 	if has_node("InlineBox"):
 		return
-	var face := Rect2(Vector2.ZERO, size)
-	if data.get("type") == "button" and str(_style("look", "buttonLook")) == "3D":
+	# [param area]: where in the widget (a table cell), else the face.
+	# [param secret]: a password; the letters show as dots.
+	var face := Rect2(Vector2.ZERO, size) if not area.has_area() else area
+	if not area.has_area() and data.get("type") == "button" and str(_style("look", "buttonLook")) == "3D":
 		face.size.y -= 5.0
 	var radius := minf(float(_style("radius", "radius")), minf(face.size.x, face.size.y) / 2.0)
 	var box := Panel.new()
@@ -171,6 +189,7 @@ func open_inline_edit(text: String, placeholder: String, done: Callable) -> void
 	var edit := LineEdit.new()
 	edit.name = "InlineEdit"
 	edit.text = text
+	edit.secret = secret
 	edit.placeholder_text = placeholder
 	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	edit.select_all_on_focus = true
@@ -193,6 +212,8 @@ func open_inline_edit(text: String, placeholder: String, done: Callable) -> void
 	edit.position = Vector2((face.size.x - w) / 2.0, 0.0)
 	edit.size = Vector2(w, face.size.y)
 
+	if secret:
+		edit.select_all_on_focus = false
 	var finished := [false]  # one finish only: Enter is followed by focus loss
 	var finish := func(keep: bool) -> void:
 		if finished[0]:
@@ -329,6 +350,19 @@ func _page_view() -> GuiPageView:
 	while n != null and not n is GuiPageView:
 		n = n.get_parent()
 	return n as GuiPageView
+
+
+## Text typed into a text button. With "inputPattern" (a regular
+## expression, e.g. an IP address) text that does not match it as a whole
+## is refused and the old text stays; empty text is always allowed.
+func _enter_text(text: String) -> void:
+	var pattern := str(data.get("inputPattern", "")).strip_edges()
+	var t := text.strip_edges()
+	if not pattern.is_empty() and not t.is_empty():
+		var re := RegEx.create_from_string("^(?:" + pattern + ")$")
+		if re != null and re.is_valid() and re.search(t) == null:
+			return
+	set_text_value(t)
 
 
 ## A number typed into a number button: whole numbers only, kept in range.
@@ -508,6 +542,8 @@ func _gui_input(event: InputEvent) -> void:
 			return
 		if event.pressed:
 			_press(type, event.position)
+			if type == "table" and event.double_click:
+				_table_activate(event.position)
 		else:
 			_release(type)
 		accept_event()
@@ -534,7 +570,7 @@ func _press(type: String, pos: Vector2) -> void:
 			if is_number_input():
 				open_inline_edit(str(roundi(get_value())), "", _enter_number)
 			elif is_text_input():
-				open_inline_edit(text_value, expand(str(_style("text", ""))), set_text_value)
+				open_inline_edit(text_value, expand(str(_style("text", ""))), _enter_text)
 			elif is_option_list():
 				open_option_list()
 			elif is_cycle():
@@ -565,6 +601,11 @@ func _press(type: String, pos: Vector2) -> void:
 				else:
 					_table_bar_grab = thumb.size.y / 2.0
 					_table_bar_drag_to(pos.y)
+			elif table_orders():
+				# "order": the row under the pointer follows it to a new place.
+				var item := _table_item_at(pos)
+				_table_moving = item
+				_table_moved = false
 		"fader", "fader_meter", "encoder", "dual_encoder":
 			_dragging = true
 			_drag_start_pos = pos
@@ -582,8 +623,16 @@ func _release(type: String) -> void:
 			if _dragging:
 				_dragging = false
 				_table_bar_grab = -1.0
-				if not _table_scrolled:
-					_table_pick(id, _drag_start_pos)
+				var moving := _table_moving
+				_table_moving = -1
+				if _table_moved:
+					_table_moved = false
+					_set_value(float(moving + 1))
+					rows_changed.emit(str(data.get("id", "")))
+					queue_redraw()
+				elif not _table_scrolled:
+					if not _table_switch_at(_drag_start_pos):
+						_table_pick(id, _drag_start_pos)
 		"button":
 			if data.get("mode", "momentary") == "momentary" and not is_radio() and not keeps_value():
 				_set_norm(0.0)
@@ -598,6 +647,9 @@ func _drag(type: String, pos: Vector2) -> void:
 	if type == "table":
 		if _table_bar_grab >= 0.0:
 			_table_bar_drag_to(pos.y)
+			return
+		if _table_moving >= 0:
+			_table_move_to(pos)
 			return
 		# A few px of wobble is still a tap; more is a scroll, row by row.
 		var moved := pos.y - _drag_start_pos.y
@@ -752,11 +804,149 @@ func _table_items() -> Array:
 		for i in mini(list.size(), _table_max()):
 			out.append(GuiSiteData.timer_cells(list[i], i + 1))
 		return out
-	for line: Variant in data.get("items", []):
+	if has_editable_rows() and not table_rows.is_empty():
+		for row: Variant in table_rows.slice(0, _table_max()):
+			out.append(PackedStringArray(row))
+		return out
+	for row: Array in package_rows():
 		if out.size() >= _table_max():
 			break
-		out.append(str(line).split("|"))
+		out.append(PackedStringArray(row))
 	return out
+
+
+## --- editable rows: "order" and switch columns --------------------------------
+
+## Rows can be dragged to a new place ("order").
+func table_orders() -> bool:
+	return data.get("type") == "table" and bool(data.get("order", false))
+
+
+## A table whose rows the user changes: "order", or a switch column. Its
+## rows are kept (table_rows) and stored with a "store".
+func has_editable_rows() -> bool:
+	if data.get("type") != "table" or not str(data.get("source", "none")) in ["", "none"]:
+		return false
+	return table_orders() or _table_columns(1.0).any(func(c: Array) -> bool: return c[3] == "switch")
+
+
+## The package's "items" as rows of cells. A row gets as many cells as
+## the table has data columns (switches missing from a line are off).
+func package_rows() -> Array:
+	var kinds := _data_kinds()
+	var out: Array = []
+	for line: Variant in data.get("items", []):
+		var cells: Array = Array(str(line).split("|"))
+		while cells.size() < kinds.size():
+			cells.append("0" if kinds[cells.size()] == "switch" else "")
+		out.append(cells)
+	return out
+
+
+## The kind of each data column, in order ("" or "switch"); number
+## columns have no cell and are left out.
+func _data_kinds() -> Array:
+	var out: Array = []
+	for c: Array in _table_columns(1.0):
+		if not _cellless(c[3]):
+			out.append(c[3])
+	return out
+
+
+## Rows [param saved] (stored earlier) fitted to the package's items now:
+## an item keeps its saved place and switches; items new in the package
+## come after them, items gone from it are dropped. An item is known by
+## its hidden cells (width 0 columns, e.g. a device code), so it can be
+## renamed and keep its place; with no hidden column, by its cells that
+## are not switches (then renaming one makes it new).
+func merge_rows(saved: Array) -> Array:
+	var kinds := _data_kinds()
+	var keys: Array = []
+	var d := 0
+	for c: Array in _table_columns(1.0):
+		if _cellless(c[3]):
+			continue
+		if c[2] <= 0.0 and c[3] != "switch":
+			keys.append(d)
+		d += 1
+	if keys.is_empty():
+		for i in kinds.size():
+			if kinds[i] != "switch":
+				keys.append(i)
+	var key_of := func(cells: Array) -> String:
+		var parts: Array = []
+		for i: int in keys:
+			parts.append(str(cells[i]) if i < cells.size() else "")
+		return "|".join(parts)
+	var fresh := package_rows()
+	var by_key := {}
+	for row: Array in fresh:
+		by_key[key_of.call(row)] = row
+	var out: Array = []
+	for row: Variant in saved:
+		if not row is Array:
+			continue
+		var key: String = key_of.call(row)
+		if by_key.has(key):
+			var cells: Array = by_key[key].duplicate()
+			for i in kinds.size():
+				if kinds[i] == "switch" and i < row.size():
+					cells[i] = "1" if str(row[i]) == "1" else "0"
+			out.append(cells)
+			by_key.erase(key)
+	for row: Array in fresh:
+		if by_key.has(key_of.call(row)):
+			out.append(row.duplicate())
+	return out
+
+
+## The item (0-based, in the whole list) under [param pos], -1 when none.
+func _table_item_at(pos: Vector2) -> int:
+	var row := int(pos.y / _table_row_height())
+	var item := _table_top + row - 1
+	if row < 1 or row > _table_rows() or item >= _table_items().size():
+		return -1
+	return item
+
+
+## The dragged row goes to the row under [param pos].
+func _table_move_to(pos: Vector2) -> void:
+	var count := table_rows.size()
+	if _table_moving < 0 or _table_moving >= count:
+		return
+	var row := clampi(int(pos.y / _table_row_height()), 1, _table_rows())
+	var target := clampi(_table_top + row - 1, 0, count - 1)
+	if target == _table_moving:
+		return
+	var moved: Variant = table_rows[_table_moving]
+	table_rows.remove_at(_table_moving)
+	table_rows.insert(target, moved)
+	_table_moving = target
+	_table_moved = true
+	set_value_silently(float(target + 1))
+	queue_redraw()
+
+
+## A tap on a switch cell turns it on or off. Returns true when it was one.
+func _table_switch_at(pos: Vector2) -> bool:
+	var item := _table_item_at(pos)
+	if item < 0 or table_rows.is_empty():
+		return false
+	var cols := _table_columns(size.x - (TABLE_BAR_SPACE if not _table_bar().is_empty() else 0.0))
+	var d := 0
+	for c: Array in cols:
+		if _cellless(c[3]):
+			continue
+		if c[3] == "switch" and pos.x >= c[1] and pos.x < c[1] + c[2]:
+			var cells: Array = table_rows[item]
+			while cells.size() <= d:
+				cells.append("0")
+			cells[d] = "0" if str(cells[d]) == "1" else "1"
+			rows_changed.emit(str(data.get("id", "")))
+			queue_redraw()
+			return true
+		d += 1
+	return false
 
 
 ## [title, start x, width] per column. "title:width" lines; the widths are
@@ -796,25 +986,58 @@ func _table_bar_drag_to(y: float) -> void:
 	_table_scroll_to(roundi(share * int(bar["max_top"])))
 
 
+const COLUMN_KINDS := ["number", "switch", "account_id", "account_pw"]
+
+
+## Columns whose cells are not in the items: the row's place and logins.
+static func _cellless(kind: String) -> bool:
+	return kind in ["number", "account_id", "account_pw"]
+
+
+## A double-click at [param pos]: the cell under it is activated.
+func _table_activate(pos: Vector2) -> void:
+	var item := _table_item_at(pos)
+	if item < 0:
+		return
+	var h := _table_row_height()
+	var row_gap := maxf(0.0, float(_style_or("rowGap", GuiTheme.value(pkg_theme, "tableRowGap"))))
+	var col_gap := maxf(0.0, float(_style_or("colGap", GuiTheme.value(pkg_theme, "tableColGap"))))
+	var y := h * (item - _table_top + 1)
+	for c: Array in _table_columns(size.x - (TABLE_BAR_SPACE if not _table_bar().is_empty() else 0.0)):
+		if c[2] > 0.5 and pos.x >= c[1] and pos.x < c[1] + c[2]:
+			var cell := Rect2(c[1] + col_gap / 2.0, y + row_gap / 2.0,
+					maxf(1.0, c[2] - col_gap), maxf(1.0, h - row_gap))
+			cell_activated.emit(str(data.get("id", "")), item, c[3], cell)
+			return
+
+
 func _table_columns(width: float) -> Array:
 	var cols: Array = []
 	var total := 0.0
 	for line: Variant in data.get("columns", []):
 		var text := str(line)
 		var weight := 1.0
+		var kind := ""
+		# "title:width:kind": kind "number" (the row's place), "switch", or
+		# "account_id" / "account_pw" (the login of slot row+1, site data).
 		var colon := text.rfind(":")
-		if colon >= 0 and text.substr(colon + 1).strip_edges().is_valid_float():
-			weight = maxf(0.1, text.substr(colon + 1).to_float())
+		if colon >= 0 and text.substr(colon + 1).strip_edges() in COLUMN_KINDS:
+			kind = text.substr(colon + 1).strip_edges()
 			text = text.substr(0, colon)
-		cols.append([text.strip_edges(), weight])
+			colon = text.rfind(":")
+		if colon >= 0 and text.substr(colon + 1).strip_edges().is_valid_float():
+			# Width 0: a hidden column (a code the device needs, say).
+			weight = maxf(0.0, text.substr(colon + 1).to_float())
+			text = text.substr(0, colon)
+		cols.append([text.strip_edges(), weight, kind])
 		total += weight
 	var x := 0.0
+	var out: Array = []
 	for c: Array in cols:
 		var w: float = width * float(c[1]) / maxf(0.1, total)
-		c[1] = x
-		c.append(w)
+		out.append([c[0], x, w, c[2]])
 		x += w
-	return cols
+	return out
 
 
 ## Header titles, then one flat box per cell of each row with an item; the
@@ -829,7 +1052,8 @@ func _draw_table() -> void:
 	var cols := _table_columns(size.x - (TABLE_BAR_SPACE if scrolls else 0.0))
 	var head_ink := _color("headerColor", "text")
 	for c: Array in cols:
-		_draw_text(Rect2(c[1], 0, c[2], h), c[0], head_ink)
+		if c[2] > 0.5:
+			_draw_text(Rect2(c[1], 0, c[2], h), c[0], head_ink)
 	var picked := roundi(get_value())
 	var ink := _color("textColor", "text")
 	# Row text: centred, or to one side ("cellAlign"); to the left, leading
@@ -847,14 +1071,36 @@ func _draw_table() -> void:
 		var box := StyleBoxFlat.new()
 		box.bg_color = _color("color", "primary") if item + 1 == picked else _color("background", "surface")
 		box.set_corner_radius_all(int(radius))
+		if item == _table_moving and _table_moved:
+			box.bg_color = box.bg_color.lightened(0.25)
 		var y := h * (r + 1)
+		var d := 0  # the cell of this column (number columns have none)
 		for i in cols.size():
+			var kind: String = cols[i][3]
+			if cols[i][2] <= 0.5:  # hidden
+				if not _cellless(kind):
+					d += 1
+				continue
 			var cell := Rect2(cols[i][1] + col_gap / 2.0, y + row_gap / 2.0,
 					maxf(1.0, cols[i][2] - col_gap), maxf(1.0, h - row_gap))
 			draw_style_box(box, cell)
-			if i < cells.size():
-				var text := cells[i].strip_edges(align != HORIZONTAL_ALIGNMENT_LEFT, true)
-				_draw_text(cell.grow_individual(-inset, 0, -inset, 0), text, ink, 0, align)
+			match kind:
+				"number":
+					_draw_text(cell, str(item + 1), ink)
+				"account_id":
+					_draw_text(cell, GuiSiteData.account_id(item + 1), ink)
+				"account_pw":
+					_draw_text(cell, "••••••" if GuiSiteData.account_has_pw(item + 1) else "", ink)
+				"switch":
+					var on := d < cells.size() and cells[d] == "1"
+					var led := minf(cell.size.y * 0.27, cell.size.x * 0.2)
+					_draw_lamp(cell.get_center(), led, _color("switchColor", "ok"), 1.0 if on else 0.0)
+					d += 1
+				_:
+					if d < cells.size():
+						var text := cells[d].strip_edges(align != HORIZONTAL_ALIGNMENT_LEFT, true)
+						_draw_text(cell.grow_individual(-inset, 0, -inset, 0), text, ink, 0, align)
+					d += 1
 	# More items than rows: a thin bar on the right shows where the view is.
 	var bar := _table_bar()
 	if not bar.is_empty():
@@ -1340,9 +1586,40 @@ func _draw_knob_arc(radius: float, part: String, accent: Color, body: Color, wid
 
 
 func _draw_led() -> void:
-	var on := _color("color", "ok")
-	var off := on.darkened(0.8)
-	draw_circle(size / 2.0, minf(size.x, size.y) / 2.0 - 2.0, off.lerp(on, _norm()))
+	var r := minf(size.x, size.y) / 2.0
+	# Room around the ball for the bezel and, when lit, the glow.
+	_draw_lamp(size / 2.0, r / 1.45, _color("color", "ok"), _norm())
+
+
+## A lamp like a lit glass ball: a dark bezel, the ball shaded from its
+## edge to a bright spot towards the top left, a white highlight, and when
+## lit a soft glow around it. [param lit] 0 … 1: off (a dark grey ball)
+## to fully on in [param color].
+func _draw_lamp(center: Vector2, r: float, color: Color, lit: float) -> void:
+	lit = clampf(lit, 0.0, 1.0)
+	var off := Color(0.30, 0.31, 0.32)
+	var base := off.lerp(color, lit)
+	# Glow: rings fading out, only when lit.
+	if lit > 0.0:
+		for i in 8:
+			var t := float(i) / 8.0
+			draw_circle(center, r * (1.9 - t * 0.8), Color(color.lightened(0.2), 0.09 * lit * (0.3 + t)), true, -1.0, true)
+	# Bezel: a dark ring with a faint light edge below.
+	draw_circle(center, r * 1.14, Color(0.08, 0.08, 0.09), true, -1.0, true)
+	draw_circle(center + Vector2(0, r * 0.04), r * 1.14, Color(1, 1, 1, 0.08), false, maxf(1.0, r * 0.06), true)
+	# The ball: from a darker edge to a bright core up and left.
+	# Lit, the glass shines from inside: a bright core, a rich edge.
+	var edge := base.darkened(lerpf(0.55, 0.3, lit))
+	var core := base.lightened(lerpf(0.25, 0.75, lit))
+	var light := Vector2(-0.28, -0.32) * r
+	var steps := 14
+	for i in steps:
+		var t := float(i) / float(steps - 1)
+		var rr := r * (1.0 - t * 0.92)
+		draw_circle(center + light * t, rr, edge.lerp(core, pow(t, 0.8)), true, -1.0, true)
+	# Highlight: a soft white spot and a small bright one.
+	draw_circle(center + Vector2(-0.34, -0.40) * r, r * 0.30, Color(1, 1, 1, 0.35), true, -1.0, true)
+	draw_circle(center + Vector2(-0.38, -0.44) * r, r * 0.14, Color(1, 1, 1, 0.8), true, -1.0, true)
 
 
 ## A row of LED segments that light up from the bottom (or the left, when

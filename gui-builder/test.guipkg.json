@@ -3106,6 +3106,8 @@
               "ch": 9,
               "children": [],
               "col": 1,
+              "countFrom": "gen_smx",
+              "countScale": 16,
               "cw": 32,
               "grid": {
                 "cols": 160
@@ -17784,6 +17786,8 @@
                   ],
                   "col": 0,
                   "count": 64,
+                  "countFrom": "gen_smx",
+                  "countScale": 1,
                   "cw": 2048,
                   "down": 1,
                   "id": "spk_dev",
@@ -17819,6 +17823,8 @@
               "ch": 9,
               "children": [],
               "col": 1,
+              "countFrom": "gen_smx",
+              "countScale": 16,
               "cw": 32,
               "grid": {
                 "cols": 160
@@ -22681,9 +22687,11 @@
                     }
                   ],
                   "col": 32,
-                  "count": 16,
+                  "count": 64,
+                  "countFrom": "gen_gpi",
                   "countInBanks": true,
-                  "cw": 32,
+                  "countScale": 16,
+                  "cw": 128,
                   "down": 1,
                   "id": "fire_gpis",
                   "param": "gpi",
@@ -22697,7 +22705,7 @@
               "col": 1,
               "cw": 32,
               "grid": {
-                "cols": 32
+                "cols": 160
               },
               "hideWith": "fire_mode1,fire_type1",
               "id": "fire_gpi_area",
@@ -23203,6 +23211,8 @@
                   ],
                   "col": 0,
                   "count": 64,
+                  "countFrom": "gen_smx",
+                  "countScale": 16,
                   "cw": 32,
                   "down": 4,
                   "id": "rm_zone",
@@ -24549,6 +24559,1326 @@
                 "background": "#ff2e2e",
                 "color": "#d53a3a",
                 "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "area": "cells",
+              "ch": 4,
+              "col": 1,
+              "cw": 32,
+              "id": "gen_menu_bg",
+              "row": 2,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 2,
+              "col": 3,
+              "cw": 4,
+              "id": "gen_tab1",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "확장카드",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 7,
+              "cw": 4,
+              "id": "gen_tab2",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "FM 라디오",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 11,
+              "cw": 4,
+              "id": "gen_tab3",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "우선순위",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 15,
+              "cw": 4,
+              "id": "gen_tab4",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "연결장비",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 19,
+              "cw": 4,
+              "id": "gen_tab5",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "아이디 / 비밀번호",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 23,
+              "cw": 4,
+              "id": "gen_tab6",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "네트워크",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 2,
+              "col": 27,
+              "cw": 4,
+              "id": "gen_tab7",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tab",
+              "receive": [],
+              "row": 3,
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "정보",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "area": "cells",
+              "ch": 14,
+              "col": 1,
+              "cw": 32,
+              "id": "gen_panel_bg",
+              "row": 7,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 4,
+              "col": 3,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card1",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 1\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 10,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card2",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 2\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 18,
+              "cw": 6,
+              "displayOnly": true,
+              "id": "gen_card3",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 3\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 24,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card4",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 4\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 3,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card5",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 5\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 10,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card6",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 6\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 18,
+              "cw": 6,
+              "displayOnly": true,
+              "id": "gen_card7",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 7\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 4,
+              "col": 24,
+              "cw": 7,
+              "displayOnly": true,
+              "id": "gen_card8",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab1",
+              "style": {
+                "background": "#3A3A3A",
+                "color": "#3A3A3A",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 12,
+                "text": "SLOT 8\nBLANK",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 8,
+              "cw": 18,
+              "id": "gen_prio_title",
+              "receive": [],
+              "row": 8,
+              "showWith": "gen_tab3",
+              "style": {
+                "align": "center",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "이벤트별 우선순위",
+                "textColor": "#FFFFFF"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 9,
+              "col": 8,
+              "columns": [
+                "순위:1:number",
+                "이벤트:4",
+                "Override:2:switch",
+                "Use:2:switch",
+                "code:0"
+              ],
+              "cw": 18,
+              "id": "gen_prio",
+              "items": [
+                "키마이크|1|1|KEY_",
+                "재난경보|1|1|DISA",
+                "화재|1|1|FIRE",
+                "타이머|1|1|TIMR",
+                "MACRO|1|1|MACR",
+                "리모트A|1|1|RM_A",
+                "리모트|1|1|RM_1",
+                "PC|1|1|PC__"
+              ],
+              "maxItems": 100,
+              "on": {},
+              "order": true,
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab3",
+              "store": "general",
+              "style": {
+                "background": "#9A9A9A",
+                "colGap": 5,
+                "color": "#E8E8E8",
+                "fontSize": 17,
+                "fontWeight": "bold",
+                "headerColor": "#CCCCCC",
+                "radius": 5,
+                "rowGap": 5,
+                "switchColor": "#3DDC4A",
+                "textColor": "#202020"
+              },
+              "type": "table",
+              "value": {
+                "default": 0,
+                "max": 100,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 8,
+              "cw": 18,
+              "id": "gen_prio_hint",
+              "receive": [],
+              "row": 18,
+              "showWith": "gen_tab3",
+              "style": {
+                "align": "center",
+                "fontSize": 15,
+                "fontWeight": "normal",
+                "text": "줄을 끌어서 순서를 바꾸고, Override · Use 를 눌러 켜고 끕니다",
+                "textColor": "#9A9A9A"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 4,
+              "cw": 26,
+              "id": "gen_acc_title",
+              "receive": [],
+              "row": 8,
+              "showWith": "gen_tab5",
+              "style": {
+                "align": "center",
+                "fontSize": 20,
+                "fontWeight": "bold",
+                "text": "계정 관리",
+                "textColor": "#FFFFFF"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 4,
+              "cw": 5,
+              "id": "gen_login_use",
+              "loginSwitch": true,
+              "mode": "toggle",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab5",
+              "store": "general",
+              "style": {
+                "background": "#2A2A2A",
+                "color": "#2E8B3E",
+                "fontSize": 17,
+                "fontWeight": "bold",
+                "look": "check",
+                "radius": 6,
+                "text": "로그인 사용",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 7,
+              "col": 4,
+              "columns": [
+                "순번:1:number",
+                "권한:3",
+                "아이디:3:account_id",
+                "비밀번호:3:account_pw",
+                "설명:7"
+              ],
+              "cw": 26,
+              "id": "gen_acc",
+              "idMaxLength": 18,
+              "items": [
+                "최고관리자|전체기능에 대한 설정 및 운영",
+                "관리자 #1|운영화면, 입력, 출력, 타이머 설정 및 운영",
+                "관리자 #2|운영화면, 입력, 출력, 타이머 설정 및 운영",
+                "사용자 #1|운영화면 설정 및 운영",
+                "사용자 #2|운영화면 설정 및 운영",
+                "사용자 #3|운영화면 설정 및 운영"
+              ],
+              "maxItems": 100,
+              "on": {},
+              "pwMinLength": 4,
+              "receive": [],
+              "reservedIds": [
+                "user",
+                "admin",
+                "manager",
+                "samacds"
+              ],
+              "row": 10,
+              "showWith": "gen_tab5",
+              "style": {
+                "background": "#9A9A9A",
+                "colGap": 5,
+                "color": "#E8E8E8",
+                "fontSize": 17,
+                "fontWeight": "bold",
+                "headerColor": "#CCCCCC",
+                "radius": 5,
+                "rowGap": 5,
+                "textColor": "#202020"
+              },
+              "type": "table",
+              "value": {
+                "default": 0,
+                "max": 100,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 4,
+              "cw": 26,
+              "id": "gen_acc_hint",
+              "receive": [],
+              "row": 18,
+              "showWith": "gen_tab5",
+              "style": {
+                "align": "center",
+                "fontSize": 15,
+                "fontWeight": "normal",
+                "text": "아이디 · 비밀번호 칸을 두 번 눌러 바꿉니다 (비밀번호는 4자 이상)",
+                "textColor": "#9A9A9A"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_smx_lbl",
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "스피커매트릭스",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_smx",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
+                "max": 60,
+                "min": 1,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_gpi_lbl",
+              "receive": [],
+              "row": 10,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "GPI16",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_gpi",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 10,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
+                "max": 4,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_tts_lbl",
+              "receive": [],
+              "row": 11,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "TTS",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 3,
+              "id": "gen_tts0",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tts",
+              "receive": [],
+              "row": 11,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 4,
+                "text": "S/W TTS",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 20,
+              "cw": 3,
+              "id": "gen_tts1",
+              "mode": "toggle",
+              "on": {},
+              "radio": "gen_tts",
+              "receive": [],
+              "row": 11,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#9A9A9A",
+                "color": "#2E8B3E",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 4,
+                "text": "H/W TTS",
+                "textColor": "#202020",
+                "textColorOn": "#FFFFFF"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_slot_tc04_lbl",
+              "receive": [],
+              "row": 13,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "TC04 Slot No",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_slot_tc04",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 13,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_slot_somfy_lbl",
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "SOMFY Slot No",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_slot_somfy",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_slot_midi_lbl",
+              "receive": [],
+              "row": 15,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "MIDI Slot No",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_slot_midi",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 15,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_slot_dmx_lbl",
+              "receive": [],
+              "row": 16,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "DMX Slot No",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_slot_dmx",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 16,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_slot_ir_lbl",
+              "receive": [],
+              "row": 17,
+              "showWith": "gen_tab4",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "IR BLASTER Slot No",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_slot_ir",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 17,
+              "showWith": "gen_tab4",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 99,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_ip_lbl",
+              "receive": [],
+              "row": 12,
+              "showWith": "gen_tab6",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "IP ADDRESS",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_ip",
+              "input": "text",
+              "inputPattern": "((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 12,
+              "showWith": "gen_tab6",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "0.0.0.0",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_gw_lbl",
+              "receive": [],
+              "row": 13,
+              "showWith": "gen_tab6",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "GATEWAY",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_gw",
+              "input": "text",
+              "inputPattern": "((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 13,
+              "showWith": "gen_tab6",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "0.0.0.0",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_connect",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 15,
+              "showWith": "gen_tab6",
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "메인 컨트롤러 연결",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 3,
+              "cw": 28,
+              "id": "gen_info_title",
+              "receive": [],
+              "row": 9,
+              "showWith": "gen_tab7",
+              "style": {
+                "align": "left",
+                "fontSize": 26,
+                "fontWeight": "bold",
+                "text": "P-96 Software V1.0.0",
+                "textColor": "#FFFFFF"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 5,
+              "col": 3,
+              "cw": 28,
+              "id": "gen_info_detail",
+              "receive": [],
+              "row": 10,
+              "showWith": "gen_tab7",
+              "style": {
+                "align": "left",
+                "fontSize": 18,
+                "fontWeight": "normal",
+                "text": "본 소프트웨어는 전관방송 시스템의 운용·설정을 위한 전용 소프트웨어입니다.\n제품명: P-96 전용 소프트웨어 V1.0.0\n제조 및 공급업체 : Professional Acoustics Inc \n주소: 경기도 용인시 기흥구 지삼로 130 \nTel: 0502) 4444-007© Professional Acoustics Inc. All rights reserved.",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "area": "cells",
+              "ch": 10,
+              "col": 33,
+              "cw": 4,
+              "id": "gen_setup_bg",
+              "row": 11,
+              "style": {
+                "background": "#2A2A2A",
+                "fit": "cover",
+                "image": "",
+                "opacity": 100
+              },
+              "type": "background"
+            },
+            {
+              "ch": 2,
+              "col": 33,
+              "cw": 4,
+              "id": "gen_setup_title",
+              "receive": [],
+              "row": 11,
+              "style": {
+                "align": "center",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "SETUP\nSAVE & LOAD",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 3,
+              "col": 33,
+              "cw": 4,
+              "id": "gen_load",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 15,
+              "store": "general",
+              "storeAction": "load",
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "불러오기\nDEV → PC",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 3,
+              "col": 33,
+              "cw": 4,
+              "id": "gen_save",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 18,
+              "store": "general",
+              "storeAction": "save",
+              "storeAuto": true,
+              "style": {
+                "background": "#C4C4C4",
+                "color": "#2E8B3E",
+                "fontSize": 22,
+                "fontWeight": "bold",
+                "look": "3D",
+                "radius": 6,
+                "text": "저장하기\nPC → DEV",
+                "textColor": "#202020"
               },
               "type": "button",
               "value": {

@@ -87,6 +87,7 @@ func _open(path: String) -> bool:
 	_values.clear()
 	_scroll.clear()
 	_setup_state.clear()
+	GuiLogin.log_out()  # opening a package is starting the app: log in again
 	_set_orientation_policy()
 	_use_layout(GuiPackage.pick_layout(pkg, Vector2(get_window().size)))
 	show_page(layout["pages"][0]["id"])
@@ -174,6 +175,9 @@ func show_page(id: String) -> void:
 	add_child(_page_view)
 	_page_view.build(pkg, layout, page, true)
 	_page_view.restore_values(_values)
+	# With login on (the package's login switch), nobody uses the page
+	# before logging in. Asked again after a layout switch until done.
+	GuiLogin.guard(_page_view, pkg, get_tree().quit)
 
 
 func _on_widget_event(widget_id: String, event: String, value: float) -> void:

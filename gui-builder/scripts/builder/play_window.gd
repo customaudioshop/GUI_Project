@@ -95,6 +95,7 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 		for problem: Dictionary in _scripting.problems(_pkg):
 			_say("SCRIPT ERROR  %s %s: %s (not run)" % [problem["widget"], problem["event"], problem["problem"]["message"]])
 	_layout = _pkg["layouts"][layout_index]
+	GuiLogin.log_out()  # Play starts the app: log in again
 	var s := GuiPackage.screen_size(_layout)
 	title = "Play - %s (%d x %d)" % [_layout["name"], s.x, s.y]
 	_size_to(s)
@@ -135,6 +136,7 @@ func _show_page(index: int) -> void:
 	_page = _layout["pages"][index]
 	_page_view.build(_pkg, _layout, _page, true)
 	_page_view.restore_values(_values)
+	GuiLogin.guard(_page_view, _pkg, _on_quit_requested)
 	_fit()
 
 

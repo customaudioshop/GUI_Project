@@ -10,6 +10,7 @@ extends RefCounted
 ##   groups.json  {"version": 1, "groups": {"<number>": {"name": "로비"}}}
 ##   zones.json   {"version": 1, "zones": {"<number>": {"name": "로비 천장"}}}
 ##   outputs.json {"version": 1, "outputs": {"<number>": {"name": "1층 앰프"}}}
+##   accounts.json  login ids and password hashes (see "accounts" below)
 ##
 ## Entries are keyed by number as text, so a missing number is simply not
 ## there and new parameters can be added to an entry without breaking old
@@ -466,6 +467,94 @@ static func output_name(number: int) -> String:
 ## Names output [param number] and saves; an empty name removes it.
 static func set_output_name(number: int, output_name_text: String) -> Error:
 	return _set_name("outputs", number, output_name_text)
+
+
+## --- accounts -----------------------------------------------------------------
+##
+##   accounts.json  {"version": 1, "accounts": {"<slot>": {"id": "kim",
+##                   "pw": "pbkdf2$10000$<salt>$<hash>"}}}
+##
+## Login accounts by slot (1 = the first row of the account table). A
+## password is never kept as text: only a salted PBKDF2-HMAC-SHA256 hash
+## of it ("pbkdf2$<rounds>$<salt base64>$<hash base64>").
+
+const PW_ROUNDS := 10000
+
+
+## Slot [param slot]'s login id, "" when it has none.
+static func account_id(slot: int) -> String:
+	return str(_data("accounts")["accounts"].get(str(slot), {}).get("id", ""))
+
+
+static func account_has_pw(slot: int) -> bool:
+	return not str(_data("accounts")["accounts"].get(str(slot), {}).get("pw", "")).is_empty()
+
+
+## Sets slot [param slot]'s id and saves. "" when done, else why not (in
+## words for the user): another slot has it already.
+static func set_account_id(slot: int, id: String) -> String:
+	var all: Dictionary = _data("accounts")["accounts"]
+	for key: String in all:
+		if key != str(slot) and str(all[key].get("id", "")).to_lower() == id.to_lower():
+			return "이미 사용 중인 아이디입니다."
+	all.get_or_add(str(slot), {})["id"] = id
+	return "" if save("accounts") == OK else "저장에 실패했습니다."
+
+
+## Sets slot [param slot]'s password (kept as a hash) and saves.
+static func set_account_pw(slot: int, pw: String) -> String:
+	_data("accounts")["accounts"].get_or_add(str(slot), {})["pw"] = password_hash(pw)
+	return "" if save("accounts") == OK else "저장에 실패했습니다."
+
+
+## True when some slot has both an id and a password (someone can log in).
+static func any_account() -> bool:
+	var all: Dictionary = _data("accounts")["accounts"]
+	for key: String in all:
+		if not str(all[key].get("id", "")).is_empty() and not str(all[key].get("pw", "")).is_empty():
+			return true
+	return false
+
+
+## The slot whose id and password these are, 0 when none (for a login).
+static func account_check(id: String, pw: String) -> int:
+	var all: Dictionary = _data("accounts")["accounts"]
+	for key: String in all:
+		if str(all[key].get("id", "")) == id and password_matches(pw, str(all[key].get("pw", ""))):
+			return int(key)
+	return 0
+
+
+## "pbkdf2$rounds$salt$hash" of [param pw] with a new random salt.
+static func password_hash(pw: String, rounds := PW_ROUNDS) -> String:
+	var salt := Crypto.new().generate_random_bytes(16)
+	return "pbkdf2$%d$%s$%s" % [rounds, Marshalls.raw_to_base64(salt),
+			Marshalls.raw_to_base64(_pbkdf2(pw.to_utf8_buffer(), salt, rounds))]
+
+
+static func password_matches(pw: String, stored: String) -> bool:
+	var parts := stored.split("$")
+	if parts.size() != 4 or parts[0] != "pbkdf2" or not parts[1].is_valid_int():
+		return false
+	var want := Marshalls.base64_to_raw(parts[3])
+	var got := _pbkdf2(pw.to_utf8_buffer(), Marshalls.base64_to_raw(parts[2]), clampi(parts[1].to_int(), 1, 1000000))
+	# Compared in full, not stopping at the first difference.
+	var diff := want.size() ^ got.size()
+	for i in mini(want.size(), got.size()):
+		diff |= want[i] ^ got[i]
+	return diff == 0
+
+
+## PBKDF2-HMAC-SHA256, one 32-byte block.
+static func _pbkdf2(pw: PackedByteArray, salt: PackedByteArray, rounds: int) -> PackedByteArray:
+	var crypto := Crypto.new()
+	var u := crypto.hmac_digest(HashingContext.HASH_SHA256, pw, salt + PackedByteArray([0, 0, 0, 1]))
+	var out := u.duplicate()
+	for _i in rounds - 1:
+		u = crypto.hmac_digest(HashingContext.HASH_SHA256, pw, u)
+		for j in out.size():
+			out[j] ^= u[j]
+	return out
 
 
 ## --- macros -------------------------------------------------------------------

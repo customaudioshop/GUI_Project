@@ -1,0 +1,77 @@
+{
+  "general": {
+    "values": {
+      "gen_prio": 1.0,
+      "gen_login_use": 1.0,
+      "gen_smx": 3.0,
+      "gen_gpi": 1.0,
+      "gen_tts0": 0.0,
+      "gen_tts1": 1.0,
+      "gen_slot_tc04": 0.0,
+      "gen_slot_somfy": 0.0,
+      "gen_slot_midi": 0.0,
+      "gen_slot_dmx": 0.0,
+      "gen_slot_ir": 0.0,
+      "gen_ip": 0.0,
+      "gen_gw": 0.0
+    },
+    "texts": {
+      "gen_ip": "",
+      "gen_gw": ""
+    },
+    "engaged": {},
+    "rows": {
+      "gen_prio": [
+        [
+          "키마이크",
+          "1",
+          "1",
+          "KEY_"
+        ],
+        [
+          "재난경보",
+          "1",
+          "1",
+          "DISA"
+        ],
+        [
+          "화재",
+          "1",
+          "1",
+          "FIRE"
+        ],
+        [
+          "타이머",
+          "1",
+          "1",
+          "TIMR"
+        ],
+        [
+          "MACRO",
+          "1",
+          "1",
+          "MACR"
+        ],
+        [
+          "리모트A",
+          "1",
+          "1",
+          "RM_A"
+        ],
+        [
+          "리모트",
+          "1",
+          "1",
+          "RM_1"
+        ],
+        [
+          "PC",
+          "1",
+          "1",
+          "PC__"
+        ]
+      ]
+    }
+  },
+  "version": 1
+}

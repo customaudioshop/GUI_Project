@@ -786,6 +786,97 @@ static func _ids_of(widget: Dictionary) -> Array[String]:
 const MAX_REPEAT := 1024
 
 
+## --- counts that follow a setting ("countFrom") ---------------------------------
+##
+## A repeat area may take how many copies it shows from another widget's
+## value, a setting somewhere in the project: "countFrom" is that widget's
+## id (on any page), and the copies shown are "countAdd" + "countScale" x
+## its value, never more than "count" (the copies the design holds) and
+## never less than 0. E.g. the speaker devices follow 연결장비 > 스피커매트릭스
+## (countFrom "gen_smx"), the GPI slots 16 per GPI16 card (countFrom
+## "gen_gpi", countScale 16). The value is the widget's stored one
+## (its "store" file, GuiSiteData), else its default. Only a page that runs
+## (Play, Player) follows it; the Builder shows the whole design.
+
+## [param page] with every repeat area that has "countFrom" cut to the copies
+## its setting asks for. The page itself is left as it is: a changed copy
+## is returned (the same page when nothing follows a setting).
+static func with_counts(pkg: Dictionary, page: Dictionary) -> Dictionary:
+	if not _has_count_from(page.get("widgets", [])):
+		return page
+	var out := page.duplicate(true)
+	_apply_counts(pkg, out.get("widgets", []))
+	return out
+
+
+static func _has_count_from(list: Array) -> bool:
+	for w: Dictionary in list:
+		if w.get("type") in ["repeat", "scroll"] and not str(w.get("countFrom", "")).strip_edges().is_empty():
+			return true
+		if _has_count_from(w.get("children", [])):
+			return true
+	return false
+
+
+## Returns true when a repeat in [param list] (or deeper) was cut.
+static func _apply_counts(pkg: Dictionary, list: Array) -> bool:
+	var cut := false
+	for w: Dictionary in list:
+		var source := str(w.get("countFrom", "")).strip_edges()
+		if w.get("type") == "repeat" and not source.is_empty():
+			var most := int(w.get("count", 1))
+			var want := int(w.get("countAdd", 0)) + int(w.get("countScale", 1)) * roundi(setting_value(pkg, source))
+			var n := clampi(want, 0, most)
+			if n < most:
+				cut = true
+				w["count"] = n
+				var kids: Array = w.get("children", [])
+				# A repeat keeps its template even at 0 (then it shows nothing).
+				w["children"] = kids.slice(0, maxi(1, n))
+				# As wide as the copies left, in whole banks.
+				var end := 1
+				for k: Dictionary in w["children"]:
+					end = maxi(end, int(k.get("col", 0)) + int(k.get("cw", 1)))
+				var bank := int(w.get("bankCols", 0))
+				if bank > 0:
+					end = ceili(float(end) / bank) * bank
+				w["cw"] = mini(int(w.get("cw", end)), end)
+		if w.get("type") == "scroll" and str(w.get("setup", "")) == "map" and not source.is_empty():
+			GuiZoneSetup.fit_map_pages(pkg, w)
+		var inner_cut := _apply_counts(pkg, w.get("children", []))
+		if inner_cut and w.get("type") == "scroll":
+			# Its pages end with its last block now, not at the design's "cols".
+			var used := 1
+			for k: Dictionary in w.get("children", []):
+				if not GuiWidgetTypes.is_back(k.get("type", "")) and not is_empty_repeat(k):
+					used = maxi(used, int(k.get("col", 0)) + int(k.get("cw", 1)))
+			var page := int(w.get("bank", 0))
+			if page <= 0:
+				page = maxi(1, int(w.get("cw", 1)))
+			var grid: Dictionary = w.get_or_add("grid", {})
+			grid["cols"] = mini(int(grid.get("cols", used)), ceili(float(used) / page) * page)
+		cut = cut or inner_cut
+	return cut
+
+
+## The value of widget [param id] as the project has it now: its stored
+## value (GuiSiteData, its "store"), else its "value.default", else 0.
+static func setting_value(pkg: Dictionary, id: String) -> float:
+	for layout: Dictionary in pkg.get("layouts", []):
+		for p: Dictionary in layout.get("pages", []):
+			var found := locate(p, id)
+			if found.is_empty():
+				continue
+			var w: Dictionary = found["widget"]
+			var store := str(w.get("store", "")).strip_edges()
+			if not store.is_empty() and GuiSiteData.store_exists(store):
+				var values: Variant = GuiSiteData.store_read(store).get("values", {})
+				if values is Dictionary and (values.get(id) is float or values.get(id) is int):
+					return float(values[id])
+			return float(w.get("value", {}).get("default", 0))
+	return 0.0
+
+
 ## True for a repeat area set to 0 copies: it keeps its template (so it can
 ## be set back) but shows nothing and takes no room, e.g. no onboard GPIs.
 static func is_empty_repeat(w: Dictionary) -> bool:

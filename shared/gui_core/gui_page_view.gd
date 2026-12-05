@@ -30,10 +30,13 @@ var zone_setup: GuiZoneSetup
 var timer_edit: GuiTimerEdit
 var macro_edit: GuiMacroEdit
 var remote_edit: GuiRemoteEdit
+var account_edit: GuiAccountEdit
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
-	page = page_data
+	# Running, repeat areas with "countFrom" show as many copies as their
+	# setting says (e.g. one speaker device per 스피커매트릭스).
+	page = GuiPackage.with_counts(pkg, page_data) if interactive else page_data
 	layout = layout_data
 	pkg_theme = GuiTheme.of(pkg)
 	_interactive = interactive
@@ -48,6 +51,7 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	timer_edit = GuiTimerEdit.new(self)
 	macro_edit = GuiMacroEdit.new(self, setup_state)
 	remote_edit = GuiRemoteEdit.new(self, setup_state)
+	account_edit = GuiAccountEdit.new(self)
 	relayout()
 	zone_setup.build_map()
 	zone_setup.layout_map()
@@ -72,6 +76,9 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 		view.setup(w, pkg_theme, interactive, params)
 		view.widget_event.connect(_on_widget_event)
 		view.secondary_pressed.connect(_on_secondary_pressed)
+		view.cell_activated.connect(func(id: String, item: int, kind: String, cell: Rect2) -> void:
+			if _interactive and account_edit != null:
+				account_edit.activate(id, item, kind, cell))
 		if w.get("type") == "button":
 			# Typed texts outlive the page, like values do in the host. Any
 			# button: an editor may make one a text field while running.
@@ -83,6 +90,14 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 					macro_edit.text_changed(id, text)
 				if _interactive:
 					_store_changed(id))
+		if interactive and view.has_editable_rows():
+			# Rows dragged or switched outlive the page, like values do.
+			var rows: Dictionary = setup_state.get_or_add("rows", {})
+			var id := str(w.get("id", ""))
+			view.table_rows = rows[id].duplicate(true) if rows.has(id) else view.package_rows()
+			view.rows_changed.connect(func(changed_id: String) -> void:
+				setup_state.get_or_add("rows", {})[changed_id] = view.table_rows.duplicate(true)
+				_store_changed(changed_id))
 		parent.add_child(view)
 		if view is GuiScrollView:
 			view.scrolled.connect(_on_scrolled)
@@ -220,6 +235,7 @@ func store_save(store_name: String) -> Error:
 	var values := {}
 	var texts := {}
 	var engaged := {}
+	var rows := {}
 	for view in _stored(store_name):
 		var id := str(view.data.get("id", ""))
 		values[id] = view.get_value()
@@ -227,7 +243,12 @@ func store_save(store_name: String) -> Error:
 			texts[id] = view.text_value
 		if not engaged_to(id).is_empty():
 			engaged[id] = engaged_to(id)
-	return GuiSiteData.store_write(store_name, {"values": values, "texts": texts, "engaged": engaged})
+		if view.has_editable_rows() and not view.table_rows.is_empty():
+			rows[id] = view.table_rows.duplicate(true)
+	var content := {"values": values, "texts": texts, "engaged": engaged}
+	if not rows.is_empty():
+		content["rows"] = rows
+	return GuiSiteData.store_write(store_name, content)
 
 
 ## Puts back what was saved as [param store_name]. Hosts are told of each
@@ -237,10 +258,15 @@ func store_load(store_name: String) -> void:
 	var values: Dictionary = saved.get("values", {})
 	var texts: Dictionary = saved.get("texts", {})
 	var saved_engaged: Dictionary = saved.get("engaged", {})
+	var saved_rows: Dictionary = saved.get("rows", {}) if saved.get("rows") is Dictionary else {}
 	var engaged: Dictionary = setup_state.get_or_add("engaged", {})
 	_store_loading = true
 	for view in _stored(store_name):
 		var id := str(view.data.get("id", ""))
+		if view.has_editable_rows() and saved_rows.get(id) is Array:
+			# Fitted to the package's items now: some may be new or gone.
+			view.table_rows = view.merge_rows(saved_rows[id])
+			setup_state.get_or_add("rows", {})[id] = view.table_rows.duplicate(true)
 		if values.has(id) and (values[id] is float or values[id] is int):
 			view.set_value_silently(float(values[id]))
 			widget_event.emit(id, "change", view.get_value())
