@@ -12,7 +12,7 @@ extends RefCounted
 const IMAGE_FILTERS := "*.png, *.jpg, *.jpeg, *.webp, *.svg, *.bmp ; Images"
 
 ## Style keys that hold an image path.
-const IMAGE_KEYS := ["image", "capImage"]
+const IMAGE_KEYS := ["image", "capImage", "iconImage"]
 
 static var base_dir := ""
 static var _cache := {}       ## resolved path -> Texture2D, or null when it failed

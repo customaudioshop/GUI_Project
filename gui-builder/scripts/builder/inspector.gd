@@ -183,9 +183,10 @@ func _value_sections(holder: Dictionary, part: String) -> void:
 		prefix = "%s (%s): " % [part.capitalize(), holder.get("label", part)]
 	if holder.has("value"):
 		_heading(prefix + "Value")
-		_number_field("Min", holder["value"], "min")
-		_number_field("Max", holder["value"], "max")
-		_number_field("Step", holder["value"], "step")
+		var path := "%s.value." % part if not part.is_empty() else "value."
+		_number_field("Min", holder["value"], "min", path + "min")
+		_number_field("Max", holder["value"], "max", path + "max")
+		_number_field("Step", holder["value"], "step", path + "step")
 		_number_field("Default", holder["value"], "default")
 
 	if holder.has("on"):
@@ -293,6 +294,7 @@ func _prop_field(prop: Dictionary) -> void:
 	var apply := func(v: Variant) -> void:
 		_set_path(widget, path, v)
 		_changed_for(widget)
+		_share(widget, path, v)
 		for o: Dictionary in others:
 			_set_path(o, path, v)
 			_changed_for(o)
@@ -616,7 +618,10 @@ func _int_field(label: String, dict: Dictionary, key: String, min_value := -1000
 	_row(label, s)
 
 
-func _number_field(label: String, dict: Dictionary, key: String) -> void:
+## [param shared_path]: this field's path in its widget; when its type shares
+## it (GuiWidgetTypes.shared), the edit goes to every widget of the type.
+func _number_field(label: String, dict: Dictionary, key: String, shared_path := "") -> void:
+	var widget := _widget
 	var s := SpinBox.new()
 	s.min_value = -100000
 	s.max_value = 100000
@@ -624,8 +629,30 @@ func _number_field(label: String, dict: Dictionary, key: String) -> void:
 	s.value = dict.get(key, 0)
 	s.value_changed.connect(func(v: float) -> void:
 		dict[key] = v
-		_changed())
+		_changed()
+		if not shared_path.is_empty():
+			_share(widget, shared_path, v))
 	_row(label, s)
+
+
+## [param path] of [param widget] was set to [param v]. When the widget's
+## type shares that path, every other widget of the type, on any page,
+## gets the same value.
+func _share(widget: Dictionary, path: String, v: Variant) -> void:
+	var type := str(widget.get("type", ""))
+	if not path in GuiWidgetTypes.shared(type):
+		return
+	for layout: Dictionary in _pkg.get("layouts", []):
+		for page: Dictionary in layout.get("pages", []):
+			_share_in(page.get("widgets", []), widget, type, path, v)
+
+
+func _share_in(list: Array, from: Dictionary, type: String, path: String, v: Variant) -> void:
+	for w: Dictionary in list:
+		if w.get("type") == type and not is_same(w, from):
+			_set_path(w, path, v)
+			_changed_for(w)
+		_share_in(w.get("children", []), from, type, path, v)
 
 
 func _script_field(event_name: String, on: Dictionary, part := "") -> void:

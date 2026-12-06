@@ -119,6 +119,10 @@ func _add_views(parent: Control, widgets: Array, interactive: bool, params: Dict
 
 func _on_secondary_pressed(widget_id: String) -> void:
 	if _interactive:
+		var view := get_view(widget_id)
+		if view != null and view.data.get("type") == "channel":
+			view.channel_secondary()
+			return
 		zone_setup.handle_secondary(widget_id)
 
 

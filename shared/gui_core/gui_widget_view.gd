@@ -477,6 +477,8 @@ func _theme_color(path: String) -> Color:
 
 ## A fader runs along its longer side.
 func _vertical() -> bool:
+	if data.get("type") == "channel":
+		return false  # its fader and meter lie flat whatever the card's shape
 	return size.y >= size.x
 
 
@@ -488,6 +490,8 @@ const FADER_SHARE := 2.0 / 3.0
 ## The area the fader moves in: the whole block, or the left part of a
 ## fader + VU.
 func _fader_rect() -> Rect2:
+	if data.get("type") == "channel":
+		return _channel_rects()["fader"]
 	if data.get("type") == "fader_meter":
 		return Rect2(0, 0, size.x * FADER_SHARE, size.y)
 	return Rect2(Vector2.ZERO, size)
@@ -556,6 +560,10 @@ func _gui_input(event: InputEvent) -> void:
 func _part_at(pos: Vector2) -> String:
 	if data.get("type") == "fader_meter":
 		return "fader"  # the meter only displays; a touch anywhere moves the fader
+	if data.get("type") == "channel":
+		# The fader's strip moves the fader; the rest of the card is the button.
+		var strip: Rect2 = _channel_rects()["fader"].grow_individual(0, size.y * 0.07, 0, size.y * 0.07)
+		return "fader" if strip.has_point(pos) else "button"
 	if data.get("type") != "dual_encoder":
 		return ""
 	var inner := _knob_radius() * INNER_RATIO
@@ -564,6 +572,13 @@ func _part_at(pos: Vector2) -> String:
 
 func _press(type: String, pos: Vector2) -> void:
 	var id := _event_id(_part)
+	if type == "channel" and _part == "button":
+		widget_event.emit(id, "press", get_value("button"))
+		if str(_part_data("button").get("mode", "toggle")) == "toggle":
+			_set_norm(0.0 if _norm("button") > 0.5 else 1.0, "button")
+		else:
+			_set_norm(1.0, "button")
+		return
 	match type:
 		"button":
 			widget_event.emit(id, "press", get_value())
@@ -608,18 +623,23 @@ func _press(type: String, pos: Vector2) -> void:
 				var item := _table_item_at(pos)
 				_table_moving = item
 				_table_moved = false
-		"fader", "fader_meter", "encoder", "dual_encoder":
+		"fader", "fader_meter", "channel", "encoder", "dual_encoder":
 			_dragging = true
 			_drag_start_pos = pos
 			_drag_start_norm = _norm(_part)
 			widget_event.emit(id, "touch", get_value(_part))
-			if type in ["fader", "fader_meter"] \
+			if type in ["fader", "fader_meter", "channel"] \
 					and _motion(_part).get("touchMode", "relative") == "jump":
 				_set_norm(_fader_norm_at(pos), _part)
 
 
 func _release(type: String) -> void:
 	var id := _event_id(_part)
+	if type == "channel" and _part == "button":
+		if str(_part_data("button").get("mode", "toggle")) != "toggle":
+			_set_norm(0.0, "button")
+		widget_event.emit(id, "release", get_value("button"))
+		return
 	match type:
 		"table":
 			if _dragging:
@@ -639,7 +659,7 @@ func _release(type: String) -> void:
 			if data.get("mode", "momentary") == "momentary" and not is_radio() and not keeps_value():
 				_set_norm(0.0)
 			widget_event.emit(id, "release", get_value())
-		"fader", "fader_meter", "encoder", "dual_encoder":
+		"fader", "fader_meter", "channel", "encoder", "dual_encoder":
 			if _dragging:
 				_dragging = false
 				widget_event.emit(id, "release", get_value(_part))
@@ -661,7 +681,7 @@ func _drag(type: String, pos: Vector2) -> void:
 			_table_scroll_to(roundi(_drag_start_norm - moved / _table_row_height()))
 		return
 	var sens := float(_motion(_part).get("sensitivity", 1.0))
-	if type in ["fader", "fader_meter"]:
+	if type in ["fader", "fader_meter", "channel"]:
 		if _motion(_part).get("touchMode", "relative") == "jump":
 			_set_norm(_fader_norm_at(pos), _part)
 			return
@@ -699,6 +719,7 @@ func _draw() -> void:
 			_draw_meter(_meter_rect(), "meter", "lowColor")
 		"encoder": _draw_encoder()
 		"dual_encoder": _draw_dual_encoder()
+		"channel": _draw_channel()
 		"label": _draw_label()
 		"table": _draw_table()
 		"led": _draw_led()
@@ -709,6 +730,114 @@ func _draw() -> void:
 		"group":
 			if data.get("style", {}).has("background"):
 				draw_rect(Rect2(Vector2.ZERO, size), _color("background", "surface"))
+
+
+## Where the parts of a channel strip lie, from the card's size: the fader
+## and the meter run across its lower part.
+func _channel_rects() -> Dictionary:
+	var x := size.x * 0.07
+	var w := size.x * 0.86
+	return {
+		"fader": Rect2(x, size.y * 0.57, w, size.y * 0.2),
+		"meter": Rect2(size.x * float(_style_or("meterLeft", 7)) / 100.0,
+				size.y * float(_style_or("meterTop", 82)) / 100.0,
+				size.x * float(_style_or("meterWidth", 86)) / 100.0,
+				size.y * float(_style_or("meterHeight", 12)) / 100.0),
+		"name": Rect2(size.x * 0.3, size.y * 0.22, size.x * 0.63, size.y * 0.26),
+		"icon": Rect2(size.x * 0.05, size.y * 0.1, size.x * 0.3, size.y * 0.42),
+	}
+
+
+## A channel strip's unique channel number (style "channelNo", e.g. "$ch"
+## from its group), 0 when it has none.
+func channel_number() -> int:
+	var text := expand(str(data.get("channelNo", ""))).strip_edges()
+	return int(text) if text.is_valid_int() else 0
+
+
+## The big text of a channel strip: the channel's name from the site data
+## (inputs.json), else the strip's own style.text.
+func _channel_text() -> String:
+	var number := channel_number()
+	var named := GuiSiteData.input_name(number) if number > 0 else ""
+	return named if not named.is_empty() else expand(str(_style("text", "")))
+
+
+## Running, a right click on a channel strip: on its icon it opens the
+## picture window for the channel's icon, elsewhere a text field over the
+## name (both saved at once; cleared, the strip's own icon / text shows).
+func channel_secondary() -> void:
+	if data.get("type") != "channel" or channel_number() <= 0:
+		return
+	if _channel_rects()["icon"].has_point(get_local_mouse_position()):
+		_pick_channel_icon()
+	else:
+		_rename_channel()
+
+
+func _pick_channel_icon() -> void:
+	var number := channel_number()
+	var page := get_parent()
+	while page != null and not page is GuiPageView:
+		page = page.get_parent()
+	if page == null:
+		return
+	GuiIconPicker.open(page, pkg_theme, str(data.get("iconFolder", "icons")),
+			GuiSiteData.input_icon(number), func(path: String) -> void:
+		var err := GuiSiteData.set_input_icon(number, path)
+		if err != OK:
+			push_warning("Input icon not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
+		queue_redraw())
+
+
+func _rename_channel() -> void:
+	var number := channel_number()
+	open_inline_edit(GuiSiteData.input_name(number), expand(str(_style("text", ""))), func(text: String) -> void:
+		var err := GuiSiteData.set_input_name(number, text)
+		if err != OK:
+			push_warning("Input name not saved (%s): %s" % [error_string(err), GuiSiteData.folder()])
+		queue_redraw(), _channel_rects()["name"])
+
+
+## A channel strip: a card with an icon, a small caption with a lamp at the
+## top right (lit while the button part is on), a big text, a horizontal
+## fader and a horizontal VU meter under them.
+func _draw_channel() -> void:
+	var radius := minf(float(_style_or("radius", 8)), size.y / 3.0)
+	var face := StyleBoxFlat.new()
+	face.bg_color = _color("background", "surface")
+	face.set_corner_radius_all(int(radius))
+	face.border_color = face.bg_color.lightened(0.25)
+	face.set_border_width_all(1)
+	draw_style_box(face, Rect2(Vector2.ZERO, size))
+	var ink := _color("textColor", "text")
+	var rects := _channel_rects()
+	var lit := _norm("button")
+	# Icon: the upper left.
+	var icon := str(_style("icon", "mic"))
+	var icon_rect: Rect2 = rects["icon"]
+	var own_icon := GuiSiteData.input_icon(channel_number()) if channel_number() > 0 else ""
+	if not _draw_icon_image(icon_rect, own_icon) and icon in ICONS:
+		_draw_icon_shape(icon, icon_rect, _color("iconColor", "text"))
+	# Caption and lamp: the upper right.
+	var lamp_r := size.y * 0.055
+	var lamp_at := Vector2(size.x * 0.93 - lamp_r, size.y * 0.1)
+	var caption_rect := Rect2(size.x * 0.3, size.y * 0.02, lamp_at.x - lamp_r * 2.0 - size.x * 0.3, size.y * 0.16)
+	_draw_text(caption_rect, str(_style("caption", "")), Color(ink, 0.8),
+			maxi(8, int(size.y * 0.1)), HORIZONTAL_ALIGNMENT_RIGHT, "bold")
+	_draw_lamp(lamp_at, lamp_r, _color("lampColor", "ok"), lit)
+	# The big text.
+	_draw_text(rects["name"], _channel_text(),
+			ink, maxi(10, int(size.y * 0.14)), HORIZONTAL_ALIGNMENT_RIGHT, "bold")
+	# Fader with a few ticks above its line, then the meter.
+	var fader_area: Rect2 = rects["fader"]
+	var tick_color := Color(ink, 0.35)
+	for i in 9:
+		var tx := fader_area.position.x + fader_area.size.x * i / 8.0
+		var th := size.y * (0.035 if i % 2 == 0 else 0.02)
+		draw_line(Vector2(tx, fader_area.position.y), Vector2(tx, fader_area.position.y + th), tick_color, 1.0)
+	_draw_fader(fader_area, "fader", false)
+	_draw_meter(rects["meter"], "meter", "lowColor")
 
 
 ## Label text aligned by style.align (center by default). Left and right
@@ -1259,14 +1388,58 @@ func _button_text() -> String:
 
 ## The icons a button can draw (style.icon).
 const ICONS := ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd",
-		"prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu", "network"]
+		"prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu", "network", "mic"]
+
+
+## style.iconImage (a picture, e.g. icons/icon_00.png beside the package)
+## drawn whole inside [param icon_rect], tinted by style.iconColor when the
+## widget sets one. Returns false when there is none or it cannot be read.
+func _draw_icon_image(icon_rect: Rect2, path := "") -> bool:
+	var tex := GuiAssets.texture(path if not path.is_empty() else str(_style_or("iconImage", "")))
+	if tex == null:
+		return false
+	var tex_size := tex.get_size()
+	var ratio := minf(icon_rect.size.x / tex_size.x, icon_rect.size.y / tex_size.y)
+	var dst := tex_size * ratio
+	var tint := Color.WHITE
+	if _style("iconColor", "") != null:
+		tint = _color("iconColor", "text")
+	draw_texture_rect(tex, Rect2(icon_rect.position + (icon_rect.size - dst) / 2.0, dst), false, tint)
+	return true
+
+
+## The shape of icon [param icon] (one of ICONS) in [param icon_rect].
+func _draw_icon_shape(icon: String, icon_rect: Rect2, icon_color: Color) -> void:
+	match icon:
+		"stop": _draw_stop(icon_rect, icon_color)
+		"pause": _draw_pause(icon_rect, icon_color)
+		"record": draw_circle(icon_rect.get_center(),
+			minf(icon_rect.size.x, icon_rect.size.y) * 0.24, icon_color)
+		"rewind": _draw_double_arrow(icon_rect, "left", icon_color)
+		"ffwd": _draw_double_arrow(icon_rect, "right", icon_color)
+		"prev": _draw_track_arrow(icon_rect, "left", icon_color)
+		"next": _draw_track_arrow(icon_rect, "right", icon_color)
+		"connect": _draw_plug(icon_rect, icon_color)
+		"network": _draw_network(icon_rect, icon_color)
+		"mic": _draw_mic(icon_rect, icon_color)
+		"vol_up": _draw_speaker(icon_rect, true, icon_color)
+		"vol_down": _draw_speaker(icon_rect, false, icon_color)
+		"mp3": _draw_file(icon_rect, "mp3", icon_color)
+		"input": _draw_input(icon_rect, icon_color)
+		"file_prev": _draw_file(icon_rect, "left", icon_color)
+		"file_next": _draw_file(icon_rect, "right", icon_color)
+		"vu": _draw_vu_icon(icon_rect)
+		_: _draw_arrow(icon_rect, icon, icon_color)
 
 
 ## Text and icon of a button, centred in its block.
 func _draw_button_content() -> void:
 	var text := _button_text()
 	var icon := str(_style("icon", "none"))
-	if icon in ICONS:
+	var has_image := not str(_style_or("iconImage", "")).is_empty()
+	if has_image:
+		icon = "image"
+	if icon in ICONS or has_image:
 		# Record is red unless the widget sets its own icon colour.
 		var icon_color := _color("iconColor", "danger" if icon == "record" else "text")
 		# With text, the icon takes the upper part and the text the lower.
@@ -1275,25 +1448,8 @@ func _draw_button_content() -> void:
 			icon_rect.size.y = size.y * 0.6
 			_draw_text(Rect2(0, size.y * 0.55, size.x, size.y * 0.45), text,
 					_button_ink())
-		match icon:
-			"stop": _draw_stop(icon_rect, icon_color)
-			"pause": _draw_pause(icon_rect, icon_color)
-			"record": draw_circle(icon_rect.get_center(),
-					minf(icon_rect.size.x, icon_rect.size.y) * 0.24, icon_color)
-			"rewind": _draw_double_arrow(icon_rect, "left", icon_color)
-			"ffwd": _draw_double_arrow(icon_rect, "right", icon_color)
-			"prev": _draw_track_arrow(icon_rect, "left", icon_color)
-			"next": _draw_track_arrow(icon_rect, "right", icon_color)
-			"connect": _draw_plug(icon_rect, icon_color)
-			"network": _draw_network(icon_rect, icon_color)
-			"vol_up": _draw_speaker(icon_rect, true, icon_color)
-			"vol_down": _draw_speaker(icon_rect, false, icon_color)
-			"mp3": _draw_file(icon_rect, "mp3", icon_color)
-			"input": _draw_input(icon_rect, icon_color)
-			"file_prev": _draw_file(icon_rect, "left", icon_color)
-			"file_next": _draw_file(icon_rect, "right", icon_color)
-			"vu": _draw_vu_icon(icon_rect)
-			_: _draw_arrow(icon_rect, icon, icon_color)
+		if not _draw_icon_image(icon_rect) and icon in ICONS:
+			_draw_icon_shape(icon, icon_rect, icon_color)
 	else:
 		_draw_text(Rect2(Vector2.ZERO, size), text, _button_ink())
 	_draw_badge()
@@ -1375,6 +1531,19 @@ func _draw_plug(rect: Rect2, color: Color) -> void:
 	for x in [-0.28, 0.28]:
 		_icon_line(f, [Vector2(x, -0.3), Vector2(x, -0.85)], color)
 	_icon_line(f, [Vector2(0, 0.45), Vector2(0, 0.95)], color)
+
+
+## A microphone: a capsule on a cradle and stand.
+func _draw_mic(rect: Rect2, color: Color) -> void:
+	var f := _icon_frame(rect)
+	var c: Vector2 = f[0]
+	var r: float = f[1]
+	draw_circle(c + Vector2(0, -0.45) * r, 0.32 * r, color)
+	draw_rect(Rect2(c + Vector2(-0.32, -0.45) * r, Vector2(0.64, 0.7) * r), color)
+	draw_circle(c + Vector2(0, 0.25) * r, 0.32 * r, color)
+	draw_arc(c + Vector2(0, 0.05) * r, 0.58 * r, 0.0, PI, 20, color, maxf(1.5, r * 0.12), true)
+	_icon_line(f, [Vector2(0, 0.63), Vector2(0, 0.95)], color)
+	_icon_line(f, [Vector2(-0.35, 0.95), Vector2(0.35, 0.95)], color)
 
 
 ## Two computers, one up left and one down right, joined by a line.
@@ -1462,7 +1631,7 @@ func _fader_background() -> Color:
 ## The strip behind a meter's segments: a fader + VU's style.meterBackground,
 ## else half as bright as the widget's background.
 func _meter_background() -> Color:
-	if data.get("type") == "fader_meter":
+	if data.get("type") in ["fader_meter", "channel"]:
 		var own: Variant = _style("meterBackground", "")
 		return _fader_background().darkened(0.5) if own == null else GuiTheme.to_color(own)
 	return _color("background", "surface").darkened(0.5)

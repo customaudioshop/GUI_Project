@@ -469,6 +469,44 @@ static func set_output_name(number: int, output_name_text: String) -> Error:
 	return _set_name("outputs", number, output_name_text)
 
 
+## --- input names --------------------------------------------------------------
+##
+##   inputs.json  {"version": 1, "inputs": {"<channel>": {"name": "MIC 1",
+##                 "icon": "icons/icon_03.png"}}}
+##
+## The names of the input channels (channel strips), by their unique number.
+
+## Input channel [param number]'s name, "" when it has none.
+static func input_name(number: int) -> String:
+	return _name("inputs", number)
+
+
+## Names input channel [param number] and saves; an empty name removes it.
+static func set_input_name(number: int, input_name_text: String) -> Error:
+	return _set_name("inputs", number, input_name_text)
+
+
+## Input channel [param number]'s own icon picture (a path), "" when none.
+static func input_icon(number: int) -> String:
+	return str(_data("inputs")["inputs"].get(str(number), {}).get("icon", ""))
+
+
+## Gives input channel [param number] the icon picture [param path] and
+## saves; an empty path removes it.
+static func set_input_icon(number: int, path: String) -> Error:
+	var all: Dictionary = _data("inputs")["inputs"]
+	var entry: Dictionary = all.get(str(number), {})
+	if path.is_empty():
+		entry.erase("icon")
+	else:
+		entry["icon"] = path
+	if entry.is_empty():
+		all.erase(str(number))
+	else:
+		all[str(number)] = entry
+	return save("inputs")
+
+
 ## --- accounts -----------------------------------------------------------------
 ##
 ##   accounts.json  {"version": 1, "accounts": {"<slot>": {"id": "kim",

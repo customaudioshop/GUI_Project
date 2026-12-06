@@ -47,6 +47,8 @@ const CATEGORIES: Array = [
 ]
 
 const _VALUE_01 := {"min": 0, "max": 1, "step": 0, "default": 0}
+## A fader's range in the palette: 0 … 100.
+const _VALUE_FADER := {"min": 0, "max": 100, "step": 0, "default": 0}
 
 const TYPES := {
 	"button": {
@@ -75,8 +77,9 @@ const TYPES := {
 			{"key": "style.fontWeight", "label": "Font weight", "kind": "choice", "options": ["normal", "bold", "light"], "theme": "fontWeight"},
 			{"key": "style.textColor", "label": "Text color", "kind": "color", "theme": "text"},
 			{"key": "style.badge", "label": "Corner text (e.g. $zone)", "kind": "text"},
-			{"key": "style.icon", "label": "Icon", "kind": "choice", "options": ["none", "up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu", "network"]},
+			{"key": "style.icon", "label": "Icon", "kind": "choice", "options": ["none", "up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd", "prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu", "network", "mic"]},
 			{"key": "style.iconColor", "label": "Icon color", "kind": "color", "theme": "text"},
+			{"key": "style.iconImage", "label": "Icon picture (a picture file, e.g. from the icons folder; over the icon above)", "kind": "image"},
 			{"key": "style.textOutline", "label": "Outline (px)", "kind": "int", "min": 0, "max": 20, "theme": "textOutline"},
 			{"key": "style.textOutlineColor", "label": "Outline color", "kind": "color", "theme": "textOutlineColor"},
 			{"key": "style.textShadow", "label": "Shadow (px)", "kind": "int", "min": 0, "max": 20, "theme": "textShadow"},
@@ -141,7 +144,7 @@ const TYPES := {
 			{"key": "style.travelTop", "label": "Cap top limit (px)", "kind": "int", "min": 0, "max": 2000},
 			{"key": "style.travelBottom", "label": "Cap bottom limit (px)", "kind": "int", "min": 0, "max": 2000},
 		],
-		"defaults": {"value": _VALUE_01,
+		"defaults": {"value": _VALUE_FADER,
 			"style": {"background": "#202226", "trackWidth": 4, "trackTop": 8, "trackBottom": 8, "travelTop": 0, "travelBottom": 0},
 			"motion": {"touchMode": "relative", "sensitivity": 1.0,
 				"resetOnDoubleTap": true, "sendInterval": 20},
@@ -187,7 +190,62 @@ const TYPES := {
 				"background": "#202226", "trackWidth": 4, "trackTop": 8, "trackBottom": 8, "travelTop": 0, "travelBottom": 0,
 				"meterTop": 0, "meterBottom": 0, "meterWidth": 0, "meterRight": 0,
 				"segmentGap": 2},
-			"fader": {"label": "Level", "value": _VALUE_01, "on": {}, "receive": []},
+			"fader": {"label": "Level", "value": _VALUE_FADER, "on": {}, "receive": []},
+			# The meter only shows what the device sends: no scripts.
+			"meter": {"label": "VU", "value": _VALUE_01, "receive": []},
+		},
+	},
+	"channel": {
+		"name": "Channel strip", "category": "basic",
+		"size": [4, 2], "sizes": [[3, 2], [4, 2], [5, 2], [4, 3], [6, 3]],
+		"parts": ["button", "fader", "meter"],
+		# Set once for every channel strip: editing one of these in the Builder
+		# changes it on all widgets of the type (icon and name are per channel).
+		"shared": ["fader.value.min", "fader.value.max", "fader.value.step",
+			"meter.value.min", "meter.value.max", "meter.value.step",
+			"style.meterLeft", "style.meterTop", "style.meterWidth", "style.meterHeight"],
+		"events": ["press", "release", "change", "touch"],
+		"props": [
+			{"key": "style.text", "label": "Big text (e.g. IN)", "kind": "text"},
+			{"key": "style.caption", "label": "Caption at the top right (e.g. INPUT)", "kind": "text"},
+			{"key": "channelNo", "label": "Channel no. (e.g. $ch of its group). Its name, set with a right click while running, replaces the big text (data/inputs.json)", "kind": "text"},
+			{"key": "style.icon", "label": "Icon", "kind": "choice", "options": ["none", "mic", "connect", "vol_up", "vol_down", "mp3", "input", "network"]},
+			{"key": "style.iconImage", "label": "Icon picture (from the icons folder; over the icon above)", "kind": "image"},
+			{"key": "iconFolder", "label": "Folder of the pictures a right click on the icon offers (default icons)", "kind": "text"},
+			{"key": "style.iconColor", "label": "Icon color", "kind": "color", "theme": "text"},
+			{"key": "style.lampColor", "label": "Lamp color (lit while the button is on)", "kind": "color", "theme": "ok"},
+			{"key": "button.mode", "label": "Button (card) mode", "kind": "choice", "options": ["toggle", "momentary"]},
+			{"key": "motion.touchMode", "label": "Fader touch mode", "kind": "choice", "options": ["relative", "jump"]},
+			{"key": "style.color", "label": "Fader fill color", "kind": "color", "theme": "primary"},
+			{"key": "style.background", "label": "Card color", "kind": "color", "theme": "surface"},
+			{"key": "style.capImage", "label": "Fader cap image", "kind": "image"},
+			{"key": "style.capWidth", "label": "Cap length (px, 0 = auto)", "kind": "int", "min": 0, "max": 2000},
+			{"key": "style.capHeight", "label": "Cap thickness (px, 0 = auto)", "kind": "int", "min": 0, "max": 2000},
+			{"key": "style.trackColor", "label": "Guide line color", "kind": "color", "theme": "border"},
+			{"key": "style.trackWidth", "label": "Guide line width (px)", "kind": "int", "min": 0, "max": 100},
+			{"key": "style.meterLeft", "label": "VU left (% of the card)", "kind": "int", "min": 0, "max": 100},
+			{"key": "style.meterTop", "label": "VU top (% of the card)", "kind": "int", "min": 0, "max": 100},
+			{"key": "style.meterWidth", "label": "VU width, horizontal size (% of the card)", "kind": "int", "min": 1, "max": 100},
+			{"key": "style.meterHeight", "label": "VU height, vertical size (% of the card)", "kind": "int", "min": 1, "max": 100},
+			{"key": "style.meterBackground", "label": "VU background", "kind": "color", "theme": "background"},
+			{"key": "style.segmentGap", "label": "Segment gap (px)", "kind": "int", "min": 0, "max": 40},
+			{"key": "style.segments", "label": "Segments", "kind": "int", "min": 2, "max": 60},
+			{"key": "style.yellowCount", "label": "Yellow segments", "kind": "int", "min": 0, "max": 60},
+			{"key": "style.redCount", "label": "Red segments", "kind": "int", "min": 0, "max": 60},
+			{"key": "style.lowColor", "label": "Low color", "kind": "color", "theme": "ok"},
+			{"key": "style.warnColor", "label": "Mid color", "kind": "color", "theme": "warning"},
+			{"key": "style.peakColor", "label": "High color", "kind": "color", "theme": "danger"},
+		],
+		"defaults": {
+			"motion": {"touchMode": "relative", "sensitivity": 1.0,
+				"resetOnDoubleTap": true, "sendInterval": 20},
+			"style": {"icon": "mic", "text": "IN", "caption": "INPUT", "segments": 12, "yellowCount": 2,
+				"redCount": 1, "meterBackground": "#101113", "background": "#2A2C30", "radius": 10,
+				"meterLeft": 7, "meterTop": 82, "meterWidth": 86, "meterHeight": 12,
+				"trackWidth": 3, "trackTop": 4, "trackBottom": 4, "segmentGap": 2},
+			"button": {"label": "Button", "mode": "toggle", "value": _VALUE_01, "on": {}, "receive": [],
+				"motion": {"resetOnDoubleTap": false}},
+			"fader": {"label": "Level", "value": _VALUE_FADER, "on": {}, "receive": []},
 			# The meter only shows what the device sends: no scripts.
 			"meter": {"label": "VU", "value": _VALUE_01, "receive": []},
 		},
@@ -415,6 +473,12 @@ const TYPES := {
 
 static func has(type: String) -> bool:
 	return TYPES.has(type)
+
+
+## The property paths ("fader.value.max", "style.meterWidth") that are set
+## once for all widgets of [param type] (editing one changes every one).
+static func shared(type: String) -> Array:
+	return info(type).get("shared", [])
 
 
 static func info(type: String) -> Dictionary:

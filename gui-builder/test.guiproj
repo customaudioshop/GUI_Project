@@ -552,26 +552,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group33_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "fontSize": 26,
-                        "fontWeight": "bold",
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 0,
@@ -599,24 +645,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group34_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 4,
@@ -644,24 +738,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group35_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 8,
@@ -689,24 +831,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group36_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 12,
@@ -734,24 +924,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group37_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 16,
@@ -779,24 +1017,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group38_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 20,
@@ -824,24 +1110,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group39_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 24,
@@ -869,24 +1203,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group40_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 28,
@@ -914,24 +1296,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group41_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 32,
@@ -959,24 +1389,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group42_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 36,
@@ -1004,24 +1482,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group43_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 40,
@@ -1049,24 +1575,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group44_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 44,
@@ -1094,24 +1668,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group45_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 48,
@@ -1139,24 +1761,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group46_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 52,
@@ -1184,24 +1854,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group47_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 56,
@@ -1229,24 +1947,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group48_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 60,
@@ -1274,24 +2040,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group49_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 64,
@@ -1319,24 +2133,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group50_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 68,
@@ -1364,24 +2226,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group51_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 72,
@@ -1409,24 +2319,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group52_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 76,
@@ -1454,24 +2412,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group53_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 80,
@@ -1499,24 +2505,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group54_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 84,
@@ -1544,24 +2598,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group55_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 88,
@@ -1589,24 +2691,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group56_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 92,
@@ -1634,24 +2784,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group57_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 96,
@@ -1679,24 +2877,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group58_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 100,
@@ -1724,24 +2970,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group59_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 104,
@@ -1769,24 +3063,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group60_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 108,
@@ -1814,24 +3156,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group61_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 112,
@@ -1859,24 +3249,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group62_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 116,
@@ -1904,24 +3342,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group63_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 120,
@@ -1949,24 +3435,72 @@
                       "type": "label"
                     },
                     {
+                      "button": {
+                        "label": "Button",
+                        "mode": "toggle",
+                        "motion": {
+                          "resetOnDoubleTap": false
+                        },
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 1,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "ch": 3,
+                      "channelNo": "$ch",
                       "col": 0,
                       "cw": 4,
+                      "fader": {
+                        "label": "Level",
+                        "on": {},
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 100,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
                       "id": "group64_button13",
-                      "mode": "toggle",
-                      "on": {},
-                      "receive": [],
+                      "meter": {
+                        "label": "VU",
+                        "receive": [],
+                        "value": {
+                          "default": 0,
+                          "max": 9,
+                          "min": 0,
+                          "step": 1
+                        }
+                      },
+                      "motion": {
+                        "resetOnDoubleTap": true,
+                        "sendInterval": 20,
+                        "sensitivity": 1,
+                        "touchMode": "relative"
+                      },
                       "row": 1,
                       "style": {
-                        "text": "CH $ch"
+                        "background": "#2A2C30",
+                        "caption": "INPUT",
+                        "icon": "mic",
+                        "iconImage": "icons/icon_00.png",
+                        "meterBackground": "#101113",
+                        "radius": 10,
+                        "redCount": 1,
+                        "segmentGap": 2,
+                        "segments": 12,
+                        "text": "IN",
+                        "trackBottom": 4,
+                        "trackTop": 4,
+                        "trackWidth": 3,
+                        "yellowCount": 2,
+                        "meterHeight": 10
                       },
-                      "type": "button",
-                      "value": {
-                        "default": 0,
-                        "max": 1,
-                        "min": 0,
-                        "step": 1
-                      }
+                      "type": "channel"
                     }
                   ],
                   "col": 124,
@@ -3211,7 +4745,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -3437,7 +4971,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -3663,7 +5197,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -3889,7 +5423,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -4115,7 +5649,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -4341,7 +5875,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -4567,7 +6101,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -4793,7 +6327,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -5019,7 +6553,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -5245,7 +6779,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -5471,7 +7005,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -5697,7 +7231,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -5923,7 +7457,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -6149,7 +7683,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -6375,7 +7909,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -6601,7 +8135,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -6827,7 +8361,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -7053,7 +8587,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -7279,7 +8813,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -7505,7 +9039,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -7731,7 +9265,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -7957,7 +9491,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -8183,7 +9717,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -8409,7 +9943,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -8635,7 +10169,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -8861,7 +10395,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -9087,7 +10621,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -9313,7 +10847,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -9539,7 +11073,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -9765,7 +11299,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -9991,7 +11525,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -10217,7 +11751,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -10720,7 +12254,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -10873,7 +12407,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11026,7 +12560,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11179,7 +12713,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11332,7 +12866,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11485,7 +13019,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11638,7 +13172,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11791,7 +13325,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -11944,7 +13478,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12097,7 +13631,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12250,7 +13784,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12403,7 +13937,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12556,7 +14090,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12709,7 +14243,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -12862,7 +14396,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13015,7 +14549,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13168,7 +14702,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13321,7 +14855,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13474,7 +15008,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13627,7 +15161,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13780,7 +15314,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -13933,7 +15467,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14086,7 +15620,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14239,7 +15773,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14392,7 +15926,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14545,7 +16079,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14698,7 +16232,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -14851,7 +16385,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -15004,7 +16538,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -15157,7 +16691,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -15310,7 +16844,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
@@ -15463,7 +16997,7 @@
                         "receive": [],
                         "value": {
                           "default": 0,
-                          "max": 1,
+                          "max": 100,
                           "min": 0,
                           "step": 0
                         }
