@@ -18032,7 +18032,7 @@
               "style": {
                 "fontSize": 18,
                 "fontWeight": "bold",
-                "text": "SETUP\nSAVE & CANCEL",
+                "text": "SETUP\nSAVE & LOAD",
                 "textColor": "#CCCCCC"
               },
               "type": "label"
@@ -20553,7 +20553,7 @@
               "style": {
                 "fontSize": 18,
                 "fontWeight": "bold",
-                "text": "SETUP\nSAVE & CANCEL",
+                "text": "SETUP\nSAVE & LOAD",
                 "textColor": "#CCCCCC"
               },
               "type": "label"
@@ -21640,7 +21640,7 @@
               "style": {
                 "fontSize": 18,
                 "fontWeight": "bold",
-                "text": "화재 / MACRO\nSAVE",
+                "text": "화재 / MACRO\nSAVE & LOAD",
                 "textColor": "#CCCCCC"
               },
               "type": "label"
@@ -25794,6 +25794,53 @@
             },
             {
               "ch": 1,
+              "col": 11,
+              "cw": 5,
+              "id": "gen_port_lbl",
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab6",
+              "style": {
+                "align": "right",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "text": "PORT",
+                "textColor": "#CCCCCC"
+              },
+              "type": "label"
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_port",
+              "input": "number",
+              "mode": "momentary",
+              "on": {},
+              "receive": [],
+              "row": 14,
+              "showWith": "gen_tab6",
+              "store": "general",
+              "style": {
+                "background": "#E8E8E8",
+                "color": "#2E8B3E",
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "look": "2D",
+                "radius": 4,
+                "text": "5000",
+                "textColor": "#202020"
+              },
+              "type": "button",
+              "value": {
+                "default": 5000,
+                "max": 65535,
+                "min": 1,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
               "col": 17,
               "cw": 6,
               "id": "gen_connect",
@@ -25809,7 +25856,7 @@
                 "fontWeight": "bold",
                 "look": "3D",
                 "radius": 6,
-                "text": "메인 컨트롤러 연결",
+                "text": "Connect",
                 "textColor": "#202020"
               },
               "type": "button",
@@ -25849,7 +25896,7 @@
                 "align": "left",
                 "fontSize": 18,
                 "fontWeight": "normal",
-                "text": "본 소프트웨어는 전관방송 시스템의 운용·설정을 위한 전용 소프트웨어입니다.\n제품명: P-96 전용 소프트웨어 V1.0.0\n제조 및 공급업체 : Professional Acoustics Inc \n주소: 경기도 용인시 기흥구 지삼로 130 \nTel: 0502) 4444-007© Professional Acoustics Inc. All rights reserved.",
+                "text": "본 소프트웨어는 전관방송 시스템의 운용·설정을 위한 전용 소프트웨어입니다.\n제품명: P-96 전용 소프트웨어 V1.0.0\n제조 및 공급업체 : Professional Acoustics Inc \n주소: 경기도 용인시 기흥구 지삼로 130 \nTel: 0502) 4444-007\n© Professional Acoustics Inc. All rights reserved.",
                 "textColor": "#CCCCCC"
               },
               "type": "label"
