@@ -59,6 +59,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and not Engine.is_embedded_in_editor():
 		_save_if_changed()
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		GuiNetwork.close()
 
 
 ## --- one copy at a time ----------------------------------------------------

@@ -32,6 +32,7 @@ var macro_edit: GuiMacroEdit
 var remote_edit: GuiRemoteEdit
 var account_edit: GuiAccountEdit
 var login_form: GuiLoginForm
+var network: GuiNetwork
 
 
 func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, interactive: bool) -> void:
@@ -54,6 +55,7 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 	remote_edit = GuiRemoteEdit.new(self, setup_state)
 	account_edit = GuiAccountEdit.new(self)
 	login_form = GuiLoginForm.new(self, pkg)
+	network = GuiNetwork.new(self, pkg)
 	relayout()
 	zone_setup.build_map()
 	zone_setup.layout_map()
@@ -63,6 +65,7 @@ func build(pkg: Dictionary, layout_data: Dictionary, page_data: Dictionary, inte
 		macro_edit.start()
 		remote_edit.start()
 		login_form.start()
+		network.start()
 	refresh_engaged()
 
 
@@ -128,6 +131,7 @@ func _on_widget_event(widget_id: String, event: String, value: float) -> void:
 			macro_edit.handle(widget_id, value)
 			remote_edit.handle(widget_id)
 			login_form.handle(widget_id)
+			network.handle(widget_id)
 			_store_pressed(widget_id)
 		elif event == "change":
 			timer_edit.changed(widget_id)
@@ -635,6 +639,11 @@ func register_view(widget_id: String, view: GuiWidgetView) -> void:
 
 func unregister_view(widget_id: String) -> void:
 	_views.erase(widget_id)
+
+
+func _process(_delta: float) -> void:
+	if _interactive and network:
+		network.tick()
 
 
 func _notification(what: int) -> void:

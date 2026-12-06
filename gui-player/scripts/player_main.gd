@@ -68,6 +68,15 @@ func _show_start_screen() -> void:
 	add_child(box)
 
 
+func _exit_tree() -> void:
+	GuiNetwork.close()  # quitting the Player (the X button, closing the window) hangs up
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		GuiNetwork.close()
+
+
 func _open(path: String) -> bool:
 	var error: Array[String] = []
 	var loaded := GuiPackage.load_file(path, error)
@@ -90,6 +99,7 @@ func _open(path: String) -> bool:
 	_values.clear()
 	_scroll.clear()
 	_setup_state.clear()
+	GuiNetwork.restart()
 	GuiLogin.log_out()  # opening a package is starting the app: log in again
 	_set_orientation_policy()
 	_use_layout(GuiPackage.pick_layout(pkg, Vector2(get_window().size)))

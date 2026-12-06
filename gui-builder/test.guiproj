@@ -3158,6 +3158,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page1",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -10643,6 +10667,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_main",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -15792,6 +15840,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page2",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -18373,6 +18445,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page3",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -20760,6 +20856,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page4",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -22740,6 +22860,30 @@
                 "min": 0,
                 "step": 1
               }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page5",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
             }
           ]
         },
@@ -22967,6 +23111,30 @@
                 "background": "#ff2e2e",
                 "color": "#d53a3a",
                 "text": "X"
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page6",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
               },
               "type": "button",
               "value": {
@@ -24625,6 +24793,30 @@
               }
             },
             {
+              "ch": 1,
+              "col": 37,
+              "cw": 1,
+              "displayOnly": true,
+              "id": "net_status_page7",
+              "mode": "momentary",
+              "net": "status",
+              "on": {},
+              "receive": [],
+              "row": 1,
+              "style": {
+                "icon": "network",
+                "iconColor": "#555555",
+                "text": ""
+              },
+              "type": "button",
+              "value": {
+                "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
               "area": "cells",
               "ch": 4,
               "col": 1,
@@ -25726,6 +25918,7 @@
               "row": 12,
               "showWith": "gen_tab6",
               "store": "general",
+              "storeAuto": true,
               "style": {
                 "background": "#E8E8E8",
                 "color": "#2E8B3E",
@@ -25774,6 +25967,7 @@
               "row": 13,
               "showWith": "gen_tab6",
               "store": "general",
+              "storeAuto": true,
               "style": {
                 "background": "#E8E8E8",
                 "color": "#2E8B3E",
@@ -25821,6 +26015,7 @@
               "row": 14,
               "showWith": "gen_tab6",
               "store": "general",
+              "storeAuto": true,
               "style": {
                 "background": "#E8E8E8",
                 "color": "#2E8B3E",
@@ -25845,6 +26040,11 @@
               "cw": 6,
               "id": "gen_connect",
               "mode": "momentary",
+              "net": "connect",
+              "netAuto": true,
+              "netAutoWith": "gen_net_auto",
+              "netHost": "gen_ip",
+              "netPort": "gen_port",
               "on": {},
               "receive": [],
               "row": 15,
@@ -25862,6 +26062,36 @@
               "type": "button",
               "value": {
                 "default": 0,
+                "max": 1,
+                "min": 0,
+                "step": 1
+              }
+            },
+            {
+              "ch": 1,
+              "col": 17,
+              "cw": 6,
+              "id": "gen_net_auto",
+              "mode": "toggle",
+              "on": {},
+              "receive": [],
+              "row": 16,
+              "showWith": "gen_tab6",
+              "store": "general",
+              "storeAuto": true,
+              "style": {
+                "background": "#2A2A2A",
+                "color": "#2E8B3E",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "look": "check",
+                "radius": 6,
+                "text": "Connect at startup",
+                "textColor": "#E0E0E0"
+              },
+              "type": "button",
+              "value": {
+                "default": 1,
                 "max": 1,
                 "min": 0,
                 "step": 1

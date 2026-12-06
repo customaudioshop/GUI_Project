@@ -95,6 +95,7 @@ func play(pkg: Dictionary, layout_index: int, page_index: int) -> void:
 		for problem: Dictionary in _scripting.problems(_pkg):
 			_say("SCRIPT ERROR  %s %s: %s (not run)" % [problem["widget"], problem["event"], problem["problem"]["message"]])
 	_layout = _pkg["layouts"][layout_index]
+	GuiNetwork.restart()
 	GuiLogin.log_out()  # Play starts the app: log in again
 	var s := GuiPackage.screen_size(_layout)
 	title = "Play - %s - %s (%d x %d)" % [GuiPackage.project_label(_pkg), _layout["name"], s.x, s.y]
@@ -199,6 +200,7 @@ func _say(text: String) -> void:
 
 
 func _exit_tree() -> void:
+	GuiNetwork.close()  # closing Play (or quitting the Builder) hangs up
 	_scripting.stop_all()
 	if not _pkg.is_empty():
 		zones_finished.emit(_pkg.get("zones", {}).duplicate(true))

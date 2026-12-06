@@ -1259,7 +1259,7 @@ func _button_text() -> String:
 
 ## The icons a button can draw (style.icon).
 const ICONS := ["up", "down", "left", "right", "stop", "pause", "record", "rewind", "ffwd",
-		"prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu"]
+		"prev", "next", "connect", "vol_up", "vol_down", "mp3", "input", "file_prev", "file_next", "vu", "network"]
 
 
 ## Text and icon of a button, centred in its block.
@@ -1285,6 +1285,7 @@ func _draw_button_content() -> void:
 			"prev": _draw_track_arrow(icon_rect, "left", icon_color)
 			"next": _draw_track_arrow(icon_rect, "right", icon_color)
 			"connect": _draw_plug(icon_rect, icon_color)
+			"network": _draw_network(icon_rect, icon_color)
 			"vol_up": _draw_speaker(icon_rect, true, icon_color)
 			"vol_down": _draw_speaker(icon_rect, false, icon_color)
 			"mp3": _draw_file(icon_rect, "mp3", icon_color)
@@ -1374,6 +1375,17 @@ func _draw_plug(rect: Rect2, color: Color) -> void:
 	for x in [-0.28, 0.28]:
 		_icon_line(f, [Vector2(x, -0.3), Vector2(x, -0.85)], color)
 	_icon_line(f, [Vector2(0, 0.45), Vector2(0, 0.95)], color)
+
+
+## Two computers, one up left and one down right, joined by a line.
+func _draw_network(rect: Rect2, color: Color) -> void:
+	var f := _icon_frame(rect)
+	for at: Vector2 in [Vector2(-0.95, -0.9), Vector2(0.0, -0.05)]:
+		draw_colored_polygon(_icon_points(f, [at, at + Vector2(0.95, 0), at + Vector2(0.95, 0.6),
+				at + Vector2(0, 0.6)]), color)
+		_icon_line(f, [at + Vector2(0.475, 0.6), at + Vector2(0.475, 0.78)], color)
+		_icon_line(f, [at + Vector2(0.2, 0.8), at + Vector2(0.75, 0.8)], color)
+	_icon_line(f, [Vector2(-0.4, 0.0), Vector2(-0.4, 0.4), Vector2(0.0, 0.4)], color)
 
 
 ## A loudspeaker with + (volume up) or − (volume down).
