@@ -195,11 +195,46 @@ func _lex_string() -> Dictionary:
 			match e:
 				"n": text += "\n"
 				"t": text += "\t"
-				"\"", "\\", "$": text += e
+				"\"", "\\", "$", "{": text += e
+				"x":
+					var hex := _src.substr(_pos, 2)
+					if hex.length() == 2 and hex.is_valid_hex_number():
+						text += char(hex.hex_to_int())
+						_advance()
+						_advance()
+					else:
+						GuiScript.error(_diagnostics, GuiScript.INVALID_ESCAPE, _span_from(esc_start),
+							"\\x needs two hex digits, e.g. \\x02")
 				_:
 					GuiScript.error(_diagnostics, GuiScript.INVALID_ESCAPE, _span_from(esc_start),
-						"Unknown escape '\\%s'. Use \\n, \\t, \\\", \\\\ or \\$" % e)
+						"Unknown escape '\\%s'. Use \\n, \\t, \\xHH, \\\", \\\\ or \\$" % e)
 					text += e
+		elif c == "{" and _src.substr(_pos + 1, 1) == "$":
+			# {$name} or {$name:02}: a variable, with its digits (zero padded).
+			var var_start := _here()
+			_advance()
+			_advance()
+			var name_start := _pos
+			while _is_ident_part(_peek()):
+				_advance()
+			var name := _src.substr(name_start, _pos - name_start)
+			var width := 0
+			if _peek() == ":":
+				_advance()
+				var digits_start := _pos
+				while _peek().is_valid_int():
+					_advance()
+				width = _src.substr(digits_start, _pos - digits_start).to_int()
+			if name.is_empty() or _peek() != "}":
+				GuiScript.error(_diagnostics, GuiScript.BAD_VARIABLE_NAME, _span_from(var_start),
+					"Write {$name} or {$name:02} (digits). Write \\{ for a brace")
+				continue
+			_advance()
+			if not text.is_empty():
+				parts.append({"var": false, "value": text, "span": _span_from(text_start)})
+				text = ""
+			parts.append({"var": true, "value": name, "pad": width, "span": _span_from(var_start)})
+			text_start = _here()
 		elif c == "$":
 			var var_start := _here()
 			_advance()

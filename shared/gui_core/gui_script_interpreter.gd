@@ -189,7 +189,11 @@ func _eval(expr: Dictionary) -> Variant:
 					var v: Variant = _lookup(part["value"], part["span"])
 					if _done():
 						return null
-					text += GuiScript.text_of(v)
+					if v is float and int(part.get("pad", 0)) > 0:
+						var n := int(v)
+						text += ("-" if n < 0 else "") + str(absi(n)).pad_zeros(int(part["pad"]))
+					else:
+						text += GuiScript.text_of(v)
 				else:
 					text += part["value"]
 			return text
@@ -294,6 +298,10 @@ func _call(call_node: Dictionary) -> Variant:
 		"floor": return floorf(a[0])
 		"ceil": return ceilf(a[0])
 		"abs": return absf(a[0])
+		"pad":
+			var digits := clampi(int(a[1]), 1, 16)
+			var n := int(a[0])
+			return ("-" if n < 0 else "") + str(absi(n)).pad_zeros(digits)
 		"scale":
 			if a[1] == a[2]:
 				return _fail(call_node["span"], "scale() needs inMin and inMax to differ")

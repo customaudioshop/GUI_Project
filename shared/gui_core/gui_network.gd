@@ -19,7 +19,11 @@ extends RefCounted
 ##                             connected, else its own icon colour.
 ##
 ## The connection is kept across page switches (static); every running page
-## view polls it. Nothing is sent or read yet: this only connects.
+## view polls it. Nothing is read yet.
+##
+## Sending: the script command `net "text"` (e.g. in a button's press
+## script) sends the text as written, while connected. Whether it has STX/ETX,
+## how many digits a number has: all written in the script.
 
 enum State { OFF, CONNECTING, ON }
 
@@ -96,6 +100,22 @@ static func poll() -> void:
 			_failed = "연결에 실패했습니다." if _state == State.CONNECTING else "연결이 끊어졌습니다."
 			_peer.disconnect_from_host()
 			_state = State.OFF
+
+
+## Sends [param data] when connected. Returns whether it was sent.
+static func send(data: PackedByteArray) -> bool:
+	if _state != State.ON:
+		return false
+	return _peer.put_data(data) == OK
+
+
+## The script command `net "text"`: sends the text as it is, one byte per
+## character (\\x02 is the byte 2), while connected.
+static func send_text(text: String) -> bool:
+	var bytes := PackedByteArray()
+	for i in text.length():
+		bytes.append(text.unicode_at(i) & 0xFF)
+	return send(bytes)
 
 
 func _with(role: String) -> Array[GuiWidgetView]:

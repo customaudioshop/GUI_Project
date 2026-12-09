@@ -123,6 +123,8 @@ func _execute(command: String, args: Array) -> void:
 			logged.emit(GuiScript.text_of(args[0]))
 		"quit":
 			quit_requested.emit()
+		"net":
+			GuiNetwork.send_text(GuiScript.text_of(args[0]))
 		_:
 			command_requested.emit(command, args)
 

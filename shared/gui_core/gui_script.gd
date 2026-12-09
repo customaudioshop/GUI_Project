@@ -174,6 +174,8 @@ static func built_in_commands() -> Dictionary:
 	add_command(r, "gpio", "Set a GPIO output pin",
 		[p_device("device", [GPIO]), p_int("pin", 0, 63), p_choice("state", ["on", "off"])])
 	add_command(r, "ir", "Blast a learned IR code", [p_device("device", [IR]), p_text("code")])
+	add_command(r, "net", "Send text over the network connection, exactly as written. \\xHH writes a byte: net \"\\x02INPU{$ch:02}{$value:02}\\x03\"",
+		[p_text("data")])
 	add_command(r, "wait", "Pause the script (milliseconds)", [p_int("ms", 0, 60000)])
 	add_command(r, "page", "Switch to another page", [p_page("name")])
 	add_command(r, "log", "Write a message to the player log", [p_any("message")])
@@ -195,6 +197,7 @@ static func built_in_functions() -> Dictionary:
 	add.call("abs", NUMBER, "Absolute value", [NUMBER])
 	add.call("scale", NUMBER, "Map a value between ranges: scale(value, inMin, inMax, outMin, outMax)",
 		[NUMBER, NUMBER, NUMBER, NUMBER, NUMBER])
+	add.call("pad", STRING, "A whole number as text with leading zeros: pad(7, 2) is \"07\"", [NUMBER, NUMBER])
 	add.call("str", STRING, "Convert to text", [ANY])
 	add.call("num", NUMBER, "Convert text to a number", [STRING])
 	return r

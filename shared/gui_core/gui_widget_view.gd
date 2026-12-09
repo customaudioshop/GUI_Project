@@ -573,11 +573,12 @@ func _part_at(pos: Vector2) -> String:
 func _press(type: String, pos: Vector2) -> void:
 	var id := _event_id(_part)
 	if type == "channel" and _part == "button":
-		widget_event.emit(id, "press", get_value("button"))
+		# The button turns first, so a press script reads the new state as $value.
 		if str(_part_data("button").get("mode", "toggle")) == "toggle":
 			_set_norm(0.0 if _norm("button") > 0.5 else 1.0, "button")
 		else:
 			_set_norm(1.0, "button")
+		widget_event.emit(id, "press", get_value("button"))
 		return
 	match type:
 		"button":
