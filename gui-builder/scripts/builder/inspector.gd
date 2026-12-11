@@ -429,6 +429,17 @@ static func _set_path(d: Dictionary, path: String, v: Variant) -> void:
 	at[parts[-1]] = v
 
 
+## Removes [param path] from [param d] when it is there.
+static func _erase_path(d: Dictionary, path: String) -> void:
+	var parts := path.split(".")
+	var at := d
+	for i in parts.size() - 1:
+		if not at.get(parts[i]) is Dictionary:
+			return
+		at = at[parts[i]]
+	at.erase(parts[-1])
+
+
 func _changed() -> void:
 	_changed_for(_widget)
 
@@ -640,22 +651,34 @@ func _number_field(label: String, dict: Dictionary, key: String, shared_path := 
 ## gets the same value.
 func _share(widget: Dictionary, path: String, v: Variant) -> void:
 	var type := str(widget.get("type", ""))
-	if not path in GuiWidgetTypes.shared(type):
+	var key := str(widget.get("shareKey", "")).strip_edges()
+	# A type shares some paths with all its widgets; a widget with a shareKey
+	# also shares its send scripts with the widgets of its type and key.
+	var by_type := path in GuiWidgetTypes.shared(type)
+	var by_key := not key.is_empty() and ("." + path).contains(".on.")
+	if not by_type and not by_key:
 		return
 	for layout: Dictionary in _pkg.get("layouts", []):
 		for page: Dictionary in layout.get("pages", []):
-			_share_in(page.get("widgets", []), widget, type, path, v)
+			_share_in(page.get("widgets", []), widget, type, path, v, "" if by_type else key)
 
 
-func _share_in(list: Array, from: Dictionary, type: String, path: String, v: Variant) -> void:
+## [param key] empty: every widget of [param type]; else only those with that shareKey.
+func _share_in(list: Array, from: Dictionary, type: String, path: String, v: Variant, key: String) -> void:
 	for w: Dictionary in list:
-		if w.get("type") == type and not is_same(w, from):
-			_set_path(w, path, v)
+		if w.get("type") == type and not is_same(w, from) \
+				and (key.is_empty() or str(w.get("shareKey", "")).strip_edges() == key):
+			if v == null:
+				_erase_path(w, path)
+			else:
+				_set_path(w, path, v)
 			_changed_for(w)
-		_share_in(w.get("children", []), from, type, path, v)
+		_share_in(w.get("children", []), from, type, path, v, key)
 
 
 func _script_field(event_name: String, on: Dictionary, part := "") -> void:
+	var widget := _widget
+	var share_path := "%s.on.%s" % [part, event_name] if not part.is_empty() else "on." + event_name
 	var l := Label.new()
 	l.text = "on " + event_name
 	add_child(l)
@@ -688,7 +711,9 @@ func _script_field(event_name: String, on: Dictionary, part := "") -> void:
 			on.erase(event_name)
 		else:
 			on[event_name] = src
-		_changed())
+		_changed()
+		# Types that share this script (channel strips) get it on every widget.
+		_share(widget, share_path, null if src.is_empty() else src))
 	add_child(problems)
 	if _scripting_on:
 		show_problems.call()

@@ -73,6 +73,7 @@ const TYPES := {
 		"events": ["press", "release", "change"],
 		"props": [
 			{"key": "style.text", "label": "Text", "kind": "text"},
+			{"key": "shareKey", "label": "Share name: buttons with the same name share their send scripts (e.g. preset, group)", "kind": "text"},
 			{"key": "style.fontSize", "label": "Font size", "kind": "int", "min": 6, "max": 200, "theme": "fontSize"},
 			{"key": "style.fontWeight", "label": "Font weight", "kind": "choice", "options": ["normal", "bold", "light"], "theme": "fontWeight"},
 			{"key": "style.textColor", "label": "Text color", "kind": "color", "theme": "text"},
@@ -203,7 +204,9 @@ const TYPES := {
 		# changes it on all widgets of the type (icon and name are per channel).
 		"shared": ["fader.value.min", "fader.value.max", "fader.value.step",
 			"meter.value.min", "meter.value.max", "meter.value.step",
-			"style.meterLeft", "style.meterTop", "style.meterWidth", "style.meterHeight"],
+			"style.meterLeft", "style.meterTop", "style.meterWidth", "style.meterHeight",
+			"button.on.press", "button.on.release", "button.on.change", "button.on.touch",
+			"fader.on.press", "fader.on.release", "fader.on.change", "fader.on.touch"],
 		"events": ["press", "release", "change", "touch"],
 		"props": [
 			{"key": "style.text", "label": "Big text (e.g. IN)", "kind": "text"},
