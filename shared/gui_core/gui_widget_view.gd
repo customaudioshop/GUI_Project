@@ -1420,11 +1420,11 @@ func _draw_icon_shape(icon: String, icon_rect: Rect2, icon_color: Color) -> void
 		"ffwd": _draw_double_arrow(icon_rect, "right", icon_color)
 		"prev": _draw_track_arrow(icon_rect, "left", icon_color)
 		"next": _draw_track_arrow(icon_rect, "right", icon_color)
-		"connect": _draw_plug(icon_rect, icon_color)
+		"connect": _draw_unplug(icon_rect, icon_color)
 		"network": _draw_network(icon_rect, icon_color)
 		"mic": _draw_mic(icon_rect, icon_color)
-		"vol_up": _draw_speaker(icon_rect, true, icon_color)
-		"vol_down": _draw_speaker(icon_rect, false, icon_color)
+		"vol_up": _draw_chime(icon_rect, true, icon_color)
+		"vol_down": _draw_chime(icon_rect, false, icon_color)
 		"mp3": _draw_file(icon_rect, "mp3", icon_color)
 		"input": _draw_input(icon_rect, icon_color)
 		"file_prev": _draw_file(icon_rect, "left", icon_color)
@@ -1524,14 +1524,27 @@ func _icon_line(frame: Array, units: Array, color: Color) -> void:
 	draw_polyline(_icon_points(frame, units), color, maxf(1.5, frame[1] * 0.14), true)
 
 
-## A power plug: body, two prongs, cable.
-func _draw_plug(rect: Rect2, color: Color) -> void:
+## An unplugged plug: plug and socket pulled apart along the diagonal (plug lower left, socket
+## upper right). Shapes are laid out along u (up-right) and v (across), then turned to the diagonal.
+func _draw_unplug(rect: Rect2, color: Color) -> void:
 	var f := _icon_frame(rect)
-	draw_colored_polygon(_icon_points(f, [Vector2(-0.5, -0.3), Vector2(0.5, -0.3),
-			Vector2(0.5, 0.1), Vector2(0.2, 0.45), Vector2(-0.2, 0.45), Vector2(-0.5, 0.1)]), color)
-	for x in [-0.28, 0.28]:
-		_icon_line(f, [Vector2(x, -0.3), Vector2(x, -0.85)], color)
-	_icon_line(f, [Vector2(0, 0.45), Vector2(0, 0.95)], color)
+	var w: float = maxf(1.5, f[1] * 0.16)
+	var uv := func(u: float, v: float) -> Vector2:
+		return Vector2(u + v, -u + v) * 0.7071
+	var radius := 0.42
+	for side: float in [-1.0, 1.0]:  # -1 = plug, +1 = socket
+		var face: float = 0.3 * side if side > 0.0 else -0.2
+		var centre: float = face + side * 0.35
+		var pts: Array = [uv.call(face, -radius), uv.call(face, radius)]
+		for i in range(0, 13):
+			var phi := PI * i / 12.0
+			pts.append(uv.call(centre + side * radius * sin(phi), radius * cos(phi)))
+		draw_colored_polygon(_icon_points(f, pts), color)
+		var cable_from: float = centre + side * radius
+		draw_polyline(_icon_points(f, [uv.call(cable_from - side * 0.1, 0.0), uv.call(cable_from + side * 0.35, 0.0)]),
+				color, w, true)
+	for v in [-0.2, 0.2]:
+		draw_polyline(_icon_points(f, [uv.call(-0.2, v), uv.call(0.15, v)]), color, w, true)
 
 
 ## A microphone: a capsule on a cradle and stand.
@@ -1558,14 +1571,19 @@ func _draw_network(rect: Rect2, color: Color) -> void:
 	_icon_line(f, [Vector2(-0.4, 0.0), Vector2(-0.4, 0.4), Vector2(0.0, 0.4)], color)
 
 
-## A loudspeaker with + (volume up) or − (volume down).
-func _draw_speaker(rect: Rect2, up: bool, color: Color) -> void:
+## A wind chime: a bar with four tubes hanging from it. Chime up has the tubes getting shorter
+## to the right; chime down is the mirror image (shorter to the left).
+func _draw_chime(rect: Rect2, up: bool, color: Color) -> void:
 	var f := _icon_frame(rect)
-	draw_colored_polygon(_icon_points(f, [Vector2(-0.95, -0.3), Vector2(-0.55, -0.3),
-			Vector2(-0.05, -0.8), Vector2(-0.05, 0.8), Vector2(-0.55, 0.3), Vector2(-0.95, 0.3)]), color)
-	_icon_line(f, [Vector2(0.3, 0), Vector2(0.95, 0)], color)
-	if up:
-		_icon_line(f, [Vector2(0.625, -0.33), Vector2(0.625, 0.33)], color)
+	var r: float = f[1]
+	var c: Vector2 = f[0]
+	draw_rect(Rect2(c + Vector2(-0.95, -0.9) * r, Vector2(1.9, 0.33) * r), color)
+	for i in 4:
+		var slot := i if up else 3 - i
+		var x := (-0.645 + 0.43 * i) * r
+		var bottom := 0.95 - 0.14 * slot
+		draw_rect(Rect2(c + Vector2(x - 0.06 * r, -0.57 * r), Vector2(0.12, 0.2) * r), color)
+		draw_rect(Rect2(c + Vector2(x - 0.145 * r, -0.41 * r), Vector2(0.29, bottom + 0.41) * r), color)
 
 
 ## A page with a folded corner and, inside, "MP3" or an arrow ("left", "right").
