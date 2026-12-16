@@ -124,7 +124,13 @@ func _command(stmt: Dictionary) -> void:
 	if name == "wait":
 		var tree := Engine.get_main_loop() as SceneTree
 		if tree:
-			await tree.create_timer(args[0] / 1000.0).timeout
+			# A timer counts frame time, so one slow frame would end the wait
+			# early: go by the clock and wait again for what is left.
+			var until := Time.get_ticks_usec() + int(args[0] * 1000.0)
+			var left := until - Time.get_ticks_usec()
+			while left > 0 and not cancelled.call():
+				await tree.create_timer(left / 1000000.0).timeout
+				left = until - Time.get_ticks_usec()
 		if cancelled.call():
 			_stopped = true
 	elif execute.is_valid():

@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-03T13:39:25.580Z
 ---
 
-Two Godot 4.7 projects under /Volumes/WD/develope/GUI_Project:
+Two Godot 4.8 projects under /Volumes/WD/develope/GUI_Project:
 - gui-builder: GUI authoring tool, PC + Mac only.
 - gui-player: loads packages (layout, functions, images) made by the builder and runs them; PC, Mac, Android, iOS.
 

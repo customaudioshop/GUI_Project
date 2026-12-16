@@ -54,7 +54,7 @@ Claude Code 메모리는 저장소의 `.claude/memory/`에 있습니다. 각 컴
 
 ## GuiScript와 테스트
 
-GuiScript(위젯 스크립트 언어)는 GDScript로 되어 있습니다(`shared/gui_core/gui_script*.gd`). **일반 Godot 4.7.x**(.NET 없는 빌드)만 있으면 되고, .NET SDK나 따로 빌드하는 과정은 필요 없습니다. (2026-12-04까지는 C#이었습니다.)
+GuiScript(위젯 스크립트 언어)는 GDScript로 되어 있습니다(`shared/gui_core/gui_script*.gd`). **일반 Godot 4.8.x**(.NET 없는 빌드)만 있으면 되고, .NET SDK나 따로 빌드하는 과정은 필요 없습니다. (2026-12-04까지는 C#이었습니다.)
 
-- 언어 테스트: 저장소 폴더에서 `godot --headless --path gui-builder --script ../shared/tests/test_guiscript.gd` (스크립트 경로는 `gui-builder` 기준. Windows는 `Godot_v4.7.x.exe`로 같은 명령). 끝에 `N passed, 0 failed`가 나와야 합니다.
+- 언어 테스트: 저장소 폴더에서 `godot --headless --path gui-builder --script ../shared/tests/test_guiscript.gd` (스크립트 경로는 `gui-builder` 기준. Windows는 `Godot_v4.8.x.exe`로 같은 명령). 끝에 `N passed, 0 failed`가 나와야 합니다.
 - 새 `class_name` 스크립트를 추가한 뒤 터미널에서 실행하면 클래스를 찾지 못할 수 있습니다. 그때는 `godot --headless --path gui-builder --import`를 한 번 실행하세요.

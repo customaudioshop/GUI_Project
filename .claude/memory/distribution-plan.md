@@ -18,7 +18,7 @@ The user's plan, stated 2026-12-05:
 The user accepted my recommended order but said "not at this moment":
 1. Keep site data apart from the project, in a per-user folder (APPDATA / Application Support), seeded from the package defaults on first run. This needs a stable project id. Today data is written beside the project file (GuiSiteData.folder()).
 2. Add `.guipkg` zip export and open (see [[file-extensions-decision]]).
-3. Add export presets (none exist yet) and installers: Mac dmg plus signing and notarization, Windows Inno Setup. Use non-mono Godot 4.7 templates.
+3. Add export presets (none exist yet) and installers: Mac dmg plus signing and notarization, Windows Inno Setup. Use non-mono Godot 4.8 templates.
 
 Also still to do: the Player refuses a newer `formatVersion`, and a kiosk/fixed-project mode is to be decided.
 

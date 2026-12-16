@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dej0nley3cj2s"]
 
-[ext_resource type="Script" path="res://scripts/builder/builder_main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bicb8mboe1416" path="res://scripts/builder/builder_main.gd" id="1_main"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=371415657]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="Top Menu" type="Control" parent="."]
+[node name="Top Menu" type="Control" parent="." unique_id=1054701139]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TopBar" type="ColorRect" parent="Top Menu"]
+[node name="TopBar" type="ColorRect" parent="Top Menu" unique_id=1652456631]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -28,7 +28,7 @@ offset_bottom = 64.0
 grow_horizontal = 2
 color = Color(0.168627, 0.176471, 0.192157, 1)
 
-[node name="SubBar" type="ColorRect" parent="Top Menu"]
+[node name="SubBar" type="ColorRect" parent="Top Menu" unique_id=1914663818]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -37,7 +37,7 @@ offset_bottom = 112.0
 grow_horizontal = 2
 color = Color(0.215686, 0.258824, 0.290196, 1)
 
-[node name="Title" type="Label" parent="Top Menu"]
+[node name="Title" type="Label" parent="Top Menu" unique_id=610399680]
 layout_mode = 1
 offset_left = 34.0
 offset_right = 334.0
@@ -47,7 +47,7 @@ theme_override_font_sizes/font_size = 26
 text = "GUI Builder"
 vertical_alignment = 1
 
-[node name="Work_Area" type="Control" parent="."]
+[node name="Work_Area" type="Control" parent="." unique_id=880732288]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

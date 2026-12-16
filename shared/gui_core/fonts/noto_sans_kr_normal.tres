@@ -1,6 +1,6 @@
-[gd_resource type="FontVariation" load_steps=2 format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://vexb8y7fqiu1"]
 
-[ext_resource type="FontFile" path="res://gui_core/fonts/NotoSansKR-Variable.ttf" id="1_noto"]
+[ext_resource type="FontFile" uid="uid://dmf3ua483teo4" path="res://gui_core/fonts/NotoSansKR-Variable.ttf" id="1_noto"]
 
 [resource]
 base_font = ExtResource("1_noto")

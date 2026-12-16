@@ -80,6 +80,8 @@ var table_rows: Array = []
 ## The row being dragged to a new place (0-based), -1 when none.
 var _table_moving := -1
 var _table_moved := false
+const VU_FRAME_MSEC := 100  ## Step of the moving VU icon.
+var _vu_frame := 0
 
 
 func setup(widget: Dictionary, package_theme: Dictionary, is_interactive: bool,
@@ -709,7 +711,17 @@ func _fader_norm_at(pos: Vector2) -> float:
 
 ## --- drawing -------------------------------------------------------------------
 
+## Redraws the moving VU icon when its next frame is due. Only on while
+## _draw_vu_icon is what drew last.
+func _process(_delta: float) -> void:
+	var frame := Time.get_ticks_msec() / VU_FRAME_MSEC
+	if frame != _vu_frame and is_visible_in_tree():
+		_vu_frame = frame
+		queue_redraw()
+
+
 func _draw() -> void:
+	set_process(false)
 	match data.get("type", ""):
 		"button": _draw_button()
 		"fader": _draw_fader(_fader_rect(), "")
@@ -1614,15 +1626,24 @@ func _draw_input(rect: Rect2, color: Color) -> void:
 	_icon_line(f, [Vector2(-0.45, -0.3), Vector2(-0.15, 0), Vector2(-0.45, 0.3)], color)
 
 
-## A level meter: three columns of five bars, green, yellow, red at the top.
+## A moving level meter: three columns of five LEDs, green, yellow, red at the
+## top. Unlit LEDs stay faintly visible; _process keeps the levels moving.
 func _draw_vu_icon(rect: Rect2) -> void:
 	var f := _icon_frame(rect)
 	var r: float = f[1]
 	var colors := [Color("#E53935"), Color("#FDD835"), Color("#43A047"), Color("#43A047"), Color("#43A047")]
+	var t := Time.get_ticks_msec() / VU_FRAME_MSEC * VU_FRAME_MSEC / 1000.0
 	for col in 3:
+		# Two waves of different speeds, so the columns do not move in step.
+		var wave := 0.6 * sin(t * (7.0 + col * 1.7) + col * 2.1) + 0.4 * sin(t * (12.3 - col * 2.3) + col)
+		var lit := clampi(roundi(3.0 + wave * 2.4), 1, 5)
 		for row in 5:
 			var at: Vector2 = f[0] + Vector2(-0.85 + col * 0.6, -0.9 + row * 0.38) * r
-			draw_rect(Rect2(at, Vector2(0.5, 0.26) * r), colors[row])
+			var led: Color = colors[row]
+			if row < 5 - lit:
+				led.a = 0.22
+			draw_rect(Rect2(at, Vector2(0.5, 0.26) * r), led)
+	set_process(true)
 
 
 ## A solid triangle pointing [param direction], centred in [param rect].
