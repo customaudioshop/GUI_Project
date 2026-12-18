@@ -87,7 +87,8 @@ func show_page(package: Dictionary, layout_data: Dictionary, index: int) -> void
 
 
 func page() -> Dictionary:
-	return layout["pages"][page_index]
+	# A page just deleted can leave the index past the end until the next show_page.
+	return layout["pages"][clampi(page_index, 0, layout["pages"].size() - 1)]
 
 
 func select(widget_id: String) -> void:

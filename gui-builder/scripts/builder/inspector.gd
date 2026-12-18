@@ -656,11 +656,68 @@ func _share(widget: Dictionary, path: String, v: Variant) -> void:
 	# also shares its send scripts with the widgets of its type and key.
 	var by_type := path in GuiWidgetTypes.shared(type)
 	var by_key := not key.is_empty() and ("." + path).contains(".on.")
-	if not by_type and not by_key:
-		return
-	for layout: Dictionary in _pkg.get("layouts", []):
-		for page: Dictionary in layout.get("pages", []):
-			_share_in(page.get("widgets", []), widget, type, path, v, "" if by_type else key)
+	if by_type or by_key:
+		for layout: Dictionary in _pkg.get("layouts", []):
+			for page: Dictionary in layout.get("pages", []):
+				_share_in(page.get("widgets", []), widget, type, path, v, "" if by_type else key)
+	if type in SCROLL_SHARED_TYPES and not path in SCROLL_UNSHARED and not path.begins_with("style.text"):
+		_share_in_scroll(_page.get("widgets", []), widget, path, v)
+
+
+## Types whose edits reach the same widget of every channel in a scroll area.
+const SCROLL_SHARED_TYPES := ["fader", "fader_meter", "meter", "encoder", "dual_encoder"]
+## What stays each channel's own (the texts are caught by their prefix too).
+const SCROLL_UNSHARED := ["id", "label", "channelNo", "shareKey", "params", "style.caption",
+		"fader.value.default", "meter.value.default"]
+
+
+## [param widget] sits in a group inside a scroll area (one group per channel):
+## the widget at the same place in every other group of that area gets [param v]
+## at [param path] too, so a strip's look is set once for all channels.
+func _share_in_scroll(list: Array, widget: Dictionary, path: String, v: Variant) -> bool:
+	for w: Dictionary in list:
+		if w.get("type") == "scroll":
+			for group: Dictionary in w.get("children", []):
+				var at := _index_path(group, widget)
+				if at.is_empty():
+					continue
+				for other: Dictionary in w.get("children", []):
+					if is_same(other, group):
+						continue
+					var twin := _follow(other, at)
+					if not twin.is_empty() and twin.get("type") == widget.get("type"):
+						if v == null:
+							_erase_path(twin, path)
+						else:
+							_set_path(twin, path, v)
+						_changed_for(twin)
+				return true
+		if _share_in_scroll(w.get("children", []), widget, path, v):
+			return true
+	return false
+
+
+## The child indexes leading from [param from] down to [param target], [] when
+## [param target] is not below it.
+func _index_path(from: Dictionary, target: Dictionary) -> Array:
+	var children: Array = from.get("children", [])
+	for i in children.size():
+		if is_same(children[i], target):
+			return [i]
+		var deeper := _index_path(children[i], target)
+		if not deeper.is_empty():
+			return [i] + deeper
+	return []
+
+
+func _follow(from: Dictionary, indexes: Array) -> Dictionary:
+	var at := from
+	for i: int in indexes:
+		var children: Array = at.get("children", [])
+		if i >= children.size():
+			return {}
+		at = children[i]
+	return at
 
 
 ## [param key] empty: every widget of [param type]; else only those with that shareKey.
@@ -713,7 +770,10 @@ func _script_field(event_name: String, on: Dictionary, part := "") -> void:
 			on[event_name] = src
 		_changed()
 		# Types that share this script (channel strips) get it on every widget.
-		_share(widget, share_path, null if src.is_empty() else src))
+		var shared: Variant = src
+		if src.is_empty():
+			shared = null
+		_share(widget, share_path, shared))
 	add_child(problems)
 	if _scripting_on:
 		show_problems.call()

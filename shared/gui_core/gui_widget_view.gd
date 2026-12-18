@@ -713,8 +713,12 @@ func _fader_norm_at(pos: Vector2) -> float:
 
 ## Redraws the moving VU icon when its next frame is due. Only on while
 ## _draw_vu_icon is what drew last.
+func _vu_tick() -> int:
+	return floori(Time.get_ticks_msec() / float(VU_FRAME_MSEC))
+
+
 func _process(_delta: float) -> void:
-	var frame := Time.get_ticks_msec() / VU_FRAME_MSEC
+	var frame := _vu_tick()
 	if frame != _vu_frame and is_visible_in_tree():
 		_vu_frame = frame
 		queue_redraw()
@@ -1632,7 +1636,7 @@ func _draw_vu_icon(rect: Rect2) -> void:
 	var f := _icon_frame(rect)
 	var r: float = f[1]
 	var colors := [Color("#E53935"), Color("#FDD835"), Color("#43A047"), Color("#43A047"), Color("#43A047")]
-	var t := Time.get_ticks_msec() / VU_FRAME_MSEC * VU_FRAME_MSEC / 1000.0
+	var t := _vu_tick() * VU_FRAME_MSEC / 1000.0
 	for col in 3:
 		# Two waves of different speeds, so the columns do not move in step.
 		var wave := 0.6 * sin(t * (7.0 + col * 1.7) + col * 2.1) + 0.4 * sin(t * (12.3 - col * 2.3) + col)
