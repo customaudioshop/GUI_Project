@@ -112,6 +112,15 @@ func set_value_silently(v: float, part := "") -> void:
 	queue_redraw()
 
 
+## Shows a meter level 0..9 on [param part], whatever range the part has
+## (9 is the top of it), without firing any event.
+func set_level_silently(level: float, part: String) -> void:
+	var r := _range(part)
+	var lo := float(r.get("min", 0))
+	var hi := float(r.get("max", 1))
+	set_value_silently(lo + clampf(level, 0.0, 9.0) / 9.0 * (hi - lo), part)
+
+
 func get_value(part := "") -> float:
 	return _values.get(part, 0.0)
 
@@ -391,6 +400,11 @@ func set_value(v: float, part := "") -> void:
 ## "CH$ch" -> "CH1". Unknown names stay as written.
 func expand(text: String) -> String:
 	return GuiPackage.expand_params(text, params)
+
+
+## Whether the widget has the named part (e.g. "meter" on a channel strip).
+func has_part(part: String) -> bool:
+	return not part.is_empty() and _parts().has(part)
 
 
 ## The widget's parts: [""] for a widget with one value, otherwise the
