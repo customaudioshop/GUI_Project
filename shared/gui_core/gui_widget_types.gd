@@ -212,7 +212,8 @@ const TYPES := {
 			"meter.value.min", "meter.value.max", "meter.value.step", "meter.receive",
 			"style.meterLeft", "style.meterTop", "style.meterWidth", "style.meterHeight",
 			"button.on.press", "button.on.release", "button.on.change", "button.on.touch",
-			"fader.on.press", "fader.on.release", "fader.on.change", "fader.on.touch"],
+			"fader.on.press", "fader.on.release", "fader.on.change", "fader.on.touch",
+			"button.receive", "fader.receive"],
 		"events": ["press", "release", "change", "touch"],
 		"props": [
 			{"key": "style.text", "label": "Big text (e.g. IN)", "kind": "text"},
