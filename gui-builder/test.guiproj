@@ -586,7 +586,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -694,7 +698,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -802,7 +810,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -910,7 +922,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1018,7 +1034,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1126,7 +1146,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1234,7 +1258,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1342,7 +1370,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1450,7 +1482,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1558,7 +1594,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1666,7 +1706,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1774,7 +1818,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1882,7 +1930,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -1990,7 +2042,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2098,7 +2154,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2206,7 +2266,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2314,7 +2378,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2422,7 +2490,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2530,7 +2602,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2638,7 +2714,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2746,7 +2826,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2854,7 +2938,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -2962,7 +3050,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3070,7 +3162,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3178,7 +3274,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3286,7 +3386,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3394,7 +3498,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3502,7 +3610,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3610,7 +3722,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3718,7 +3834,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3826,7 +3946,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -3934,7 +4058,11 @@
                         "on": {
                           "change": "net \"\\x02VOLI{$ch:02}{$value:03}\\x03\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -5262,7 +5390,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -5499,7 +5631,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -5736,7 +5872,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -5973,7 +6113,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -6210,7 +6354,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -6447,7 +6595,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -6684,7 +6836,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -6921,7 +7077,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -7158,7 +7318,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -7395,7 +7559,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -7632,7 +7800,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -7869,7 +8041,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -8106,7 +8282,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -8343,7 +8523,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -8580,7 +8764,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -8817,7 +9005,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -9054,7 +9246,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -9291,7 +9487,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -9528,7 +9728,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -9765,7 +9969,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -10002,7 +10210,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -10239,7 +10451,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -10476,7 +10692,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -10713,7 +10933,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -10950,7 +11174,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -11187,7 +11415,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -11424,7 +11656,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -11661,7 +11897,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -11898,7 +12138,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -12135,7 +12379,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -12372,7 +12620,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -12609,7 +12861,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET CH$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLU{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13123,7 +13379,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13287,7 +13547,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13451,7 +13715,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13615,7 +13883,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13779,7 +14051,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -13943,7 +14219,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14107,7 +14387,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14271,7 +14555,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14435,7 +14723,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14599,7 +14891,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14763,7 +15059,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -14927,7 +15227,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15091,7 +15395,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15255,7 +15563,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15419,7 +15731,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15583,7 +15899,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15747,7 +16067,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -15911,7 +16235,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16075,7 +16403,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16239,7 +16571,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16403,7 +16739,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16567,7 +16907,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16731,7 +17075,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -16895,7 +17243,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17059,7 +17411,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17223,7 +17579,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17387,7 +17747,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17551,7 +17915,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17715,7 +18083,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -17879,7 +18251,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -18043,7 +18419,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
@@ -18207,7 +18587,11 @@
                         "on": {
                           "change": "set $level = round(scale($value, 0, 1, 0, 255))\nsend mixer1 \"SET OUT$ch VOL $level\\n\""
                         },
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VOLO{$ch:03}{$value:03}\\x03"
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 100,
