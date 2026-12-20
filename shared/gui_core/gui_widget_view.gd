@@ -112,13 +112,23 @@ func set_value_silently(v: float, part := "") -> void:
 	queue_redraw()
 
 
-## Shows a meter level 0..9 on [param part], whatever range the part has
-## (9 is the top of it), without firing any event.
-func set_level_silently(level: float, part: String) -> void:
+## A value from a receive rule (GuiReceive): [param raw] is the number the
+## device sent; the rule's "inMin"/"inMax" stretch it over the part's range.
+## No event fires, so nothing echoes back.
+func set_received(raw: float, rule: Dictionary, part: String) -> void:
 	var r := _range(part)
-	var lo := float(r.get("min", 0))
-	var hi := float(r.get("max", 1))
-	set_value_silently(lo + clampf(level, 0.0, 9.0) / 9.0 * (hi - lo), part)
+	set_value_silently(GuiReceive.scale(rule, raw, float(r.get("min", 0)), float(r.get("max", 1))), part)
+
+
+## The part names a rule can be on: "" for a widget with one value.
+func parts() -> Array:
+	return _parts()
+
+
+## The receive rules of [param part].
+func receive_rules(part: String) -> Array:
+	var rules: Variant = _part_data(part).get("receive", [])
+	return rules if rules is Array else []
 
 
 func get_value(part := "") -> float:
@@ -400,11 +410,6 @@ func set_value(v: float, part := "") -> void:
 ## "CH$ch" -> "CH1". Unknown names stay as written.
 func expand(text: String) -> String:
 	return GuiPackage.expand_params(text, params)
-
-
-## Whether the widget has the named part (e.g. "meter" on a channel strip).
-func has_part(part: String) -> bool:
-	return not part.is_empty() and _parts().has(part)
 
 
 ## The widget's parts: [""] for a widget with one value, otherwise the

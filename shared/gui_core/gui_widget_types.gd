@@ -47,6 +47,12 @@ const CATEGORIES: Array = [
 ]
 
 const _VALUE_01 := {"min": 0, "max": 1, "step": 0, "default": 0}
+## The receive rules a new VU meter starts with (GuiReceive): input levels 0-9
+## of one channel, and of all channels at once (channel "000").
+const _VU_IN_RULES := [
+	{"net": "\\x02VU_I{$ch:03}{$value:03}\\x03", "inMin": 0, "inMax": 9},
+	{"net": "\\x02VU_I000{$value:1*}\\x03", "inMin": 0, "inMax": 9},
+]
 ## A fader's range in the palette: 0 … 100.
 const _VALUE_FADER := {"min": 0, "max": 100, "step": 0, "default": 0}
 
@@ -193,7 +199,7 @@ const TYPES := {
 				"segmentGap": 2},
 			"fader": {"label": "Level", "value": _VALUE_FADER, "on": {}, "receive": []},
 			# The meter only shows what the device sends: no scripts.
-			"meter": {"label": "VU", "value": _VALUE_01, "receive": []},
+			"meter": {"label": "VU", "value": _VALUE_01, "receive": _VU_IN_RULES},
 		},
 	},
 	"channel": {
@@ -203,7 +209,7 @@ const TYPES := {
 		# Set once for every channel strip: editing one of these in the Builder
 		# changes it on all widgets of the type (icon and name are per channel).
 		"shared": ["fader.value.min", "fader.value.max", "fader.value.step",
-			"meter.value.min", "meter.value.max", "meter.value.step",
+			"meter.value.min", "meter.value.max", "meter.value.step", "meter.receive",
 			"style.meterLeft", "style.meterTop", "style.meterWidth", "style.meterHeight",
 			"button.on.press", "button.on.release", "button.on.change", "button.on.touch",
 			"fader.on.press", "fader.on.release", "fader.on.change", "fader.on.touch"],
@@ -250,7 +256,7 @@ const TYPES := {
 				"motion": {"resetOnDoubleTap": false}},
 			"fader": {"label": "Level", "value": _VALUE_FADER, "on": {}, "receive": []},
 			# The meter only shows what the device sends: no scripts.
-			"meter": {"label": "VU", "value": _VALUE_01, "receive": []},
+			"meter": {"label": "VU", "value": _VALUE_01, "receive": _VU_IN_RULES},
 		},
 	},
 	"encoder": {

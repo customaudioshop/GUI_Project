@@ -597,7 +597,18 @@
                       "id": "group33_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -694,7 +705,18 @@
                       "id": "group34_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -791,7 +813,18 @@
                       "id": "group35_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -888,7 +921,18 @@
                       "id": "group36_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -985,7 +1029,18 @@
                       "id": "group37_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1082,7 +1137,18 @@
                       "id": "group38_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1179,7 +1245,18 @@
                       "id": "group39_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1276,7 +1353,18 @@
                       "id": "group40_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1373,7 +1461,18 @@
                       "id": "group41_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1470,7 +1569,18 @@
                       "id": "group42_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1567,7 +1677,18 @@
                       "id": "group43_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1664,7 +1785,18 @@
                       "id": "group44_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1761,7 +1893,18 @@
                       "id": "group45_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1858,7 +2001,18 @@
                       "id": "group46_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -1955,7 +2109,18 @@
                       "id": "group47_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2052,7 +2217,18 @@
                       "id": "group48_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2149,7 +2325,18 @@
                       "id": "group49_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2246,7 +2433,18 @@
                       "id": "group50_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2343,7 +2541,18 @@
                       "id": "group51_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2440,7 +2649,18 @@
                       "id": "group52_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2537,7 +2757,18 @@
                       "id": "group53_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2634,7 +2865,18 @@
                       "id": "group54_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2731,7 +2973,18 @@
                       "id": "group55_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2828,7 +3081,18 @@
                       "id": "group56_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -2925,7 +3189,18 @@
                       "id": "group57_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3022,7 +3297,18 @@
                       "id": "group58_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3119,7 +3405,18 @@
                       "id": "group59_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3216,7 +3513,18 @@
                       "id": "group60_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3313,7 +3621,18 @@
                       "id": "group61_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3410,7 +3729,18 @@
                       "id": "group62_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3507,7 +3837,18 @@
                       "id": "group63_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -3604,7 +3945,18 @@
                       "id": "group64_button13",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 9,
@@ -4921,7 +5273,18 @@
                       "id": "group1_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -5147,7 +5510,18 @@
                       "id": "group2_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -5373,7 +5747,18 @@
                       "id": "group3_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -5599,7 +5984,18 @@
                       "id": "group4_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -5825,7 +6221,18 @@
                       "id": "group5_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -6051,7 +6458,18 @@
                       "id": "group6_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -6277,7 +6695,18 @@
                       "id": "group7_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -6503,7 +6932,18 @@
                       "id": "group8_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -6729,7 +7169,18 @@
                       "id": "group9_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -6955,7 +7406,18 @@
                       "id": "group10_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -7181,7 +7643,18 @@
                       "id": "group11_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -7407,7 +7880,18 @@
                       "id": "group12_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -7633,7 +8117,18 @@
                       "id": "group13_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -7859,7 +8354,18 @@
                       "id": "group14_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -8085,7 +8591,18 @@
                       "id": "group15_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -8311,7 +8828,18 @@
                       "id": "group16_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -8537,7 +9065,18 @@
                       "id": "group17_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -8763,7 +9302,18 @@
                       "id": "group18_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -8989,7 +9539,18 @@
                       "id": "group19_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -9215,7 +9776,18 @@
                       "id": "group20_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -9441,7 +10013,18 @@
                       "id": "group21_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -9667,7 +10250,18 @@
                       "id": "group22_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -9893,7 +10487,18 @@
                       "id": "group23_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -10119,7 +10724,18 @@
                       "id": "group24_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -10345,7 +10961,18 @@
                       "id": "group25_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -10571,7 +11198,18 @@
                       "id": "group26_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -10797,7 +11435,18 @@
                       "id": "group27_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -11023,7 +11672,18 @@
                       "id": "group28_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -11249,7 +11909,18 @@
                       "id": "group29_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -11475,7 +12146,18 @@
                       "id": "group30_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -11701,7 +12383,18 @@
                       "id": "group31_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -11927,7 +12620,18 @@
                       "id": "group32_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_I{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_I000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -12430,7 +13134,18 @@
                       "id": "OUT_1_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -12583,7 +13298,18 @@
                       "id": "OUT_2_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -12736,7 +13462,18 @@
                       "id": "OUT_3_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -12889,7 +13626,18 @@
                       "id": "OUT_4_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13042,7 +13790,18 @@
                       "id": "OUT_5_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13195,7 +13954,18 @@
                       "id": "OUT_6_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13348,7 +14118,18 @@
                       "id": "OUT_7_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13501,7 +14282,18 @@
                       "id": "OUT_8_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13654,7 +14446,18 @@
                       "id": "OUT_9_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13807,7 +14610,18 @@
                       "id": "OUT_10_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -13960,7 +14774,18 @@
                       "id": "OUT_11_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14113,7 +14938,18 @@
                       "id": "OUT_12_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14266,7 +15102,18 @@
                       "id": "OUT_13_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14419,7 +15266,18 @@
                       "id": "OUT_14_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14572,7 +15430,18 @@
                       "id": "OUT_15_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14725,7 +15594,18 @@
                       "id": "OUT_16_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -14878,7 +15758,18 @@
                       "id": "OUT_17_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15031,7 +15922,18 @@
                       "id": "OUT_18_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15184,7 +16086,18 @@
                       "id": "OUT_19_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15337,7 +16250,18 @@
                       "id": "OUT_20_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15490,7 +16414,18 @@
                       "id": "OUT_21_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15643,7 +16578,18 @@
                       "id": "OUT_22_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15796,7 +16742,18 @@
                       "id": "OUT_23_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -15949,7 +16906,18 @@
                       "id": "OUT_24_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16102,7 +17070,18 @@
                       "id": "OUT_25_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16255,7 +17234,18 @@
                       "id": "OUT_26_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16408,7 +17398,18 @@
                       "id": "OUT_27_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16561,7 +17562,18 @@
                       "id": "OUT_28_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16714,7 +17726,18 @@
                       "id": "OUT_29_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -16867,7 +17890,18 @@
                       "id": "OUT_30_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -17020,7 +18054,18 @@
                       "id": "OUT_31_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,
@@ -17173,7 +18218,18 @@
                       "id": "OUT_32_fader_meter1",
                       "meter": {
                         "label": "VU",
-                        "receive": [],
+                        "receive": [
+                          {
+                            "net": "\\x02VU_O{$ch:03}{$value:03}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          },
+                          {
+                            "net": "\\x02VU_O000{$value:1*}\\x03",
+                            "inMin": 0,
+                            "inMax": 9
+                          }
+                        ],
                         "value": {
                           "default": 0,
                           "max": 1,

@@ -21,15 +21,11 @@ extends RefCounted
 ## The connection is kept across page switches (static); every running page
 ## view polls it.
 ##
-## Receiving: frames are STX (0x02) + text + ETX (0x03). Known commands:
-##
-##   VU_I<ch:3><value:3>   input VU level, e.g. "\x02VU_I001003\x03" = channel 1,
-##                         level 3. Every channel strip (any scroll area, any
-##                         copy) of that channel shows it on its meter part.
-##   VU_I000<d><d>...      channel "000" means all channels: one digit per
-##                         channel, the first digit is channel 1.
-##   VU_O...               the same for the outputs: shown on the OUTPUT page
-##                         (a page's "vu": "output" / "input" can say it).
+## Receiving: a frame is STX (0x02) ... ETX (0x03), so the splitter cuts the
+## stream there and hands every whole frame, STX and ETX included, to the
+## receive rules of the widgets (GuiReceive). A frame no rule knows is dropped.
+## The last frame of each command + channel (its first 8 bytes) is kept, so a
+## page built later shows the levels at once.
 ##
 ## Sending: the script command `net "text"` (e.g. in a button's press
 ## script) sends the text as written, while connected. Whether it has STX/ETX,
@@ -48,13 +44,12 @@ static var _failed := ""
 static var _auto_done := false
 ## Received bytes that do not make a whole frame yet.
 static var _rx := PackedByteArray()
-## Frames received and not yet applied by a page view (Strings, STX/ETX cut).
+## Frames received and not yet applied by a page view (STX and ETX included).
 static var _inbox: Array[String] = []
-## Last input VU level of each channel (channel -> value), so a page built
-## later shows the levels at once.
-static var _vu_in := {}
-## The same for the outputs (VU_O).
-static var _vu_out := {}
+## The last frame of each "STX + command + channel" (8 bytes), oldest first.
+static var _last := {}
+## The widgets' receive rules of the running page.
+var _listeners: Array[Dictionary] = []
 
 var _view: GuiPageView
 var _pkg: Dictionary
@@ -143,7 +138,7 @@ static func _split_frames() -> void:
 		if again >= 0 and again < end:
 			_rx = _rx.slice(again)
 			continue
-		_inbox.append(_rx.slice(start + 1, end).get_string_from_ascii())
+		_inbox.append(_rx.slice(start, end + 1).get_string_from_ascii())
 		_rx = _rx.slice(end + 1)
 
 
@@ -168,50 +163,36 @@ func _apply_received() -> void:
 	var frames := _inbox.duplicate()
 	_inbox.clear()
 	for frame: String in frames:
-		# VU_I / VU_O, then the channel (3 digits)
-		if frame.length() < 8 or not (frame.begins_with("VU_I") or frame.begins_with("VU_O")):
-			continue
-		var kind := frame[3]
-		var levels: Dictionary = _vu_in if kind == "I" else _vu_out
-		var rest := frame.substr(4)
-		if not rest.is_valid_int():
-			continue
-		if rest.begins_with("000"):
-			# all channels: one digit per channel, channel 1 first
-			for i in rest.length() - 3:
-				levels[i + 1] = float(rest.unicode_at(3 + i) - 48)
-				_show_vu(kind, i + 1, levels[i + 1])
-		elif rest.length() == 6:
-			# one channel: 3 digits of level
-			var ch := int(rest.substr(0, 3))
-			levels[ch] = float(int(rest.substr(3, 3)))
-			_show_vu(kind, ch, levels[ch])
+		var key := frame.substr(0, 8)
+		_last.erase(key)  # to the end: the newest frame is applied last
+		_last[key] = frame
+		if _last.size() > GuiReceive.MAX_CACHE:
+			_last.erase(_last.keys()[0])
+		_apply(frame)
 
 
-## "I" for the input pages, "O" for the output page: which VU commands the
-## page listens to. The page's "vu" key ("input" / "output") says it;
-## without it a page named OUTPUT is the output one.
-func _vu_kind() -> String:
-	var page := _view.page
-	var named := str(page.get("vu", ""))
-	if named.is_empty():
-		named = "output" if str(page.get("name", "")).to_upper() == "OUTPUT" else "input"
-	return "O" if named == "output" else "I"
-
-
-## Puts [param level] on the meter of every strip of channel [param ch],
-## when this page listens to [param kind] ("I" or "O").
-func _show_vu(kind: String, ch: int, level: float) -> void:
-	if kind != _vu_kind():
-		return
+## Gathers the receive rules ("net" ones) of every widget part on the page.
+func _collect_rules() -> void:
+	_listeners.clear()
 	for v: GuiWidgetView in _view.views():
-		if not v.has_part("meter"):
-			continue
-		var n := v.channel_number()
-		if n <= 0:
-			n = int(v.params.get("ch", 0))
-		if n == ch:
-			v.set_level_silently(level, "meter")
+		var vars := v.params.duplicate()
+		if v.channel_number() > 0:
+			vars["ch"] = v.channel_number()
+		for part: String in v.parts():
+			for rule: Variant in v.receive_rules(part):
+				if rule is Dictionary and str(rule.get("net", "")) != "":
+					_listeners.append({"view": v, "part": part, "rule": rule, "vars": vars})
+
+
+## Hands [param frame] to every rule it fits.
+func _apply(frame: String) -> void:
+	for l in _listeners:
+		var rule: Dictionary = l["rule"]
+		var hit := GuiReceive.match_frame(str(rule["net"]), frame, l["vars"])
+		if not hit.is_empty():
+			var v: GuiWidgetView = l["view"]
+			if is_instance_valid(v):
+				v.set_received(float(hit["value"]), rule, l["part"])
 
 
 func _with(role: String) -> Array[GuiWidgetView]:
@@ -226,10 +207,9 @@ func _with(role: String) -> Array[GuiWidgetView]:
 func start() -> void:
 	_shown = -1
 	refresh()
-	var kind := _vu_kind()
-	var levels: Dictionary = _vu_in if kind == "I" else _vu_out
-	for ch: int in levels:
-		_show_vu(kind, ch, levels[ch])
+	_collect_rules()
+	for frame: String in _last.values():
+		_apply(frame)
 
 
 ## Every frame while the page runs.

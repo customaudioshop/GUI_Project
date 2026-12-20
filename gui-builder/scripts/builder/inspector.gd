@@ -199,7 +199,7 @@ func _value_sections(holder: Dictionary, part: String) -> void:
 
 	if holder.has("receive"):
 		_heading(prefix + "Receive")
-		_note("Receive rules: next step.")  # TODO(receive)
+		_receive_editor(holder, part)
 
 
 ## Nothing selected: the layout's grid and the package theme.
@@ -426,7 +426,9 @@ static func _set_path(d: Dictionary, path: String, v: Variant) -> void:
 	var at := d
 	for i in parts.size() - 1:
 		at = at.get_or_add(parts[i], {})
-	at[parts[-1]] = v
+	# Lists and dictionaries are copied, so widgets that share a value never
+	# share the object (editing one in place would change the others).
+	at[parts[-1]] = v.duplicate(true) if v is Array or v is Dictionary else v
 
 
 ## Removes [param path] from [param d] when it is there.
@@ -731,6 +733,133 @@ func _share_in(list: Array, from: Dictionary, type: String, path: String, v: Var
 				_set_path(w, path, v)
 			_changed_for(w)
 		_share_in(w.get("children", []), from, type, path, v, key)
+
+
+## The receive rules of [param holder] (the widget, or one of its parts):
+## a frame pattern for each (GuiReceive), the range the device counts in, and
+## a box to try a frame against them.
+func _receive_editor(holder: Dictionary, part: String) -> void:
+	var widget := _widget
+	var share_path := "%s.receive" % part if not part.is_empty() else "receive"
+	var rules: Array = holder["receive"]
+	var vars := _receive_vars()
+	_note("A frame comes in as STX … ETX. Write it like a net script: \\x02 \\x03, {$ch:03} = the channel of the group (3 digits), {$value:03} = the value, {$value:1*} = one digit per channel (channel 1 first).")
+	var done := func() -> void:
+		_changed()
+		_share(widget, share_path, rules)
+	for i in rules.size():
+		var rule: Dictionary = rules[i]
+		var box := VBoxContainer.new()
+		add_child(box)
+		var top := HBoxContainer.new()
+		var e := LineEdit.new()
+		e.text = str(rule.get("net", ""))
+		e.placeholder_text = "\\x02VU_I{$ch:03}{$value:03}\\x03"
+		e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var info := Label.new()
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.custom_minimum_size.x = FIELD_WIDTH
+		var show_info := func() -> void:
+			var why := GuiReceive.problem(e.text)
+			if e.text.is_empty():
+				info.text = ""
+			elif not why.is_empty():
+				info.text = why
+				info.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45))
+			else:
+				var top_in := int(rule.get("inMax", holder.get("value", {}).get("max", 1)))
+				info.text = "e.g. " + GuiReceive.visible(GuiReceive.example(e.text, vars, top_in))
+				info.add_theme_color_override("font_color", Color(0.6, 0.8, 0.6))
+		show_info.call()
+		e.text_changed.connect(func(_t: String) -> void: show_info.call())
+		var commit := func(_t := "") -> void:
+			if e.text != str(rule.get("net", "")):
+				rule["net"] = e.text
+				done.call()
+		e.text_submitted.connect(commit)
+		e.focus_exited.connect(commit)
+		var remove := Button.new()
+		remove.text = "✕"
+		remove.tooltip_text = "Remove this rule"
+		remove.pressed.connect(func() -> void:
+			rules.remove_at(i)
+			done.call()
+			_reshow.call_deferred())
+		top.add_child(e)
+		top.add_child(remove)
+		box.add_child(top)
+		box.add_child(info)
+		var scaled := CheckBox.new()
+		scaled.text = "Device counts from … to …"
+		scaled.button_pressed = rule.has("inMin") and rule.has("inMax")
+		var lo := _spin(-100000, 100000, 1)
+		var hi := _spin(-100000, 100000, 1)
+		lo.value = float(rule.get("inMin", 0))
+		hi.value = float(rule.get("inMax", 9))
+		lo.editable = scaled.button_pressed
+		hi.editable = scaled.button_pressed
+		var apply_scale := func(_x: Variant = null) -> void:
+			lo.editable = scaled.button_pressed
+			hi.editable = scaled.button_pressed
+			if scaled.button_pressed:
+				rule["inMin"] = lo.value
+				rule["inMax"] = hi.value
+			else:
+				rule.erase("inMin")
+				rule.erase("inMax")
+			done.call()
+		scaled.toggled.connect(apply_scale)
+		lo.value_changed.connect(apply_scale)
+		hi.value_changed.connect(apply_scale)
+		var range_row := HBoxContainer.new()
+		range_row.add_child(scaled)
+		range_row.add_child(lo)
+		range_row.add_child(hi)
+		box.add_child(range_row)
+		box.add_child(HSeparator.new())
+	var add := Button.new()
+	add.text = "Add receive rule"
+	add.pressed.connect(func() -> void:
+		rules.append({"net": "\\x02CMD1{$ch:03}{$value:03}\\x03"})
+		done.call()
+		_reshow.call_deferred())
+	add_child(add)
+	if rules.is_empty():
+		return
+	# Try a frame: which rules take it, and what value they would set.
+	var test := LineEdit.new()
+	test.placeholder_text = "Test frame, e.g. \\x02VU_I001003\\x03"
+	var result := Label.new()
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result.custom_minimum_size.x = FIELD_WIDTH
+	test.text_changed.connect(func(t: String) -> void:
+		if t.is_empty():
+			result.text = ""
+			return
+		var frame := GuiReceive.unescape(t)
+		var lines := PackedStringArray()
+		var lo_hi: Dictionary = holder.get("value", {"min": 0, "max": 1})
+		for k in rules.size():
+			var hit := GuiReceive.match_frame(str(rules[k].get("net", "")), frame, vars)
+			if hit.is_empty():
+				lines.append("rule %d: no match" % (k + 1))
+			else:
+				var shown := GuiReceive.scale(rules[k], float(hit["value"]),
+						float(lo_hi.get("min", 0)), float(lo_hi.get("max", 1)))
+				lines.append("rule %d: value %s → %s" % [k + 1, hit["value"], snappedf(shown, 0.001)])
+		result.text = "\n".join(lines))
+	add_child(test)
+	add_child(result)
+
+
+## What a receive rule can read from the selected widget: the params of its
+## groups, and $ch from its channel number when it has one.
+func _receive_vars() -> Dictionary:
+	var vars: Dictionary = GuiPackage.params_for(_page, _widget["id"]).duplicate()
+	var number := GuiPackage.expand_params(str(_widget.get("channelNo", "")), vars).strip_edges()
+	if number.is_valid_int() and int(number) > 0:
+		vars["ch"] = int(number)
+	return vars
 
 
 func _script_field(event_name: String, on: Dictionary, part := "") -> void:
