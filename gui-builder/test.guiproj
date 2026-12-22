@@ -5468,14 +5468,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -5709,14 +5713,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -5950,14 +5958,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -6191,14 +6203,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -6432,14 +6448,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -6673,14 +6693,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -6914,14 +6938,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -7155,14 +7183,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -7396,14 +7428,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -7637,14 +7673,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -7878,14 +7918,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -8119,14 +8163,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -8360,14 +8408,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -8601,14 +8653,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -8842,14 +8898,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -9083,14 +9143,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -9324,14 +9388,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -9565,14 +9633,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -9806,14 +9878,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -10047,14 +10123,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -10288,14 +10368,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -10529,14 +10613,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -10770,14 +10858,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -11011,14 +11103,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -11252,14 +11348,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -11493,14 +11593,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -11734,14 +11838,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -11975,14 +12083,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -12216,14 +12328,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -12457,14 +12573,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -12698,14 +12818,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
@@ -12939,14 +13063,18 @@
                       "on": {
                         "change": "set $pan = round(scale($value, 0, 1, -100, 100))\nsend mixer1 \"PAN CH$ch $pan\\n\""
                       },
-                      "receive": [],
+                      "receive": [
+                        {
+                          "net": "\\x02PAN_{$ch:03}{$value:03}\\x03"
+                        }
+                      ],
                       "row": 2,
                       "type": "encoder",
                       "value": {
                         "default": 0,
-                        "max": 1,
+                        "max": 100,
                         "min": 0,
-                        "step": 0
+                        "step": 1
                       }
                     },
                     {
