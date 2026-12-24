@@ -17,20 +17,25 @@ Mac은 설정 없이 그대로 동작합니다. **Windows는 처음 한 번 아�
 
 1. **개발자 모드 켜기**: 설정 → 시스템(또는 개인 정보 및 보안) → 개발자용 → **개발자 모드** 켬.
    관리자 권한 없이 심볼릭 링크를 만들 수 있게 됩니다.
-2. **git에서 심볼릭 링크 켜기** (PowerShell 또는 명령 프롬프트):
+2. **git에서 심볼릭 링크 켜기** (PowerShell 또는 명령 프롬프트, 같은 명령):
    ```
    git config --global core.symlinks true
    ```
    Git for Windows 설치 화면의 "Enable symbolic links"에 체크한 것과 같습니다.
 3. **저장소 받기**
    - 처음 받는 경우: `git clone https://github.com/customaudioshop/GUI_Project.git`
-   - 이미 받아 둔 경우: 잘못 받아진 두 파일을 지우고 다시 꺼냅니다.
-     ```
+   - 이미 받아 둔 경우: 잘못 받아진 두 파일을 지우고 다시 꺼냅니다 (PowerShell).
+     ```powershell
      cd GUI_Project
-     del gui-builder\gui_core gui-player\gui_core
+     Remove-Item gui-builder\gui_core, gui-player\gui_core
      git checkout -- gui-builder/gui_core gui-player/gui_core
      ```
-4. **확인**: `dir gui-builder`에서 `gui_core`가 `<SYMLINKD>`로 보이면 성공입니다.
+     명령 프롬프트에서는 `del gui-builder\gui_core gui-player\gui_core`로 지웁니다.
+4. **확인** (PowerShell):
+   ```powershell
+   Get-Item gui-builder\gui_core, gui-player\gui_core | Select-Object Name, LinkType, Target
+   ```
+   `LinkType`이 `SymbolicLink`이고 `Target`이 `..\shared\gui_core`이면 성공입니다. (명령 프롬프트에서는 `dir gui-builder`에서 `<SYMLINKD>`로 보입니다.)
 
 ## Claude 메모리 공유 (선택)
 
@@ -40,10 +45,11 @@ Claude Code 메모리는 저장소의 `.claude/memory/`에 있습니다. 각 컴
   ```
   ln -s "$PWD/.claude/memory" ~/.claude/projects/<폴더 이름>/memory
   ```
-- Windows (개발자 모드에서, 명령 프롬프트):
+- Windows (개발자 모드에서, 저장소 폴더의 PowerShell):
+  ```powershell
+  cmd /c mklink /D "$env:USERPROFILE\.claude\projects\<폴더 이름>\memory" "$PWD\.claude\memory"
   ```
-  mklink /D "%USERPROFILE%\.claude\projects\<폴더 이름>\memory" "%CD%\.claude\memory"
-  ```
+  `mklink`는 명령 프롬프트 명령이라 PowerShell에서는 `cmd /c`를 붙입니다. 명령 프롬프트에서는 `mklink /D "%USERPROFILE%\.claude\projects\<폴더 이름>\memory" "%CD%\.claude\memory"`입니다.
 
 링크를 걸기 전에 원래 `memory` 폴더가 있으면 그 내용을 `.claude/memory/`로 옮긴 다음 지웁니다.
 
